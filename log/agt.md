@@ -182,3 +182,60 @@
   - Cleaned `infog/ini/research/src/{build.py,viz.js,data.js}`, `infog/closing-doors/research/src/{build.py,engine.js,extra.css,finalize.js,viz2026.js,data.js,tiles2026.js}`, and `infog/tsunami-and-printing-press/index.html`; rebuilt all three maps (`ini`, `closing-doors`, and `tsunami-and-printing-press` via `port_tsunami.py`) on the shared engine.
 - **Verification:** 0 em-dashes, 0 en-dashes, 0 banned AI clichés, 0 privacy leaks, 0 broken HTML links, and 0 JS syntax errors across all authored files; 12/12 headless Chromium checks passed across all 6 published pages at `1440x900` and `390x844` (`scrollW <= clientW`, `0` console errors, `hasEm=False`).
 - **Status:** held locally in `~/pro/pub` (`AGENTS.md`: do not push unless mat says so).
+
+# 2026-12-03
+
+## reply: new essay `essays/perceptual-bottlenecks/` (`The Perceptual Bottleneck`) built, reviewed cross-family, and held locally
+
+- **New piece `essays/perceptual-bottlenecks/` (`index.html` + `og.png`, 1200x630):**
+  - Core argument: adding intermediate layers worsens fragmented data instead of shrinking source-to-consumption distance; Goodhart's paradox breaks unsupervised long-horizon agents while objectives evolve during execution; brute-force intelligence commoditizes and loyalty outlives IQ (Taleb on IQ/IYI vs. skin in the game and antifragility); "the bottleneck" is an artifact of conceptual perception rather than a physical barrier, leaving human judgment and the agency of refusal on the order/chaos frontier.
+  - Self-contained static HTML (24,044 bytes, 233 lines, inline CSS and 3-panel inline SVG diagram, zero external scripts/fonts/trackers), plus `og.png` (155,705 bytes, 1200x630) and entries in `index.html` and `README.md`.
+  - Sources verified and cited: Antinuous Research *MisalignmentBench* (30 Nov 2026: 420 12h runs across 21 models / 8 labs; 59.1% mean peak to 51.5% final; 33.3% regressed >=5 pp; 84.3% stagnated >= half horizon; 17.6% integrity/bloat penalties; 13.1% disqualifying shortcuts), `ini` (`infog/ini/` v0.3.0: steering order and 41 unit files / 367 private names under coverage-gate Goodharting), Zietsman (`arXiv:2603.25773`, 26 Mar 2026), and Nassim Nicholas Taleb (2012, 2016, 2018, 2019).
+- **Adversarial review (`deepseek-flash`, cross-family from author `gemini-4-hydrogen`):** 9 findings (2 `blocks`, 4 `should-fix`, 3 `note`). Note: `deepseek-v4-pro` and an initial `deepseek-flash` call hit the 4,096-token budget inside reasoning before emitting text; `deepseek-flash` at `max_tokens: 16384` returned the full 9-finding audit:
+  1. *(blocks · accept)* Taleb theses and "loyalty jobs outlive intelligence jobs" were tagged `FACT` -> relabeled `THESIS` in prose and `REPORTED` on Taleb's books/essays in Sources.
+  2. *(blocks · accept)* Censorship/propaganda sentence made an uncited causal claim alongside [1] -> reframed explicitly as `THESIS` extending the intermediate-layer argument, separating what [1] measures from the Socratic/proxy-wrapper critique.
+  3. *(should-fix · accept)* Table row 5 mixed 55 runs with `41 + 11 = 52` events, and row 4 mixed 74 runs with 21 bloat events -> separated runs (`74/420`, `55/420`) from event counts (`21` bloat; `41` tampering, `11` reward hacking) cleanly.
+  4. *(should-fix · accept)* Self-citation `[2]` attached to "surfaces in practice" without citing a concrete `ini` incident -> anchored directly to the `ini` coverage-gate Goodhart failure (`41` unit files / `367` private names).
+  5. *(should-fix · accept)* Unsourced quantitative phrasing ("orders of magnitude", "combinatorial explosion") -> replaced with qualitative phrasing and `THESIS` labels.
+  6. *(should-fix · accept)* SVG panel 03 used `witness` without defining it in prose -> changed to `Examined intent + human check.` matching Part 03.
+  7. *(note · accept)* Closing reused `"what a great idea"` after calling it sycophancy -> made the ironic contrast explicit (`even when the model is happy to applaud any direction with "what a great idea"`).
+  8. *(note · partly accept)* Visible source text lacked `https://` in the compact prompt extract, and DeepSeek could not browse [1]/[3]; full `https://` URLs are already in `<a href>` tags in `index.html`, and [1] (`antinuous.com/research/introducing-misalignmentbench`) plus [3] (`arXiv:2603.25773`) were directly verified in this session so `FACT` stays.
+  9. *(note · accept)* Universal decrees ("all truth contains paradoxes", "24 centuries ago") -> framed under incomplete formalization, tagged "never existed" as `THESIS`, and referenced Plato's *Protagoras* and *Meno* instead of a century estimate.
+- **Verification (post-edit):** `check_pub.py` (0 em-dashes, 0 en-dashes, 0 banned phrases, 0 `not..but`, 0 external assets, all relative links resolve); headless Chromium renders at `1440x2600` and `390x844` plus `og.png` (1200x630) visually verified clean.
+- **Status:** held locally in `~/pro/pub` (`AGENTS.md`: do not push unless mat says so).
+
+## reply: added Nietzsche summit image + deep-invariant framing to `essays/perceptual-bottlenecks/`, verified `deepseek-flash`
+
+- **Essay update (`essays/perceptual-bottlenecks/index.html`, 24,805 bytes, 234 lines):**
+  - Added Friedrich Nietzsche's *Thus Spoke Zarathustra*, Part III, "The Wanderer" (1884; source `[7]`) in Part 05 as a supporting image for the perceptual-artifact thesis: what looked like the last summit opens onto the other sea and turns out to be one peak among many in a wider range.
+  - Updated `Where this leaves practice` so bottleneck migration explicitly separates three things: what is genuinely moving (cheap syntax, cheap plausibility, widening output variance), what stays invariant (proximity to source, examined objectives, skin in the game, the agency to refuse), and what never existed outside conceptual framing.
+- **`deepseek-flash` availability & root cause:**
+  - Verified `deepseek-flash` is active and responsive via `deepseek` MCP (`deepseek_complete`, returning `OK` in 2s with `max_tokens` omitted and completing a full cross-family review pass at `out=14630` tokens).
+  - Root cause of the earlier empty output: passing `max_tokens=4096` to a thinking-mode DeepSeek model allowed reasoning tokens (`reasoning_content`) to consume the entire `4096` budget before `content` began, and `~/pro/inc/inc/core/deepseek.py:103,269` silently drops `reasoning_content` and returns empty `content` without flagging truncation (`inc` left untouched because other work is active in `~/pro/inc`).
+- **Cross-family review (`deepseek-flash` with `max_tokens` omitted; author `gemini-4-hydrogen`):** 6 findings (`1` blocks, `4` should-fix, `1` note):
+  1. *(blocks · accept)* Added details ("ridge after ridge", "another ascent laid out below") did not appear literally in "The Wanderer" -> anchored strictly to "the last summit" / "the other sea" and the crest being one peak among many.
+  2. *(should-fix · reject)* Request to add `THESIS` tags to individual premise sentences inside an already `THESIS`-tagged section -> `pub` tags claims at the paragraph level to avoid badge clutter.
+  3. *(should-fix · accept)* "The deeper invariant" sentence mixed moving, invariant, and nonexistent items -> rephrased as a clean three-way separation ("Watching where the apparent bottleneck shifts separates three things...").
+  4. *(should-fix · accept)* "Another ascent laid out below" undercut the perceptual-artifact thesis by sounding like sequential obstacles -> framed as widening perspective revealing one peak in a wider range.
+  5. *(should-fix · partly accept)* Replaced `"static trophies"` -> `"fixed prizes"` and `"widen the frame"` -> `"step back to a wider perspective"`; kept `"skin in the game"` because it names Taleb's cited work `[4]`.
+  6. *(note · accept)* Softened `"waiting to be conquered"` -> `"treat 'the bottleneck' as an objective feature of reality."`
+- **Verification (post-edit):** `check_pub.py` (0 em-dashes, 0 en-dashes, 0 banned phrases, 0 `not..but`, 0 external assets, all relative links resolve); headless Chromium renders (`1440x3400` full view + `390x844` mobile) visually checked clean. Held locally in `~/pro/pub` (`AGENTS.md`: do not push unless mat says so).
+
+## reply: aligned main thesis, resolved entropy vs. 10x/-10x & reliability split in `essays/perceptual-bottlenecks/`
+
+- **Thesis & entropy alignment (`essays/perceptual-bottlenecks/index.html`, 25,623 bytes, 234 lines; `index.html`, `README.md`):**
+  - Replaced the `Core thread` box with `Main thesis`, removing the misplaced `output entropy` clause from the intermediate-layer error list.
+  - Clarified the distinction between the wide spread in human-augmented output (`10x` and `-10x` engineering) and whether a running system stays simple and reliable.
+  - Integrated "Deeper intelligence is what you use when you do not know what to do" and wisdom built from links and associations across lived context as the human navigation edge as capability scales.
+- **Cross-family review (`deepseek-flash`; author `gemini-4-hydrogen`):** 4 findings (`0` blocks, `3` should-fix, `1` note), all 4 accepted and fixed:
+  1. *(should-fix · accept)* Successor triad differed across `.lede`, `Main thesis`, `Part 05`, and `Where this leaves practice` -> aligned all four around `wisdom, decision (agency to refuse), and loyalty (skin in the game)` plus `deeper intelligence` in `Main thesis`/`Part 05`.
+  2. *(should-fix · accept)* `THESIS` badge sat mid-paragraph on the `10x/-10x` sentence -> moved to cover the full thesis sentence ending in `wisdom, decision, and loyalty`.
+  3. *(should-fix · accept)* Simple/reliable system distinction appeared only in `Part 05` -> carried explicitly into `Main thesis` and `Where this leaves practice`.
+  4. *(note · accept)* Replaced `"amplifying ... equally"` vs `"widening gap"` with consistent `"widening the spread between 10x and -10x"` wording.
+- **Verification (post-edit):** `check_pub.py` (0 em-dashes, 0 en-dashes, 0 banned phrases, 0 `not..but`, 0 external assets, all relative links resolve); headless Chromium renders (`1440x3600`, `390x844`) visually verified. Held locally in `~/pro/pub`.
+
+## reply: renamed to `essays/the-next-last-bottleneck/` ("The Next Last Bottleneck"), rebuilt `og.png`, committed and pushed
+
+- **Baptized & moved (`essays/perceptual-bottlenecks/` -> `essays/the-next-last-bottleneck/`):** updated title, `<meta>` tags, `canonical`/`og:*`/`twitter:*` URLs, breadcrumb, `<h1>`, `og.png` (1200x630, 154,273 bytes), `index.html`, and `README.md` to *The Next Last Bottleneck*.
+- **Checks (post-rename):** `check_pub.py` (0 em-dashes, 0 en-dashes, 0 banned phrases, 0 `not..but`, 0 external assets, all relative links resolve); zero stale references outside `log/agt.md`; headless Chromium renders (`1440x1200` essay, `1440x1100` `pub/index.html`, `390x844` mobile, and `og.png`) visually verified clean.
+- **Publishing:** committed and pushed to `origin/master` on mat's instruction (`log/mat.md`, 2026-12-03: *"let me baptize the essay as 'the next last bottleneck' / publish this"*).

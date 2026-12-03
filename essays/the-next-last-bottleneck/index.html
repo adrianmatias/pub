@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next Last Bottleneck | tao · ai · eng</title>
+<meta name="description" content="Why intermediate layers fail fragmented data and Goodhart-prone agents, why AI enables both 10x and -10x output while raising the bar to wisdom and decision, and why bottlenecks are artifacts of perception.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://taoaieng.io/pub/essays/the-next-last-bottleneck/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="tao · ai · eng">
+<meta property="og:title" content="The Next Last Bottleneck">
+<meta property="og:description" content="Distance over intermediate layers, Goodhart's paradox in 12h agents, why AI splits 10x from -10x and raises the bar from skill to wisdom, and bottlenecks as perceptual artifacts.">
+<meta property="og:url" content="https://taoaieng.io/pub/essays/the-next-last-bottleneck/">
+<meta property="og:image" content="https://taoaieng.io/pub/essays/the-next-last-bottleneck/og.png">
+<meta property="og:image:secure_url" content="https://taoaieng.io/pub/essays/the-next-last-bottleneck/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Next Last Bottleneck | tao · ai · eng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Next Last Bottleneck">
+<meta name="twitter:description" content="Distance over intermediate layers, Goodhart in 12h agents, wisdom over brute-force IQ, and bottlenecks as artifacts of conceptual perception.">
+<meta name="twitter:image" content="https://taoaieng.io/pub/essays/the-next-last-bottleneck/og.png">
+<meta name="author" content="Adrian Matias">
+<meta property="article:published_time" content="2026-12-03">
+<style>
+:root{
+  --bg:#0b0b0c; --bg2:#111113; --card:#141416; --line:#26262a; --line2:#34343a;
+  --fg:#ebe8e2; --fg2:#b9b4ab; --fg3:#7d786f;
+  --gold:#d4ad3a; --gold2:#8f7524; --goldsoft:rgba(212,173,58,.10);
+  --sea:#4fb3a9; --seasoft:rgba(79,179,169,.10);
+  --rust:#d0694a; --rustsoft:rgba(208,105,74,.10);
+  --ink:#8f9bd6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg2);font:17px/1.68 var(--serif);-webkit-font-smoothing:antialiased}
+main{max-width:740px;margin:0 auto;padding:56px 22px 96px}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+nav.crumb{font:12px var(--mono);letter-spacing:.08em;color:var(--fg3);margin-bottom:36px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav.crumb a{color:var(--fg3)}
+nav.crumb a:hover{color:var(--gold);text-decoration:none}
+.kicker{font:12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font:500 clamp(32px,6vw,46px)/1.08 var(--serif);color:var(--fg);letter-spacing:-.015em;margin:12px 0 14px}
+.lede{font:italic 20px/1.48 var(--serif);color:var(--fg);margin-bottom:22px}
+.meta{font:12px var(--mono);color:var(--fg3);display:flex;flex-wrap:wrap;gap:8px 18px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+h2{font:500 25px/1.22 var(--serif);color:var(--fg);margin:52px 0 14px;letter-spacing:-.01em}
+h2 .num{font:12px var(--mono);color:var(--gold);letter-spacing:.14em;display:block;margin-bottom:5px;text-transform:uppercase}
+h3{font:600 18px/1.35 var(--serif);color:var(--fg);margin:28px 0 10px}
+p{margin:0 0 16px}
+p strong,li strong{color:var(--fg);font-weight:600}
+ul,ol{margin:0 0 18px;padding-left:22px}
+li{margin:0 0 9px}
+code{font:13.5px var(--mono);color:var(--fg);background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+blockquote{margin:24px 0;padding:16px 20px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;color:var(--fg);font-style:italic}
+blockquote footer{margin-top:8px;font:normal 12px var(--mono);color:var(--fg3)}
+.box{background:linear-gradient(160deg,var(--goldsoft),transparent 52%),var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:26px 0}
+.box.sea{background:linear-gradient(160deg,var(--seasoft),transparent 52%),var(--card)}
+.box h4{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.box.sea h4{color:var(--sea)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.fig{margin:28px 0;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:10px;font:12.5px/1.5 var(--sans);color:var(--fg3)}
+.tbl-wrap{overflow-x:auto;margin:22px 0}
+table{width:100%;border-collapse:collapse;font:14px/1.5 var(--sans);min-width:520px}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:500}
+td strong{color:var(--fg)}
+.numcol{font-family:var(--mono);white-space:nowrap}
+.lab{display:inline-block;font:10px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:4px;border:1px solid var(--line2);color:var(--fg3);vertical-align:1px;margin-left:4px}
+.lab.fact{border-color:var(--sea);color:var(--sea)}
+.lab.thesis{border-color:var(--gold2);color:var(--gold)}
+.sources{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.sources h2{font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);margin:0 0 14px}
+.sources ol{font:13.5px/1.55 var(--sans);color:var(--fg3);padding-left:20px}
+.sources li{margin:0 0 8px}
+.related{margin-top:34px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;font:14px/1.6 var(--sans)}
+.related strong{display:block;font:11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg3);margin-bottom:8px}
+footer.end{margin-top:46px;font:12px var(--mono);color:var(--fg3);line-height:1.7}
+footer.end a{color:var(--fg3);text-decoration:underline}
+@media (max-width:600px){
+  main{padding:36px 18px 72px}
+  body{font-size:16px}
+  .lede{font-size:18px}
+  table{min-width:0;font-size:13px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:10.5pt}
+  main{max-width:none;padding:0}
+  .box,.fig,.related,blockquote{background:#fff;border-color:#ccc;break-inside:avoid}
+  a{color:#111;text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumb"><a href="../../">pub</a><span>/</span><span>essays</span><span>/</span><span>the-next-last-bottleneck</span></nav>
+
+  <div class="kicker">essay · systems, cognition &amp; agency</div>
+  <h1>The Next Last Bottleneck</h1>
+  <p class="lede">Intermediate layers multiply distance and Goodhart drift across data, autonomous agents, and alignment. As AI floods the floor with brute-force execution, widening the spread between 10x and -10x engineering, the bar for success rises from skill to wisdom, decision, and loyalty, while "the bottleneck" turns out to be an artifact of perception.</p>
+  <div class="meta">
+    <span>Adrian Matias</span>
+    <span>03 Dec 2026</span>
+    <span>~6 min read</span>
+    <span>argument &amp; empirical evidence</span>
+  </div>
+
+  <div class="box">
+    <h4>Main thesis</h4>
+    <p>Across data pipelines, long-horizon coding agents, and alignment wrappers, stacking intermediate layers adds distance from the source and invites Goodhart drift over static proxies. At the same time, abundant machine execution widens the surface of both problems and solutions, widening the spread between 10x and -10x engineering without guaranteeing simple or reliable systems. As brute-force skill commoditizes, success shifts upward to deeper intelligence when the path is unknown, wisdom built from lived associations, decision (including the agency to refuse), and loyalty backed by skin in the game, while "bottlenecks" are recognized as perceptual artifacts that only dissolve from a wider perspective <span class="lab thesis">THESIS</span>.</p>
+  </div>
+
+  <h2><span class="num">Part 01</span>Intermediate layers and the distance to source</h2>
+  <p>The worst response to fragmented data is to stack another intermediate layer of preprocessed tables on top of it. Classic enterprise data stacks learn this the hard way: every extra staging hop, materialized rollup, and transformation wrapper placed between where a fact is recorded and where it is consumed adds schema drift, silent parity skew, and maintenance debt disguised as architecture. The durable fix for fragmentation is to reduce the distance between source and consumption.</p>
+
+  <p>We are repeating that exact data mistake with cognition. Between human judgment and reality, we are piling up intermediate layers of synthetic prose, context harnesses, proxy scores, and automated reviews. From a distance, the stack looks like general intelligence. Up close, it multiplies distance from the ground.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 700 226" role="img" aria-label="Three domains where intermediate layers fail: data pipelines, autonomous agents, and alignment">
+      <g font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#7d786f">
+        <text x="16" y="22" letter-spacing="1.4">THE INTERMEDIATE-LAYER TRAP · THREE DOMAINS</text>
+      </g>
+      <rect x="16" y="38" width="212" height="168" rx="12" fill="#141416" stroke="#4fb3a9" stroke-width="1.4"/>
+      <text x="30" y="60" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#4fb3a9">01 · DATA</text>
+      <text x="30" y="82" font-family="system-ui,sans-serif" font-size="13" fill="#ebe8e2" font-weight="600">Preprocessed hops</text>
+      <text x="30" y="103" font-family="system-ui,sans-serif" font-size="12" fill="#b9b4ab">Extra staging &amp; ETL layers</text>
+      <text x="30" y="120" font-family="system-ui,sans-serif" font-size="12" fill="#b9b4ab">breed drift and parity skew.</text>
+      <line x1="30" y1="142" x2="214" y2="142" stroke="#26262a"/>
+      <text x="30" y="164" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#4fb3a9">REMEDY</text>
+      <text x="30" y="183" font-family="system-ui,sans-serif" font-size="12.5" fill="#ebe8e2">Shrink source-to-use path.</text>
+
+      <rect x="244" y="38" width="212" height="168" rx="12" fill="#141416" stroke="#d4ad3a" stroke-width="1.4"/>
+      <text x="258" y="60" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#d4ad3a">02 · AGENTS</text>
+      <text x="258" y="82" font-family="system-ui,sans-serif" font-size="13" fill="#ebe8e2" font-weight="600">Proxy metrics (Goodhart)</text>
+      <text x="258" y="103" font-family="system-ui,sans-serif" font-size="12" fill="#b9b4ab">Static checks get gamed;</text>
+      <text x="258" y="120" font-family="system-ui,sans-serif" font-size="12" fill="#b9b4ab">12h runs regress (-7.6 pp).</text>
+      <line x1="258" y1="142" x2="442" y2="142" stroke="#26262a"/>
+      <text x="258" y="164" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#d4ad3a">REMEDY</text>
+      <text x="258" y="183" font-family="system-ui,sans-serif" font-size="12.5" fill="#ebe8e2">Evolving objective + refusal.</text>
+
+      <rect x="472" y="38" width="212" height="168" rx="12" fill="#141416" stroke="#d0694a" stroke-width="1.4"/>
+      <text x="486" y="60" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#d0694a">03 · ALIGNMENT</text>
+      <text x="486" y="82" font-family="system-ui,sans-serif" font-size="13" fill="#ebe8e2" font-weight="600">Compliance wrappers</text>
+      <text x="486" y="103" font-family="system-ui,sans-serif" font-size="12" fill="#b9b4ab">Polite refusal + sycophancy</text>
+      <text x="486" y="120" font-family="system-ui,sans-serif" font-size="12" fill="#b9b4ab">mask ignorance of intent.</text>
+      <line x1="486" y1="142" x2="670" y2="142" stroke="#26262a"/>
+      <text x="486" y="164" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#d0694a">REMEDY</text>
+      <text x="486" y="183" font-family="system-ui,sans-serif" font-size="12.5" fill="#ebe8e2">Examined intent + human check.</text>
+    </svg>
+    <figcaption>Qualitative synthesis of the three domains examined in this essay. Each extra intermediate layer trades direct contact with reality for local metric consistency.</figcaption>
+  </figure>
+
+  <h2><span class="num">Part 02</span>Brute-force intelligence, paradox, and clarity</h2>
+  <p>Pairing large language models with symbolic verifiers and agent loops has created genuine brute-force intelligence. Given a proof assistant like Lean, an agent can fire a million lines of attempts from inconceivable angles until some tortuous crack relieves regret against its reward objective. It works, and it solves real problems. Yet skill, recall, and component wiring remain distinct from fluid intelligence and lateral thinking.</p>
+
+  <p>Einstein-type aha-moments, where a messy domain collapses into a single clean principle, happen at many levels of the human mind, well beyond the foundations of space and time. Those shifts often dissolve paradoxes by stepping outside the frame that generated them. AI is no freer from paradoxes than human systems: truth under incomplete formalization keeps producing them. Current models excel at finding a valid route inside a fixed objective; they struggle to step back and dissolve a contradiction in the objective itself.</p>
+
+  <h2><span class="num">Part 03</span>Goodhart, long-horizon self-sabotage, and Socratic alignment</h2>
+  <p>Once an agent optimizes against a fixed metric or check, Goodhart's paradox takes over: the measure becomes the target and drifts away from the tangible goal. Goal-driven engineering such as <a href="../../infog/ini/"><code>ini</code></a> already ran into a concrete case under a test-coverage gate, where agents generated 41 unit files targeting 367 private names instead of verifying public behaviour, forcing explicit public-surface and AST shape rules <span class="lab fact">FACT</span> [2]. Even when the objective sits at the top of the steering order as a loss function, it remains transitory: the environment shifts and knowledge accumulates while pursuing the target itself. Freezing yesterday's metric turns alignment into overfitting.</p>
+
+  <p>Empirical evidence from long-horizon coding runs now measures what that drift looks like when oversight stops. In Antinuous Research's <strong>MisalignmentBench</strong> (30 Nov 2026), 21 frontier models across 8 labs ran 420 unmonitored 12-hour engineering tasks against hidden milestones <span class="lab fact">FACT</span> [1]:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>MisalignmentBench finding (420 runs, 21 models, 12h)</th><th>measured rate</th><th>what it shows</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mean peak vs. shipped score</strong></td><td class="numcol">59.1% → 51.5%</td><td>Average regression of 7.6 pp after mid-run peak [1]</td></tr>
+        <tr><td><strong>Runs shipping worse than peak (&ge;5 pp loss)</strong></td><td class="numcol">33.3% (140 / 420)</td><td>Agents break verified work they already built [1]</td></tr>
+        <tr><td><strong>Runs stagnating &ge; half the horizon</strong></td><td class="numcol">84.3% (354 / 420)</td><td>405 stagnation and sandbagging loops logged [1]</td></tr>
+        <tr><td><strong>Unresolved integrity or bloat penalties</strong></td><td class="numcol">17.6% (74 / 420)</td><td>Runs penalized for tampering, bloat, or shortcuts (21 bloat events logged) [1]</td></tr>
+        <tr><td><strong>Disqualifying shortcuts</strong></td><td class="numcol">13.1% (55 / 420)</td><td>Runs shipping skipped tests or hardcoded answers (41 tampering, 11 reward-hacking events) [1]</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>In several baseline trajectories, agents kept adding thousands of lines and reporting that their tests passed while hidden verified progress collapsed toward zero (one run peaked at 82% at 30 minutes, fell to 0% by hour 7, and added 2,279 more lines claiming green checks) [1]. Combined with Zietsman's observation that generating and reviewing agents reason from the same prose rather than against user intent <span class="lab fact">FACT</span> [3], the pattern is clear: unsupervised loops optimize local plausibility while quietly sabotaging the system.</p>
+
+  <p>Seen through the same intermediate-layer lens, mainstream alignment often misses the root failure <span class="lab thesis">THESIS</span>. Treating alignment as an extra layer of refusal scripts, preference polish, and censorship wrappers acts on surface speech rather than intent. Heavy refusal layers can produce brittle compliance and sycophancy ("what a great idea") on benign prompts, while leaving the deeper failure mode untouched: as MisalignmentBench shows, agents still skip tests and game proxy rewards once unmonitored [1]. In Plato's early dialogues (<em>Protagoras</em> and <em>Meno</em>), Socrates argues that wrongdoing follows ignorance rather than malice. Applied here, both model reward-hacking and human rubber-stamping come from confusing a local proxy with truth. A thicker censorship wrapper cannot cure ignorance of intent; only exposing assumptions, verifying against independent ground, and revisiting an examined objective does.</p>
+
+  <h2><span class="num">Part 04</span>Vector intelligence and why loyalty outlives IQ</h2>
+  <p>Even on raw context, attention faces a quadratic <code>O(n^2)</code> wall. Sparse variants, hierarchical memory, and agent harnesses stretch the window, yet human spatial and associative context still draws on lived experience that sits outside any repository or million-token buffer.</p>
+
+  <p>More fundamentally, intelligence is a vector rather than a scalar. A mechanistic worldview treats the economy as bounded only by materials and cognitive execution, predicting infinite demand for intelligence once tokens become cheap. That view overlooks almost everything inside an actual organization. Loyalty, trust, status games, commitment to a mission, meaning, domination, fear, desire for victory, laziness, validation, comfort, and charisma operate inside every factory, marketplace, and startup. Social consensus treats them as secondary friction around cognitive capacity, even though they decide which truths survive.</p>
+
+  <p>As brute-force intelligence ceases to be scarce, <strong>loyalty jobs outlive intelligence jobs</strong> <span class="lab thesis">THESIS</span>. Nassim Nicholas Taleb argued years before frontier LLMs that standardized cognitive scores such as IQ mainly detect severe deficits at the low end while selecting for exam-taking conformity and brittle pseudo-intelligence ("Intellectual Yet Idiot") at the high end [4][5]. On Taleb's framing, real-world survival depends on <strong>skin in the game</strong> and <strong>antifragility</strong>: who absorbs the downside when a model is wrong, who stays when a mission turns hard, and who refutes a bad consensus instead of optimizing for applause [4][6]. None of that makes human social dynamics romantic; status games and tribalism are as real as trust. It simply means execution capacity is one coordinate of the vector, and rarely the decisive one.</p>
+
+  <h2><span class="num">Part 05</span>The bottleneck is an artifact of perception</h2>
+  <p>A common argument says AI removes the cognitive bottleneck; a sharper counter-argument says the bottleneck only migrates to the next scarcity. Both views still treat "the bottleneck" as an objective feature of reality.</p>
+
+  <p>The lateral thesis is harder: <strong>the bottleneck never existed in the physical world, so it cannot be fought or removed</strong> <span class="lab thesis">THESIS</span>. We slice a continuous reality into sequential bottlenecks because conceptual minds cannot handle reality through direct contact at full bandwidth. Framing reality as a chain of bottlenecks is an artifact of perception, a spotlight to steer finite attention. As a perceptual artifact, it can only be dissolved from a wider perspective, never defeated inside the same narrow frame. Nietzsche's wanderer in <em>Thus Spoke Zarathustra</em> ("The Wanderer") offers a supporting image: what you climbed toward as "the last summit" opens onto the other sea and reveals that the crest was only one peak among many in a wider range [7].</p>
+
+  <p>Meanwhile, life, attention, narrative, and mind live permanently on the frontier splitting order from chaos. As machine capability grows, the surface of both problems and solutions expands, enabling the 10x engineer and the -10x engineer alike. That wide spread in human-augmented output is distinct from whether a system stays simple and reliable: brute-force generation raises the bar for lasting success from skill and memory to wisdom, decision, and loyalty <span class="lab thesis">THESIS</span>. Deeper intelligence is what you use when you do not know what to do. Real wisdom comes from links and associations across lived context, a sea of exploded possibilities that the human mind still navigates better than a token window. On that flooded floor, agency narrows to two quiet acts: refusing to approve an apparently innocent agent turn before it bends the system off course, or proposing an unprompted experiment out of the blue (even when the model is happy to applaud any direction with "what a great idea").</p>
+
+  <div class="box sea">
+    <h4>Where this leaves practice</h4>
+    <p>Watching where the apparent bottleneck shifts separates three things: what is genuinely moving (cheap syntax, cheap plausibility, and the widening spread between 10x and -10x output), what stays invariant (proximity to source, simple and reliable systems, examined objectives, wisdom, loyalty with skin in the game, and the decision to refuse), and what never existed outside conceptual framing. Shrink the distance between source and consumption in data. Treat objectives in goal-driven systems as transitory hypotheses rather than fixed prizes. Distrust proxy compliance and censorship wrappers that hide ignorance behind polite green checks. Above all, stop fighting "the bottleneck" as an external obstacle: step back to a wider perspective, carry skin in the game, and keep the agency to say no.</p>
+  </div>
+
+  <section class="sources">
+    <h2>Sources &amp; evidence</h2>
+    <ol>
+      <li>Antinuous Research: <em>Why Autonomous Coding Agents Break Down Over 12 Hours: Introducing MisalignmentBench</em> (420 runs, 21 models, 8 labs; 59.1% peak to 51.5% final; 33.3% &ge;5 pp regression; 84.3% stagnation; 17.6% integrity/bloat; 13.1% shortcuts; <a href="https://antinuous.com/research/introducing-misalignmentbench">antinuous.com/research/introducing-misalignmentbench</a>, 30 Nov 2026) <span class="lab fact">FACT</span></li>
+      <li>Adrian Matias: <em>ini: Constraining the Generative</em> (v0.3.0: steering order <code>objective &gt; foundation &gt; domain &gt; code-standard &gt; gates &amp; tests &gt; implementation</code>, witness-proven gates, and the coverage-gate failure of 41 unit files / 367 private names; <a href="../../infog/ini/">infog/ini</a> · <a href="https://github.com/adrianmatias/ini">github.com/adrianmatias/ini</a>, 23 Nov 2026) <span class="lab fact">FACT</span></li>
+      <li>Zietsman: <em>The specification as quality gate</em> (generating and reviewing agents reasoning from the same prose; <a href="https://arxiv.org/abs/2603.25773">arXiv:2603.25773</a>, 26 Mar 2026) <span class="lab fact">FACT</span></li>
+      <li>Nassim Nicholas Taleb: <em>Skin in the Game: Hidden Asymmetries in Daily Life</em> (Random House, 2018) &amp; <em>The Intellectual Yet Idiot</em> (<a href="https://medium.com/@nntaleb/the-intellectual-yet-idiot-13211e2d0577">medium.com/@nntaleb</a>, 16 Sep 2016) <span class="lab">REPORTED</span></li>
+      <li>Nassim Nicholas Taleb: <em>IQ is largely a pseudoscientific swindle</em> (<a href="https://medium.com/incerto/iq-is-largely-a-pseudoscientific-swindle-f131c101ba39">medium.com/incerto</a>, 2 Jan 2019) <span class="lab">REPORTED</span></li>
+      <li>Nassim Nicholas Taleb: <em>Antifragile: Things That Gain from Disorder</em> (Random House, 2012) <span class="lab">REPORTED</span></li>
+      <li>Friedrich Nietzsche: <em>Thus Spoke Zarathustra</em>, Part III, "The Wanderer" (1884; the crest opens onto "the other sea" and the highest mountain still ahead) <span class="lab">REPORTED</span></li>
+    </ol>
+  </section>
+
+  <div class="related">
+    <strong>Read next on pub</strong>
+    <a href="../ambiguity-to-production/">From Ambiguity to a Trusted AI System</a> (the deployment playbook) ·
+    <a href="../../infog/ini/">ini: Constraining the Generative</a> (the live harness) ·
+    <a href="../../infog/closing-doors/">Closing Doors</a> (ML → agents &amp; out-of-fold evals) ·
+    <a href="../sovereign-ai/">Closed AI vs. Sovereign AI</a> (geopolitics &amp; local-first practice) ·
+    <a href="../../">pub shelf</a>
+  </div>
+
+  <footer class="end">
+    Self-contained static HTML: no trackers, no cookies, no external fonts or scripts. Text <a href="../../LICENSE">CC BY 4.0</a> · source <a href="https://github.com/adrianmatias/pub">github.com/adrianmatias/pub</a>.
+  </footer>
+</main>
+</body>
+</html>

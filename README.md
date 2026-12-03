@@ -35,6 +35,7 @@ AGENTS.md                   agent contract
 
 | date | piece | what |
 |---|---|---|
+| 2026-12-03 | [The Next Last Bottleneck](essays/the-next-last-bottleneck/) | distance over intermediate layers, Goodhart's paradox and 12-hour agent regression (MisalignmentBench), Socratic alignment vs. compliance wrappers, AI enabling 10x and -10x output while raising the bar to wisdom, loyalty (Taleb), and bottlenecks as artifacts of perception |
 | 2026-11-25 | [From Ambiguity to a Trusted AI System](essays/ambiguity-to-production/) | six-stage deployment playbook for ML and agentic AI: decision cost first, deterministic-to-generative ladder, ontology &amp; DDD with Clean Architecture boundaries (Evans, Uncle Bob, Matt Pocock), evaluation without clean labels, witness-proven gates, and handover |
 | 2026-11-25 | [Closed AI vs. Sovereign AI](essays/sovereign-ai/) | tokens-to-tasks value-chain move (Druckenmiller) and geopolitical/monetary critique of closed frontier-AI capture paired with lived local-first practice (`ragblog` on one 16 GB GPU, `The Mirror` / Uqbar compiled-memory architecture, `ini`, and bridge to *Tsunami &amp; Printing Press*) |
 | 2026-11-20 | [ini: Constraining the Generative](infog/ini/) | domain modelling, object orientation, and typed deterministic modularity to counterbalance hallucination, untested claims, and unbounded complexity: thirteen witness-proven gates, Deutsch conjectures + deterministic dream loop, eight budgeted skills, and deliberate redundancy on one zoomable map |
