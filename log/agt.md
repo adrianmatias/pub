@@ -316,3 +316,7 @@ Phase: expand -> compress (held locally in `~/pro/pub`, uncommitted awaiting mat
 - **Cross-family review (`deepseek:deepseek-flash` @ `high`; author Gemini, 5 findings -> all accepted & fixed):**
   - `[should-fix] ACCEPT`: removed rhetorical "not X. It is Y" opener in LinkedIn Post 3 and tightened Option C; `[nit] ACCEPT`: fixed duplicated "frame supplies the frame" sentence, changed `~8 min` to `~10 min` read on essay and `pub/index.html` card, dropped uncited Taleb/Jaynes from appendix sources, and softened "four BM25 retrieval fixes" to "four retrieval fixes" matching `wit/README.md`.
 - **Verification:** 0 em/en dashes, 0 banned phrases, 0 `not..but`; headless Chromium `0` SVG `getBBox()` issues across both inline SVGs, true `390px` `scrollWidth = 375 <= 390`; `pub` held locally (`M README.md`, `M index.html`, `?? essays/wit/`).
+
+## reply: published `essays/wit/` live (`c1bd118`)
+
+Committed and pushed `essays/wit/` (`index.html`, `og.png`), updated `index.html` and `README.md`, and `log/agt.md` to `origin/master` at `c1bd118` on mat's instruction (`mat/log/mat.md:2375-2376`). Verified live HTTP 200 on `https://taoaieng.io/pub/essays/wit/` and `https://taoaieng.io/pub/essays/wit/og.png` after GitHub Pages rebuilt.
