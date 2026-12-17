@@ -255,3 +255,50 @@
   - `P3-4 [note] ACCEPT`: unified Round 60 review wording to `14 accepted and fixed, 2 rejected`.
   - `P3-5 [note] REJECT`: `66` pytest tests confirmed directly by `uv run pytest --collect-only -q` (`7+14+6+3+18+18=66`) and `uv run pytest -q` (66 passed).
 - **Verification:** 0 em-dashes, 0 en-dashes, 0 banned AI phrases, 0 `not..but` contrasts, 0 external fonts/scripts/CDNs, `11/11` relative links resolve cleanly from `file://`. Held locally in `~/pro/pub` awaiting mat's approval to commit and push.
+
+## reply: built `infog/triad/` ("The Sovereign Triad: ini · phi · wit") and updated `pub` shelf
+
+Phase: expand -> compress. Built the dedicated Sovereign Triad zoomable map and `#read` essay at `infog/triad/`, wired it onto `pub/index.html` and `pub/README.md`, and coordinated consistent Triad visual assets and README sections across `ini`, `phi`, and `wit` (held locally across all 4 repos awaiting mat's commit/push sign-off).
+
+- **Built (`infog/triad/research/src/{build.py,triad.css,viz.js,data.js}` -> `infog/triad/index.html`, `129,491` B, + `infog/triad/og.png`, `1200x630`):**
+  - 12 tiles in a `4 x 3` grid (`I · ini` cobalt crystal/goals, `II · phi` teal golden spiral/runtime, `III · wit` Egyptian gold Orion/systems, `IV · triad` six directed distillation flows, held tensions, and outward AI engineering work) anchored on disk to `ini@d93e454`, `phi@a2cb3d3` (code baseline `c235e2c`), and `wit@81453f5`.
+  - 7 custom inline SVGs (plus `engine.js` Terminal-Bench 5.0 bar chart) with narrow-screen HTML fallbacks (`nw` branch), zero external assets/CDNs, 100% relative links, and `pub/index.html` (`zoomable maps` + `github.com/adrianmatias/wit` under `elsewhere`) + `pub/README.md` updated.
+- **Cross-family adversarial review (`deepseek:deepseek-flash` @ `high`; author `agy-cli:gemini-4-neon-xhigh`, 2 parallel author-blind passes):**
+  - **Pass 1 (`ini`/`phi`/`wit` assets & READMEs, 8 findings: 7 accepted, 1 rejected):**
+    1. `P1-1 [blocks] ACCEPT (commit gate)`: `ini/assets/` and `phi/assets/phi-triad.svg` are untracked while repos stay uncommitted; surfaced `git add assets/ README.md` explicitly in mat's commit checklist so zero broken images ship.
+    2. `P1-2 [should-fix] ACCEPT`: documented the exact 11-file formula for `882 L` (`foundation.md` 104 + `code-standard.md` 104 + `wiki/learnings.md` 111 + 8 `skills/*/SKILL.md` 563 = `882 L`) in `ini/README.md`.
+    3. `P1-3 [should-fix] ACCEPT`: unified spelling to `distill-dont-link` across `ini/README.md`, `phi/README.md`, `wit/README.md`, and canonical `*-triad.svg` (`sha256: 1428d8dbc6cd`).
+    4. `P1-4 [nit] REJECT`: counter-evidence from `git show 81453f5:README.md` in `wit`: `"Human consciousness ... agentic AI compounds ..."` was already published with that exact capitalization before this round.
+    5. `P1-5 [nit] ACCEPT`: harmonized `wit` summary phrasing to `122 nodes, 356 edges, 62 tensions` across all three READMEs and canonical `*-triad.svg`.
+    6. `P1-6 [nit] ACCEPT`: removed duplicate Triad link from `wit/README.md` `## links`, keeping the single triad overview block under `## the three-vertex triad (working outward)`.
+    7. `P1-7 [nit] ACCEPT`: rewrapped newly added prose in `ini/README.md` and `wit/README.md` at `<= 100` cols.
+    8. `P1-8 [nit] ACCEPT`: documented `#F87171` as the raw-entropy scatter swatch in `ini/README.md` beside `ini-banner.svg`.
+  - **Pass 2 (`pub/infog/triad/` + `pub/index.html` + `pub/README.md`, 11 findings: 10 accepted, 1 rejected):**
+    1. `P2-1 [blocks] ACCEPT`: stated the exact 11-file sum (`foundation.md` 104 + `code-standard.md` 104 + `wiki/learnings.md` 111 + 8 `skills/*/SKILL.md` 563 = `882 L`) directly in `method` and `ini-crystal`.
+    2. `P2-2 [blocks] ACCEPT`: logged this full cross-family adjudication record in `pub/log/agt.md` before finishing.
+    3. `P2-3 [should-fix] ACCEPT`: cited `src[4]` (`phi/wiki/conjectures.md`) in `phi-proof`, achieving 12/12 exact bijective `[1]..[n]` citation coverage.
+    4. `P2-4 [should-fix] ACCEPT`: replaced `"2.5x-11.0x bloat tax"` with exact on-disk ratios from `phi/wiki/conjectures.md` (`2.48x-10.95x` token handicap across R3-R6) and `paper/paper.tex` (`9.5x` on unseen R2-B).
+    5. `P2-5 [should-fix] ACCEPT`: added `(n = 8, Wilson 95% CI 30.6-86.3%, Fisher p = 1.0 vs freehand)` beside `5/8` on both `pub/index.html` and `pub/README.md` (`score-travels-with-its-scope`).
+    6. `P2-6 [should-fix] ACCEPT`: tightened `build.py` `DESC` to `"with counts recomputed on disk 17 December 2026"`.
+    7. `P2-7 [nit] ACCEPT`: changed help legend label `REP` to `REPORTED` to match `pub/AGENTS.md`.
+    8. `P2-8 [nit] ACCEPT`: replaced `"Judgement compounds through tensions, not volume."` with `"Value comes from cross-domain tension edges."`.
+    9. `P2-9 [nit] ACCEPT`: added `(checked 17 Dec 2026)` to the 3 `arcprize.org` source labels in `phi-spiral`.
+    10. `P2-10 [nit] ACCEPT`: added as-of date (`17 Dec 2026`), file path, and `(FACT)` tag to the `phi-proof` chart provenance line.
+    11. `P2-11 [nit] REJECT`: counter-evidence on disk: `ini/domain.md` explicitly lists 5 `###` package headings (`ci, cli, core, gates, ontology`) and 7 mermaid edges; `phi/domain.md` explicitly lists 8 `###` package headings and 23 mermaid edges.
+- **Verification (post-fix):** Headless Chromium desktop (`1440x900`) `0` JS errors, `12` tiles, `0` clipped tiles, `12/12` bijective `[1]..[n]` citations, `0` SVG `getBBox()` issues across all 8 inline SVGs (`pad >= 8px`) and canonical `*-triad.svg`; phone portrait (`390x844`) and landscape (`844x390`) land on `z-far`; true `390px` `#read` feed with all 12 cards and 24 `<details>` open has `scrollWidth = 375 <= 390` (`0` overflow); `0` external assets; `0` em/en dashes; `0` banned phrases; `0` `not..but` contrasts. Held locally awaiting mat's commit/push sign-off.
+
+## reply: polished `infog/triad/` visual identity & icons, audited cross-family, committed and pushed
+
+Phase: compress (visual polish round per mat's prompt `mat/log/mat.md:2366-2369`, then commit & push).
+
+- **Visual polish (`infog/triad/research/src/{triad.css,viz.js,data.js}` -> `infog/triad/index.html`, `150,700+` B, + refreshed `og.png`):**
+  - Replaced ad-hoc mini glyphs with one shared canonical vector symbol library matching `ini-icon.svg` (faceted hexagonal crystal with exact `0.22/0.14/0.28` faces and golden seed), `phi-mark.svg`/`ini-triad.svg` (Fibonacci golden rectangle + 6-turn spiral), `wit-icon.svg` (7-star tilted Orion constellation with exact star palette, walk path, and curved dashed tension chord), and `ini-triad.svg` (proportional tilted Orion's Belt mark).
+  - Aligned `triadTriangleSVG` to the exact canonical `ini-triad.svg` orientation (`wit` apex, `ini` bottom-left, `phi` bottom-right) with uniform `42x42` / `34x34` / `28x28` dark squircle icon badges across desktop SVGs and narrow `#read` cards; scoped every SVG `<defs>` ID uniquely per diagram (`0` duplicate DOM IDs); harmonized all 9 diagrams + `phi-proof` bar chart onto the exact celestial-slate sky (`#131E34 -> #0B111E -> #060911`); added `iniGatesSVG` (`ini-gates`) and `witScaleSVG` (`wit-hash`); updated commit ledger to the newly pushed live commits (`ini@f1ce1a1`, `phi@6e0640e` / code baseline `c235e2c`, `wit@c281f10`).
+- **Cross-family adversarial review (`deepseek:deepseek-flash` @ `high`; author Gemini, 10 findings: 0 blocks, 5 should-fix, 5 nits -> all 10 accepted & resolved):**
+  1. `[should-fix] ACCEPT`: reconciled `iniGatesSVG` bands to the exact 13-gate `ci/gates/table.py` tuple (`STATIC 5`, `STRUCTURE 2`, `CONTRACT 4`, `BEHAVIOUR 2`, with `.githooks/pre-push` noted outside the gate table).
+  2. `[should-fix] ACCEPT`: aligned `iniGatesHTML` to the identical 4-band mapping.
+  3. `[should-fix] ACCEPT`: fixed `phi-spiral` `2,803 kernel LOC` label (`core + hooks + repl + runtime + package entry`; `9,977` total `src/phi/` including CLI, nine backends, and TUI; cited `[2]` `paper/paper.tex`).
+  4. `[should-fix] ACCEPT`: re-rendered `og.png` (`1200x630`, updated `wit · 122 nodes`) after the final build.
+  5. `[should-fix] ACCEPT`: logged this polish round and adjudication record here in `pub/log/agt.md` (mat's prompt lives in `mat/log/mat.md:2366-2369`).
+  6-10. `[nit] ACCEPT (5/5)`: matched `iconOrion` Alnitak `#4C8BF5`, proportional `iconBelt` without extra white core, exact `iconCrystal` opacities/seed ratios, `#131E34` sky top stop, and `witScaleSVG` bar-width comment (`w=282`).
+- **Final mechanical verification:** Headless Chromium `0` JS errors, `0` duplicate DOM IDs, `12` tiles (`0` clipped, `0` vertical overflow), `12/12` bijective `[1]..[n]` citations, `0` SVG `getBBox()`/overlap issues across all 10 SVGs, true `390px` `#read` all-open `scrollWidth = 375 <= 390`, `0` em/en dashes, `0` banned phrases, `0` `not..but`. Committed and pushed to `origin/master`.
