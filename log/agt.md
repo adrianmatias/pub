@@ -302,3 +302,17 @@ Phase: compress (visual polish round per mat's prompt `mat/log/mat.md:2366-2369`
   5. `[should-fix] ACCEPT`: logged this polish round and adjudication record here in `pub/log/agt.md` (mat's prompt lives in `mat/log/mat.md:2366-2369`).
   6-10. `[nit] ACCEPT (5/5)`: matched `iconOrion` Alnitak `#4C8BF5`, proportional `iconBelt` without extra white core, exact `iconCrystal` opacities/seed ratios, `#131E34` sky top stop, and `witScaleSVG` bar-width comment (`w=282`).
 - **Final mechanical verification:** Headless Chromium `0` JS errors, `0` duplicate DOM IDs, `12` tiles (`0` clipped, `0` vertical overflow), `12/12` bijective `[1]..[n]` citations, `0` SVG `getBBox()`/overlap issues across all 10 SVGs, true `390px` `#read` all-open `scrollWidth = 375 <= 390`, `0` em/en dashes, `0` banned phrases, `0` `not..but`. Committed and pushed to `origin/master`.
+
+## reply: built `essays/wit/` ("wit: A Traversable Constellation of Judgement") and updated LinkedIn/X copy
+
+Phase: expand -> compress (held locally in `~/pro/pub`, uncommitted awaiting mat's push sign-off).
+
+- **Built (`essays/wit/index.html`, `essays/wit/og.png`, `index.html`, `README.md`):**
+  - Self-contained static HTML essay anchored at `wit@c281f10` (`122` nodes, `356` typed edges, `62` held tensions, `12` question themes, `15` graph + `13` code gates, `88` pytest tests, `0` runtime deps, `50/50` unique briefs, `1.51e14` unordered walk sets, `5.05e20` ordered rankings, Chao1 `6.38e6` 95% CI `[2.76e6, 1.47e7]`), covering `When not` boundaries, typed edges and held tensions, deterministic BM25F and the hash analogy, `distill-never-transfer` privacy, real decisions moved (`phi` audits and sibling document review), `systems-over-goals`, open conjectures `c1`-`c5`, and the Orion visual identity.
+  - Includes two custom inline SVGs (retrieval pipeline and log10 combinatorial surface), zero external assets/scripts/fonts, `13` relative links valid, `og.png` `1200x630` (`169,426 B`), and desktop/mobile Chromium screenshots in `mat/drafts/wit-launch-2026-12-17/shots/`.
+  - Wired into `pub/index.html` (top of `essays & playbooks`, meta description) and `pub/README.md` (`pieces` table).
+- **Updated LinkedIn/X posts (`mat/drafts/wit-launch-2026-12-17/copy.md`, with a pointer appended to `drafts/phi-launch-2026-12-16/copy.md`):**
+  - 3 LinkedIn posts (wit essay launch, Triad as one entity, tensions and honest misses) + 7-post X thread + 3 standalone X options. All 10 X posts mechanically verified `<= 280` weighted chars (thread `202/225/238/204/253/253/222`; options `166/229/193`).
+- **Cross-family review (`deepseek:deepseek-flash` @ `high`; author Gemini, 5 findings -> all accepted & fixed):**
+  - `[should-fix] ACCEPT`: removed rhetorical "not X. It is Y" opener in LinkedIn Post 3 and tightened Option C; `[nit] ACCEPT`: fixed duplicated "frame supplies the frame" sentence, changed `~8 min` to `~10 min` read on essay and `pub/index.html` card, dropped uncited Taleb/Jaynes from appendix sources, and softened "four BM25 retrieval fixes" to "four retrieval fixes" matching `wit/README.md`.
+- **Verification:** 0 em/en dashes, 0 banned phrases, 0 `not..but`; headless Chromium `0` SVG `getBBox()` issues across both inline SVGs, true `390px` `scrollWidth = 375 <= 390`; `pub` held locally (`M README.md`, `M index.html`, `?? essays/wit/`).
