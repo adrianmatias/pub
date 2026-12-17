@@ -239,3 +239,19 @@
 - **Baptized & moved (`essays/perceptual-bottlenecks/` -> `essays/the-next-last-bottleneck/`):** updated title, `<meta>` tags, `canonical`/`og:*`/`twitter:*` URLs, breadcrumb, `<h1>`, `og.png` (1200x630, 154,273 bytes), `index.html`, and `README.md` to *The Next Last Bottleneck*.
 - **Checks (post-rename):** `check_pub.py` (0 em-dashes, 0 en-dashes, 0 banned phrases, 0 `not..but`, 0 external assets, all relative links resolve); zero stale references outside `log/agt.md`; headless Chromium renders (`1440x1200` essay, `1440x1100` `pub/index.html`, `390x844` mobile, and `og.png`) visually verified clean.
 - **Publishing:** committed and pushed to `origin/master` on mat's instruction (`log/mat.md`, 2026-12-03: *"let me baptize the essay as 'the next last bottleneck' / publish this"*).
+
+
+# 2026-12-17
+
+## reply: built and updated `essays/phi/` (`phi: One Recursive Primitive Over a Framework`, v0.2)
+
+- **Built & updated (`essays/phi/index.html`, `essays/phi/og.png`, `index.html`, `README.md`):**
+  - Self-contained static HTML essay anchored at `phi` commit `c235e2c` (`2,803` kernel LOC, `9,977` total LOC, `66` pytest tests, `13/13` CI gates, `587` distinct completed runs + `8` rolled-back `c16` trials across 9 harnesses), covering harness decay (`c8`), the three-vertex architecture, the Spark checkpoint lesson (`c13`), the 40:1 cost paradox and wire-level CoT amnesia fix (`c11`, `-71%` output), 8-harness (`9`-arm) blind R8-J results + bit-for-bit `c16` rollback, and the completed 5-competitor Terminal-Bench 5.0 `#1` tie (`phi_c17` `5/8` `62.5%` CI `30.6-86.3%`, `$1.70` vs `freehand_fair` `$2.03` `-16.0%`, `0` exc) with an inline dark-mode vector leaderboard, Round 60 cross-family hardening (`deepseek-v4-pro`, `14/16` accepted and fixed), and explicit `0ce1c3f` vs `c235e2c` commit boundary.
+  - Re-rendered `essays/phi/og.png` (`1200x630`, `136 KB`) and desktop (`1440px`), mobile (`390px`), and `pub/index.html` headless Chromium previews.
+- **Cross-family adversarial review (`deepseek:deepseek-flash` @ `high`; author `agy-cli:gemini-4-neon-xhigh`):** 5 findings on the `pub` + launch surface (`0 blocks`, `1 should-fix`, `4 notes`) -> 4 accepted & fixed, 1 rejected:
+  - `P3-1 [should-fix] ACCEPT`: added explicit `exc` footnote on the Slice 3 inline chart (`unscored infra timeouts; opencode also exited non-zero on 5 scored runs: 2 PASS, 3 FAIL`) and labeled valid-pass denominators (`3/7 valid`, `2/7 valid`).
+  - `P3-2 [note] ACCEPT`: added explicit `587` run reconciliation (`357` JSONL + `234` OOF - `4` doubly-judged R6-J - `8` reused `pi_ref` + `8` `phi_c17` R8-J mechanical checks).
+  - `P3-3 [note] ACCEPT`: clarified `8-harness (9 scored arms)` on `pub/index.html` and `pub/README.md`.
+  - `P3-4 [note] ACCEPT`: unified Round 60 review wording to `14 accepted and fixed, 2 rejected`.
+  - `P3-5 [note] REJECT`: `66` pytest tests confirmed directly by `uv run pytest --collect-only -q` (`7+14+6+3+18+18=66`) and `uv run pytest -q` (66 passed).
+- **Verification:** 0 em-dashes, 0 en-dashes, 0 banned AI phrases, 0 `not..but` contrasts, 0 external fonts/scripts/CDNs, `11/11` relative links resolve cleanly from `file://`. Held locally in `~/pro/pub` awaiting mat's approval to commit and push.
