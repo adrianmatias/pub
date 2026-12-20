@@ -320,3 +320,22 @@ Phase: expand -> compress (held locally in `~/pro/pub`, uncommitted awaiting mat
 ## reply: published `essays/wit/` live (`c1bd118`)
 
 Committed and pushed `essays/wit/` (`index.html`, `og.png`), updated `index.html` and `README.md`, and `log/agt.md` to `origin/master` at `c1bd118` on mat's instruction (`mat/log/mat.md:2375-2376`). Verified live HTTP 200 on `https://taoaieng.io/pub/essays/wit/` and `https://taoaieng.io/pub/essays/wit/og.png` after GitHub Pages rebuilt.
+
+# 2026-12-20
+
+## MITNC-1.0 license and model roles
+
+Phase: compress. The vault round applied MITNC-1.0 across the open repos and updated `pub`:
+`LICENSE` and `README.md` section license moved from CC BY 4.0 to MITNC-1.0; home footer, five
+essay footers, the tsunami map footer, and the phi/wit essay code labels now say MITNC-1.0 (0
+`CC BY` left outside the append-only log); `AGENTS.md` section roles and models replaced with the
+2026-12 tier table (`deepseek/deepseek-flash` base, `gemini/gemini-4-hydrogen` capable,
+`gemini/gemini-4-neon` wisdom, dynamic critic, director mat). `infog/ini` stays a dated 23 Nov
+2026 snapshot. Held uncommitted.
+
+## commit push
+
+Prompt (`log/mat.md` 2026-12-20, «commit push each repo»). Committed the MITNC-1.0 and model-roles
+round (`LICENSE`, `README.md`, `AGENTS.md`, `index.html`, the five essay footers, the tsunami map
+footer, this log) and pushed to `origin/master`; GitHub Pages serves `master` from the repo root,
+so the site carries the license on the next deploy.

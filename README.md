@@ -72,4 +72,5 @@ its own; a `cname` here would claim the apex and drop the `/pub` path. Order mat
 
 ## license
 
-[CC BY 4.0](LICENSE): reuse anything with attribution.
+[MITNC-1.0](LICENSE): permissive MIT-style terms for every user except Anthropic, PBC, with
+text-and-data-mining rights reserved.

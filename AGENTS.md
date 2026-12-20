@@ -36,12 +36,20 @@ served as a website: everything committed is published the moment it is pushed.
 
 ## roles and models
 
-| role | model (2026-11) | effort |
-|---|---|---|
-| director | mat | - |
-| integrator | `claude-opus` (plan, fixed cost) or `gemini-4` (pay-per-token complement) | high |
-| lane | `deepseek-v4.1-flash` on the DeepSeek API | max |
-| critic | distinct family from author (`claude-opus` <-> `gemini-4` <-> `deepseek-v4.1-flash`) | high |
+Roles are portable; routes are config. A route is `vendor/model`; `:effort` is the tier it is
+bought at. No skill, gate or test names a model.
+
+| tier | route (2026-12) | effort | billing | for |
+|---|---|---|---|---|
+| director | mat | - | - | direction, judgement, pushes |
+| base | `deepseek/deepseek-flash` | max | per-token, cheap, its own API | lanes, bulk, extraction, drafts |
+| capable | `gemini/gemini-4-hydrogen` | high | plan | plans, merges, code |
+| wisdom | `gemini/gemini-4-neon` | high | plan | judgement nothing cheaper can make |
+| critic | the family that did not write it | high | per-token | review, adversarial passes |
+
+The critic is dynamic and never the author's family. Billing is two purses: a plan never runs
+parallel lanes, a strong per-token route never does bulk. The default pattern is **none**: one
+session, direct; delegate only when the task earns it.
 
 ## skills
 
