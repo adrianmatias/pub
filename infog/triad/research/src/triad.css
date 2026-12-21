@@ -14,12 +14,12 @@
 .tri-card{background:#0f172a;border:1px solid #23324d;border-radius:12px;padding:10px 11px;font-size:12.5px;line-height:1.4}
 .tri-card.v-ini{border-top:3px solid var(--cobalt);background:#101b2b}
 .tri-card.v-phi{border-top:3px solid var(--teal);background:#0e1f24}
-.tri-card.v-wit{border-top:3px solid var(--orion);background:#111a2c}
+.tri-card.v-sah{border-top:3px solid var(--orion);background:#111a2c}
 .tri-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
 .tri-card b{display:block;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .tri-card.v-ini b{color:var(--cobalt-hi)}
 .tri-card.v-phi b{color:var(--teal-hi)}
-.tri-card.v-wit b{color:var(--orion-hi)}
+.tri-card.v-sah b{color:var(--orion-hi)}
 .tri-card .sym{font:500 14.5px var(--serif);color:var(--fg);margin-bottom:3px}
 .tri-card span{color:var(--fg2)}
 .tri-belt{margin-top:8px;background:#0d1628;border:1px solid rgba(232,186,84,.42);border-radius:10px;padding:8px 11px;font-size:12px;color:var(--fg2);display:flex;align-items:center;gap:10px}
@@ -30,12 +30,12 @@
 .flow-row{background:#0f172a;border:1px solid #23324d;border-left:3px solid var(--orion);border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.4}
 .flow-row.f-ini{border-left-color:var(--cobalt);background:#101b2b}
 .flow-row.f-phi{border-left-color:var(--teal);background:#0e1f24}
-.flow-row.f-wit{border-left-color:var(--orion);background:#111a2c}
+.flow-row.f-sah{border-left-color:var(--orion);background:#111a2c}
 .flow-row.f-rust{border-left-color:#e07058;background:#191219}
 .flow-row .dir{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
 .flow-row.f-ini .dir{color:var(--cobalt-hi)}
 .flow-row.f-phi .dir{color:var(--teal-hi)}
-.flow-row.f-wit .dir{color:var(--orion-hi)}
+.flow-row.f-sah .dir{color:var(--orion-hi)}
 .flow-row.f-rust .dir{color:#f87171}
 .flow-row .ans{font:500 14px var(--serif);color:var(--fg);margin:2px 0}
 .flow-row .how{color:var(--fg2);font-size:12.5px}

@@ -403,3 +403,64 @@ Phase: expand (harness in) → compress (one check, one rule; the draft).
   the figure; the SVG from the r1 draft was spliced in. r1 and r2 kept at
   `mat/drafts/sah-essay-2026-12-21/` (`draft-r1.html`, `draft-r2-clean.html`).
 - Held uncommitted; the file waits for mat's validation before propagation to the other surfaces.
+
+## rename wit to sah, propagate the boundary, commit the validated round
+
+Prompt (`log/mat.md` bottom, 2026-12-21): mat updated the anchors steering the project (context at
+the bottom of `mat/log/agt.md`), validates `drafts/sah-essay-2026-12-21/draft-r2-clean.html`,
+commit all this, propagate the update in the steering anchors across the project, and rename `wit`
+to `sah` everywhere with no backward compatibility in names or references.
+
+Scope: pub only; no push. Out: other repos, the CV site, the paper, earlier log entries.
+Binding: public only; plain voice (no em or en dashes, no not-X-but-Y); relative links; gates
+green; `now.md` rewritten; log appended.
+
+Phase: compress (one boundary carried to every surface; one name).
+
+### the commit of the validated state
+
+- `eae24f2` committed the ini install, the anchors, the MIT license, the `sah` essay draft
+  (`essays/wit/index.html` identical to `draft-r2-clean.html`) and the logs, before this round's
+  edits.
+
+### wit to sah
+
+- `git mv essays/wit essays/sah`: canonical, `og:url`, `og:image` and `twitter:image` point at
+  `/pub/essays/sah/`; the breadcrumb says `sah`; the lede drops "keeps the old URL"; the triad
+  title and the read-next list read `ini · phi · sah`; no redirect.
+- `index.html`, `README.md` and `infog/triad/research/src/` (`build.py`, `data.js`, `viz.js`,
+  `triad.css`: title, `SAH` links, `sah-orion`/`sah-hash` ids, `v-sah`/`f-sah` classes,
+  `sahOrionSVG`, `sahScaleSVG`) renamed; map rebuilt; preview SVG renamed and re-rendered
+  (`og.png` 1200x630, `ini · structure`, `phi · runtime`, `sah · judgement`).
+- The `wit` left is the dated history the validated essay tells (Part 05 and "formerly named
+  wit" in its sources).
+
+### the boundary across the shelf
+
+- `index.html`: hero, guide, five cards, triad card ("one method in three parts"), archive and
+  elsewhere lists lose their counts; 11.9 to 5.5 numeric tokens per 100 words.
+- `README.md`: layout and pieces rows; 6.4 to 2.4 per 100 words.
+- `essays/phi/index.html`: rewritten, 15.0 to 5.8 per 100 words (451 to 164 tokens); dates, arXiv
+  ids, conjecture ids, rule thresholds and the 40:1 cost spread stay; the results stay with their
+  scope (matched the best baseline at lower cost; ranked third overall and first on hard gates),
+  the refuted c16 stays public.
+- `sovereign-ai`, `ambiguity-to-production`, `the-next-last-bottleneck`: the ini receipts removed
+  (13 gates, 41 AST-tracked entities, 41 unit files / 367 private names, 12 principles, v0.3.0);
+  the sourced analytic numbers stay; ambiguity-to-production 4.8 to 4.4 and the-next-last-bottleneck 5.3 to 5.0 tokens per 100 words, sovereign-ai unchanged outside its figure text.
+- `infog/ini` and `infog/triad`: narrative fields and display tiles rewritten (no 13/13, no node,
+  edge, tension, LOC or test counts); data, sources and evidence labels stay; both rebuilt.
+  `closing-doors` and `tsunami-and-printing-press` keep their sourced numbers.
+
+### the anchors
+
+- `AGENTS.md`: `## writing` with the boundary rule (115 lines, budget 120).
+- `skills/review/SKILL.md`: in-session critic when the session model differs in family, measure a
+  pattern complaint, rebuild from the validated baseline, record both models (64 lines).
+- Already in place from the install: `foundation.md` rule 9 and `## pub`, the 2026-12 roles table,
+  `wiki/learnings.md`'s over-application line.
+
+### measured
+
+`uv run python -m pub.cli.check`: 9 pieces ok, 0 defects; `uv run python -m ci gates` 13/13
+(`--prove` 13/13); `uv run pytest` 7 passed; 0 em or en dashes on the published pages; 0 `wit`
+outside the dated history in `essays/sah/`.

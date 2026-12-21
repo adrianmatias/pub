@@ -30,6 +30,13 @@ Each round is one breath. **Expand**: generate paths toward the objective, build
 **Compress**: judge against the objective, kill with reasons, fold what survived into fewer
 concepts, lines and files, name the one next move (`skills/compress`). Every round ends compressed.
 
+## writing
+
+- **The prose carries the idea; the counts stay in the repo or the paper.** Delete a number from
+  its sentence: if the claim survives, the number was noise. A claim a reader could act on carries
+  its source and date; a count of the work (gates, tests, lines, nodes, commits) is a receipt, not
+  evidence. The voice is plain (`foundation.md` section `pub`).
+
 ## roles and models
 
 Roles are portable; routes are config. A route is `vendor/model`; `:effort` is the tier it is bought

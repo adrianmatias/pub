@@ -8,7 +8,9 @@ description: Use when a change, plan or artifact needs a critic before it ships.
 The author's model family shares its blind spots: self-review confirms. One independent pass by a
 different family (rotate across available families in `AGENTS.md`, metering pay-per-token critics),
 over a precisely cut context, finds what the author cannot. Verify the critic's family differs from
-the author's before dispatching.
+the author's before dispatching. When the session model differs in family from the artifact's
+author, run the critic pass directly in-session instead of dispatching a child: read only the
+artifacts, the contract and the record, not the author's session. Record both models.
 
 ## what the critic gets
 
@@ -43,11 +45,17 @@ The integrator judges; the critic does not merge.
 3. **Narrow, do not inflate**: a finding may be true of one case and false as stated in general;
    keep the true part.
 4. When several findings share a premise, fix the premise once.
+5. **Measure a pattern complaint**: when the user names a drift (mirroring, inflation, verbosity),
+   count it against the last validated version so the finding carries a number, not an impression.
+6. **Rebuild from the validated baseline** when the artifact mixes good fixes with a systematic drift:
+   start from the last version the user validated and re-apply only the accepted changes. Leave the
+   reviewed artifact untouched and write the fix beside it, so `path:line` evidence stays valid.
 
 ## record
 
-In `log/agt.md`: the critic's model, how many findings, kept and killed with one-line reasons. A
-pattern that recurs across reviews is a lesson for `wiki/learnings.md`, or a gate.
+In `log/agt.md`: the critic's model and the author's, how many findings, kept and killed with
+one-line reasons (killed candidates included: they show what was checked and holds). A pattern
+that recurs across reviews is a lesson for `wiki/learnings.md`, or a gate.
 
 ## when not to review
 
