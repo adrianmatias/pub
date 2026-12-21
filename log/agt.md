@@ -542,3 +542,55 @@ delete test included); and the brief cited the wrong commit for the pre-rewrite 
 13/13; sah check 0 findings, gates 13/13; inc 13/13; opo 14/14; job 13/13. Headless Chromium at
 390 px: 0 JS errors, 0 SVG text overflow, 0 horizontal overflow on the index, the two essays and
 the triad map. 0 em or en dashes added. Committed in `pub`; not pushed.
+
+## verify the published shelf after mat's push
+
+Prompt (`log/mat.md` bottom): mat pushed; `https://taoaieng.io/pub/essays/wit/` returned 401 as
+clicked from `https://taoaieng.io/pub/`; verify and complete the publishing.
+
+Reading: the pushed tree is `426c177` (local `master` equals `origin/master`); the question is
+whether the Pages deploy from that commit is live and consistent, and whether anything on the
+published shelf is left pointing at the old name.
+
+Phase: compress (no code change; verify, one metadata fix).
+
+### verified live
+
+- Pages: `repos/adrianmatias/pub/pages` has no `cname` (correct: a cname here would claim the apex
+  and drop `/pub`), source `master` `/`, build `built` from `426c177` (17:36:37 to 17:37:04 UTC,
+  no error); the user site `adrianmatias.github.io` carries `cname taoaieng.io`, https enforced.
+- `https://taoaieng.io/pub/` and `https://taoaieng.io/pub/essays/sah/` are byte-identical to the
+  committed files; the home page links `essays/sah/`, not `essays/wit/`.
+- `essays/wit/` is now GitHub Pages' plain 404 (`Page not found`), on the apex and on `www`;
+  `adrianmatias.github.io/pub/...` 301s to the apex, as configured. The 401 mat saw came from the
+  window between the push and the finished build, or from the 600 s cache on the previous home
+  page; nothing in the current state returns 401.
+- Crawl from the home page (181 URLs under `/pub/`): every page, preview, stylesheet and archive
+  path returns 200, except two pre-existing archive links (below) and the map pieces' inline JS
+  template strings, which are not links. Ten pieces: canonical and `og:url` equal their own URL,
+  `og:image` 200, 1200x630 PNG.
+- The CV site and the principles page reference only `/pub/` and `/pub/infog/triad/` (both 200);
+  no public repo README links to `/pub/essays/wit/`. The dated rename history stays in the essay.
+- GitHub repo contents: `essays/` holds `sah`, no `wit`.
+
+### completed
+
+- `gh repo edit adrianmatias/pub --homepage https://taoaieng.io/pub/`: the About link pointed at
+  the legacy `https://adrianmatias.github.io/pub/` (which still 301s). Description already named
+  `taoaieng.io/pub`.
+
+### known gaps (not fixed here)
+
+- Old external links to `essays/wit/` (shared on 17 Dec) now 404. No redirect is kept, per the
+  rename instruction; a stub folder would need its own `og.png` to pass `pub.cli.check`. mat
+  decides.
+- `archive/github/ragblog.html`: `run/compare.ipynb` and `run/query_gpt_oss_20b.ipynb` 404. The
+  README snapshot was flattened into `archive/github/`, so its repo-relative links lost their
+  root; the source files live at `ml-sandbox/ragblog/run/` (verified 200). Predates this round
+  (archive round); the fix belongs in `tools/render.py` against the source map in
+  `archive/README.md`, not in the archived text.
+
+### measured
+
+`uv run python -m pub.cli.check`: 9 pieces ok, 0 defects; `uv run python -m ci gates` 13/13;
+`uv run pytest` 7 passed. Live crawl: 171 of 173 real URLs 200 (the 2 archive links above).

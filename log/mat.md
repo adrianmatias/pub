@@ -92,3 +92,8 @@ ok
 
 - good, but we need some overall numbers to have an tangible feeling of the dimension, the size, the cardinality, about the single problem a piece of writing is about. the impact of the main thesis, the solution, the alternative.
 - try encoding this in the steerling ladder and propagate again
+
+## prompt
+i have pushed
+https://taoaieng.io/pub/essays/wit/ returns 401. as clicked in https://taoaieng.io/pub/
+verify/complete the publishing
