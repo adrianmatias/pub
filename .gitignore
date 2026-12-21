@@ -3,3 +3,11 @@
 .idea/
 # raw pulls (the archive keeps the distilled copy, not the scrape)
 .raw/
+# The harness environment and tool caches (the lock, uv.lock, is committed)
+.venv/
+__pycache__/
+*.pyc
+.coverage
+.pytest_cache/
+.ruff_cache/
+.tmp/

@@ -1,36 +1,63 @@
 ---
 name: compress
-description: Use when a round ends or docs grow. Judge, fold, check.
+description: Use when a round ends, or code, docs or skills have grown. Judge, kill, fold, measure.
 ---
 
 # compress
 
-Expansion builds; compression is where the shelf stays sharp. Apply it to pieces, docs, and
-agent instructions at the end of every round so context stays lean and every line earns its place.
+The contraction half of every round. Expansion builds; compression is where the project learns.
+It applies to three things at once - the code, the documents, and the harness itself - because a
+harness that only grows exhausts the context it was meant to save and overfits to yesterday's task.
 
 ## the cycle
 
-1. **Judge against `pub`'s purpose.** For every thread opened in the round: does it belong on the
-   public shelf, cited and self-contained? Keep, cut with a reason, or note as a known gap.
-2. **Fold what survived** into fewer concepts, tighter prose, and shared assets (one map engine,
-   one CSS base, zero copy-pasted boilerplate).
-3. **Measure** before finishing: tile counts, source counts, HTML size, `AGENTS.md` lines (budget
-   ≤ 120), each skill's lines (budget ≤ 150), desktop/mobile/390 px overflow (0 px).
-4. **Close cleanly** in `log/agt.md` with what changed, what was verified, and what waits on mat.
+1. **Name the phase.** Say at the start of a round whether it expands or compresses. A round may do
+   both, but it ends compressed.
+2. **Judge against the objective.** List the threads the round opened. For each: does it move the
+   target in `objective.md`? Keep, kill with a one-line reason, or park it in `now.md`.
+3. **Fold what survived** into fewer concepts, lines and files (below).
+4. **Measure.** Before and after: lines of code, number of public classes and free functions, test
+   lines, `AGENTS.md` and skills lines, learnings lines. Report the delta honestly - a compression
+   that grew the line count says why (a kernel concept often does, before the waves that use it).
+5. **Name the one next move** in `now.md`.
 
-## pieces & engine
+## code
 
-- **One shared engine**: fix map/mobile bugs once in `infog/closing-doors/research/src/engine.js`
-  and propagate; never let pieces diverge into incompatible forks.
-- **No filler**: cut adjectives, throat-clearing, and unverified numbers. A gap drawn honestly beats
-  a padded paragraph.
-- **Reproducible builds**: keep each piece's readable sources and `build.py` under
-  `infog/<slug>/research/src/`, assembling one standalone `infog/<slug>/index.html`.
+- **Redundancy is the signal.** The same literal, status string, dict shape or file-reading idiom
+  in several places is a concept without a home. Survey it (grep, or an AST count), give it one home
+  in `core/`, switch the callers green, ratchet the count.
+- **A table for a cascade**, a library call for hand-rolled code, a dataclass for a pydantic model
+  nothing serialises, a dead path deleted.
+- Deleting docstrings or squeezing lines is not compression.
+- Ratchets: after the fold, `uv run python -m ci gates --record`.
 
-## docs & skills
+## documents
 
-- **One fact, one home**: `README.md` owns why/layout/pieces/publish; `AGENTS.md` owns agent rules,
-  roles, and the skill table; `index.html` owns the public shelf listing. Keep them in sync.
-- **Logs stay append-only**: never rewrite, reorder, or compress `log/mat.md` or `log/agt.md`.
-- **Budget discipline**: keep `AGENTS.md` ≤ 120 lines and every `skills/*/SKILL.md` ≤ 150 lines with
-  a ≤ 60-char trigger description. Pay for added lines by pruning weaker ones.
+- One fact, one home. A fact in two pages is moved to the one that owns it and linked from the
+  other.
+- `now.md` holds what is true today; it is rewritten, not appended.
+- Update `wiki/conjectures.md` when a bet settles; never let settled claims linger open.
+- Logs are append-only and never compressed: they are the record compression is judged against.
+
+## the harness (skills, AGENTS.md, learnings)
+
+The harness gate holds the budgets; this is how to stay under them with more knowledge, not less.
+
+- **Replay**: read the round's `log/agt.md` entries since the last compression. What procedure was
+  done twice? What failed twice for the same reason?
+- **Promote**: a procedure done twice becomes a skill or a section of one; a lesson becomes one line
+  in `wiki/learnings.md`, under the failure class it prevents, with its evidence; a new strategic or
+  architectural bet enters `wiki/conjectures.md` with its falsifier.
+- **Merge**: two skills whose triggers overlap become one; a skill section nobody followed in the
+  last rounds is deleted; detail that is read rarely moves to the skill's `references/`.
+- **Rank**: learnings are ordered by the cost of the failure they prevent; the bottom of a full
+  list is the first to go.
+- **Generalise or keep local**: a skill or lesson that held in two projects goes upstream to ini
+  (`skills/harvest`); one that names this project's files stays here.
+- **Overfitting test**: a rule that mentions a single incident's file names or numbers in its
+  imperative is a log entry pretending to be a rule. Restate it as the class of failure, keep the
+  incident as its evidence.
+
+## close
+
+Gates green, the deltas in `log/agt.md`, the next move in `now.md`.

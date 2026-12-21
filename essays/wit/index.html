@@ -3,35 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wit: A Traversable Constellation of Judgement · tao · ai · eng</title>
-<meta name="description" content="How wit compiles judgement into a pure-stdlib graph of 122 dated claims, 356 typed edges, and 62 held tensions, queried by deterministic BM25F with zero runtime dependencies and an honest miss.">
+<title>sah: A Traversable Constellation of Judgement · tao · ai · eng</title>
+<meta name="description" content="How sah compiles judgement into a graph of dated claims, boundaries and held tensions, kept as plain Markdown and walked lexically: a budgeted brief or an explicit miss.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="canonical" href="https://taoaieng.io/pub/essays/wit/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="tao · ai · eng">
-<meta property="og:title" content="wit: A Traversable Constellation of Judgement">
-<meta property="og:description" content="122 dated claims, 356 typed edges, 62 held tensions, pure-stdlib BM25F, zero model calls per hop, and the hash test that keeps private vaults private.">
+<meta property="og:title" content="sah: A Traversable Constellation of Judgement">
+<meta property="og:description" content="Judgement as a graph of dated claims with boundaries and held tensions, kept as plain Markdown and walked lexically: a budgeted brief, or an explicit miss, with no model call per hop.">
 <meta property="og:url" content="https://taoaieng.io/pub/essays/wit/">
 <meta property="og:image" content="https://taoaieng.io/pub/essays/wit/og.png">
 <meta property="og:image:secure_url" content="https://taoaieng.io/pub/essays/wit/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="wit: A Traversable Constellation of Judgement">
+<meta property="og:image:alt" content="sah: A Traversable Constellation of Judgement">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="wit: A Traversable Constellation of Judgement">
-<meta name="twitter:description" content="122 dated claims, 356 typed edges, 62 held tensions, pure-stdlib BM25F, zero model calls per hop, and the hash test that keeps private vaults private.">
+<meta name="twitter:title" content="sah: A Traversable Constellation of Judgement">
+<meta name="twitter:description" content="Judgement as a graph of dated claims with boundaries and held tensions, kept as plain Markdown and walked lexically: a budgeted brief, or an explicit miss, with no model call per hop.">
 <meta name="twitter:image" content="https://taoaieng.io/pub/essays/wit/og.png">
 <meta name="author" content="Adrian Matias">
 <meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-21">
 <style>
 :root{
   --bg:#0b0b0c; --bg2:#111113; --card:#141416; --line:#26262a; --line2:#34343a;
   --fg:#ebe8e2; --fg2:#b9b4ab; --fg3:#7d786f;
-  --gold:#d4ad3a; --gold2:#8f7524; --goldsoft:rgba(212,173,58,.10);
+  --gold:#d4ad3a; --goldsoft:rgba(212,173,58,.10);
   --sea:#4fb3a9; --seasoft:rgba(79,179,169,.10);
-  --rust:#d0694a; --rustsoft:rgba(208,105,74,.10);
-  --ink:#8f9bd6;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -50,33 +49,19 @@ h1{font:500 clamp(32px,6vw,46px)/1.08 var(--serif);color:var(--fg);letter-spacin
 .meta{font:12px var(--mono);color:var(--fg3);display:flex;flex-wrap:wrap;gap:8px 18px;padding-bottom:28px;border-bottom:1px solid var(--line)}
 h2{font:500 25px/1.22 var(--serif);color:var(--fg);margin:52px 0 14px;letter-spacing:-.01em}
 h2 .num{font:12px var(--mono);color:var(--gold);letter-spacing:.14em;display:block;margin-bottom:5px;text-transform:uppercase}
-h3{font:600 18px/1.35 var(--serif);color:var(--fg);margin:28px 0 10px}
 p{margin:0 0 16px}
-p strong,li strong{color:var(--fg);font-weight:600}
-ul,ol{margin:0 0 18px;padding-left:22px}
-li{margin:0 0 9px}
+p strong{color:var(--fg);font-weight:600}
 code{font:13.5px var(--mono);color:var(--fg);background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
 blockquote{margin:24px 0;padding:16px 20px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;color:var(--fg);font-style:italic}
 blockquote footer{margin-top:8px;font:normal 12px var(--mono);color:var(--fg3)}
 .box{background:linear-gradient(160deg,var(--goldsoft),transparent 52%),var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:26px 0}
 .box.sea{background:linear-gradient(160deg,var(--seasoft),transparent 52%),var(--card)}
-.box.rust{background:linear-gradient(160deg,var(--rustsoft),transparent 52%),var(--card)}
 .box h4{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 .box.sea h4{color:var(--sea)}
-.box.rust h4{color:var(--rust)}
-.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box p:last-child{margin-bottom:0}
 .fig{margin:28px 0;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px}
 .fig svg{display:block;width:100%;height:auto}
 .fig figcaption{margin-top:10px;font:12.5px/1.5 var(--sans);color:var(--fg3)}
-.tbl-wrap{overflow-x:auto;margin:22px 0}
-table{width:100%;border-collapse:collapse;font:14px/1.5 var(--sans);min-width:520px}
-th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:500}
-td strong{color:var(--fg)}
-.numcol{font-family:var(--mono);white-space:nowrap}
-.lab{display:inline-block;font:10px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:4px;border:1px solid var(--line2);color:var(--fg3);vertical-align:middle;margin-left:4px}
-.lab.fact{border-color:rgba(79,179,169,.4);color:var(--sea)}
-.lab.thesis{border-color:rgba(212,173,58,.45);color:var(--gold)}
 .sources{margin-top:52px;padding-top:24px;border-top:1px solid var(--line);font:13.5px/1.6 var(--sans);color:var(--fg3)}
 .sources h2{font:500 13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);margin:0 0 14px}
 .sources ol{padding-left:20px}
@@ -90,74 +75,58 @@ footer.end a{color:var(--fg3);text-decoration:underline}
 @media (max-width:600px){main{padding:36px 16px 72px}body{font-size:16px}.box{padding:16px 16px}.fig{padding:14px 10px 10px}}
 </style>
 </head>
+
 <body>
 <main>
   <nav class="crumb"><a href="../../">pub</a><span>/</span><span>essays</span><span>/</span><span>wit</span></nav>
 
   <div class="kicker">essay · judgement, systems &amp; sovereign memory</div>
-  <h1><code>wit</code>: A Traversable Constellation of Judgement</h1>
-  <p class="lede">A model can recall every book ever written and still miss the one principle that decides a hard call. Over fourteen crawl rounds, <code>wit</code> distilled 122 dated claims, 356 typed edges, and 62 held tensions into plain Markdown queried by pure-stdlib BM25F with zero runtime dependencies and zero model calls per hop.</p>
+  <h1><code>sah</code>: A Traversable Constellation of Judgement</h1>
+  <p class="lede">A model can recall every book ever written and still miss the one principle that decides a hard call. <code>sah</code>, the ancient Egyptian name of Orion, is a graph of dated claims kept as plain Markdown: one claim per node, the boundary where it stops, typed edges between claims, and the tensions that hold at once. An agent walks it with lexical search and gets a brief, or an explicit miss. The repository was called <code>wit</code> until 20 Dec 2026, and this page keeps the old URL.</p>
   <div class="meta">
     <span>Adrian Matias</span>
-    <span>17 Dec 2026</span>
-    <span>~10 min read</span>
-    <span><a href="https://github.com/adrianmatias/wit">code (MITNC-1.0)</a> · <a href="../../infog/triad/">Sovereign Triad map</a></span>
+    <span>17 Dec 2026 · revised 21 Dec 2026</span>
+    <span>~9 min read</span>
+    <span><a href="https://github.com/adrianmatias/sah">code (MIT)</a> · <a href="../../infog/triad/">Sovereign Triad map</a></span>
   </div>
 
   <div class="box">
     <h4>Main thesis</h4>
-    <p>Model weights store the public web, diluted across trillions of parameters, while personal principles are recalled unevenly and context files rot. Under the third vertex of the Sovereign Triad (<a href="../../infog/triad/">ini · phi · wit</a>), judgement becomes a deterministic graph on disk: every node is one dated claim with a <code>When not</code> boundary, and every edge is a typed assertion, including 62 held tensions that never get flattened. Pure lexical BM25F with curated <code>Recall</code> keys gives an honest miss and high output cardinality (<code>50/50</code> distinct briefs; <code>1.51e14</code> structural node sets) without embeddings, vector databases, or per-hop LLM calls <span class="lab thesis">THESIS</span>.</p>
+    <p>Model weights hold the public web, blurred across trillions of parameters; personal principles come back unevenly, and a pile of context files drifts. Under the third vertex of the sovereign triad (<a href="../../infog/triad/">ini · phi · sah</a>), judgement becomes a small graph on disk: every node is one dated claim with a <code>When not</code> boundary, every edge is a typed assertion, and a tension keeps both ends with the context that picks a side. A lexical walk over curated <code>Recall</code> keys returns a budgeted brief or an explicit miss, with no embeddings and no model call per hop.</p>
   </div>
 
-  <h2><span class="num">Part 01</span>Weights dilute priors, and context files do not scale</h2>
-  <p>When an agent hits a hard tradeoff, reciting the consensus web is rarely the bottleneck. What matters is the specific judge who has already faced a comparable tradeoff, written down the losing side, and named the context that picks a winner. Placing a handful of essays into a context window works for one session, then bloats, drifts, and forces the model to re-read prose instead of walking structured claims.</p>
+  <h2><span class="num">Part 01</span>Weights blur priors, and context files drift</h2>
+  <p>When an agent hits a hard tradeoff, the consensus web is rarely the bottleneck. What decides is the specific judge who has faced a comparable tradeoff, wrote down the losing side, and named the context that picks a winner. A handful of essays in a context window works for one session, then drifts, and asks the model to re-read prose to find one principle.</p>
 
-  <p>In <a href="../the-next-last-bottleneck/">The Next Last Bottleneck</a> the claim was that distance from the source degrades work across data, agents, and alignment. In <a href="../sovereign-ai/">Closed AI vs. Sovereign AI</a> and <a href="../ambiguity-to-production/">From Ambiguity to a Trusted AI System</a>, sovereign local-first practice and deterministic boundary proofs carried that idea into deployment. <code>wit</code> makes the same move for judgement itself: compile lived principles into dated, queryable claims rather than keeping a growing pile of notes <span class="lab fact">FACT</span>.</p>
+  <p>In <a href="../the-next-last-bottleneck/">The Next Last Bottleneck</a> the claim was that distance from the source degrades work across data, agents and alignment. In <a href="../sovereign-ai/">Closed AI vs. Sovereign AI</a> and <a href="../ambiguity-to-production/">From Ambiguity to a Trusted AI System</a>, sovereign practice and deterministic boundary proofs carried it into deployment. <code>sah</code> makes the same move for judgement: compile lived principles into dated, queryable claims rather than keeping a growing pile of notes.</p>
 
   <blockquote>
     Real wisdom comes from links and associations across lived context, a sea of exploded possibilities that the human mind still navigates better than a token window.
     <footer>Adrian Matias, <a href="../the-next-last-bottleneck/">The Next Last Bottleneck</a> (2026-12-03)</footer>
   </blockquote>
 
-  <p>Within the Sovereign Triad, <code>ini</code> is the cobalt crystal of structure and bounded goals (6-tier steering ladder, 13 witness-proven gates), <code>phi</code> is the teal golden spiral of recursive runtime execution (one <code>invoke</code> primitive, 2,803 kernel LOC), and <code>wit</code> is the Egyptian gold Orion constellation of systems and judgement <span class="lab fact">FACT</span>. Each repository stays completely decoupled and runnable offline; lessons move between them only by deliberate semantic distillation (<code>distill-dont-link</code>).</p>
+  <p>Inside the sovereign triad, <code>ini</code> is the cobalt crystal of structure and bounded goals, <code>phi</code> the teal golden spiral of the runtime, and <code>sah</code> the gold Orion constellation of systems and judgement. Each repository opens from disk and runs offline alone; lessons cross between them only by deliberate distillation (<code>distill-dont-link</code>).</p>
 
   <h2><span class="num">Part 02</span>One claim, one boundary, typed edges</h2>
-  <p>The foundational statement of <code>wit</code> from 2026-12-15 was direct: the lines between professional, personal, public and private, technical and human should dissolve in one graph, <code>ini</code> is objective-driven while <code>wit</code> is system-driven with no end, and all truth contains paradoxes <span class="lab fact">FACT</span>. The architecture answers with a deliberately narrow unit: one Markdown file in <code>graph/units/&lt;id&gt;.md</code>, one dated claim in one state, with a <code>When not</code> boundary saying exactly where the claim stops <span class="lab fact">FACT</span>.</p>
+  <p>The foundational statement of <code>sah</code>, dated 2026-12-15, was direct: the lines between professional, personal, public and private, technical and human, should dissolve in one graph; <code>ini</code> is objective-driven while <code>sah</code> is system-driven with no end; and all truth contains paradoxes. The architecture answers with a narrow unit: one Markdown file under <code>graph/units/&lt;id&gt;.md</code>, one dated claim in one state, and a <code>When not</code> boundary that says where the claim stops.</p>
 
-  <div class="tbl-wrap">
-    <table>
-      <thead>
-        <tr><th>slice on disk (2026-12-17)</th><th class="numcol">count</th><th>what it holds</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Nodes</strong> (<code>graph/units/*.md</code>)</td><td class="numcol"><strong>122</strong></td><td>45 principles, 32 verdicts, 22 works, 14 people, 9 systems</td></tr>
-        <tr><td><strong>Typed edges</strong> (<code>graph/seed.md</code>)</td><td class="numcol"><strong>356</strong></td><td>121 <code>refines</code>, 105 <code>instantiates</code>, 62 <code>tensions</code>, 56 <code>grounds</code>, 10 <code>precedes</code>, 2 <code>answers</code></td></tr>
-        <tr><td><strong>Held tensions</strong></td><td class="numcol"><strong>62</strong></td><td>both ends hold; a context picks a side; flattening is forbidden</td></tr>
-        <tr><td><strong>Question themes</strong> (<code>graph/themes.md</code>)</td><td class="numcol"><strong>12</strong></td><td>from <code>decide-under-uncertainty</code> to <code>the-graph-itself</code>; themes are questions</td></tr>
-        <tr><td><strong>Graph + code gates</strong></td><td class="numcol"><strong>15 + 13</strong></td><td><code>wit check</code> 0 findings, <code>ci gates</code> 13/13 green, 88 pytest tests (32 gate-witness)</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="fig" style="margin-top:-8px;padding:10px 14px;font:12px/1.5 var(--sans);color:var(--fg3);border-color:var(--line)">Counts recomputed directly on disk at <code>wit@c281f10</code> on 17 Dec 2026 (<a href="https://github.com/adrianmatias/wit">github.com/adrianmatias/wit</a>) <span class="lab fact">FACT</span>.</p>
+  <p>Every unit carries a <strong>Claim</strong>, a <strong>Why</strong> with its source, a <strong>When not</strong> limit, a <strong>Bearing</strong> line naming the decision it moves, <strong>Recall</strong> aliases in the words a stranger would type, and a date in the footer. A claim read in 2024 and a claim revised in 2026 are different records. A node earns its place by changing a decision: if no decision moves, the next compress deletes it.</p>
 
-  <p>Every unit carries a <strong>Claim</strong>, a <strong>Why</strong> with its source, a <strong>When not</strong> limit, a <strong>Bearing</strong> line saying what decision it moves, <strong>Recall</strong> aliases in the words a stranger would type, and a footer date. A claim read in 2024 and revised in 2026 are different records. If no decision moves, the next compress deletes the node <span class="lab fact">FACT</span>.</p>
+  <p>An edge is a claim too, and it names its kind: <code>grounds</code>, <code>refines</code>, <code>instantiates</code>, <code>tensions</code>, <code>answers</code>, <code>precedes</code>, <code>contradicts</code>. There is no bare related-to edge. A theme in <code>graph/themes.md</code> is a question, and its words are the terms that reach the nodes answering it, so the graph is entered by what you are asking, as well as by a name.</p>
 
-  <p>Three units show the texture. <code>proof-over-prose</code> ("Evidence before claims. Validation returns failing cases, not adjectives. A number typed into prose is a bug even when it is right. Cite or omit.") anchors 26 edges and 10 tensions. <code>keep-the-uncertainty</code> ("A number without its spread is an anecdote. 7/10 is not a 70% chance of done.") carries 22 edges and grounds two-sided falsifiers. <code>score-travels-with-its-scope</code> ("A benchmark score is read with its scope, its n and its rank, never alone; a score stripped of them is an advertisement.") entered straight from a live review round where three release surfaces dropped the same three qualifiers <span class="lab fact">FACT</span>.</p>
+  <p>Three units show the texture. <code>proof-over-prose</code> puts evidence before claims: a number typed into prose is a bug even when it is right, so it is computed or omitted; a claim a reader could act on carries its source and date; the prose carries the idea, and a count of the work is a receipt that stays in the repo or the paper. <code>keep-the-uncertainty</code> says a number without its spread is an anecdote, and that 7/10 is not a 70% chance of done. <code>score-travels-with-its-scope</code> reads a benchmark score with its scope, its n and its rank, never alone, because a score stripped of them is an advertisement; it entered straight from a live review round where the same qualifiers were dropped from a released score.</p>
 
-  <p><strong>Contradictions stay.</strong> <code>wit</code> stores 62 tension edges because hard decisions are tradeoffs. The graph holds its own founding claim <code>dissolve-lines</code> (one graph for work and life) right beside <code>forced-unification</code> and <code>values-hierarchy</code>, which warn that forcing one pattern onto splinters can compress accurately while killing the nuance. It holds <code>graph-retrieval-bounds</code> next to <code>llm-wiki-method</code>: a nested wiki wins on open-ended synthesis across forty notes, while atomic claims with <code>When not</code> limits win on narrow, high-stakes decisions <span class="lab fact">FACT</span>.</p>
-
-  <h2><span class="num">Part 03</span>The hash analogy: deterministic traversal and high cardinality</h2>
-  <p>Most personal knowledge systems reach for vector embeddings or an LLM on every retrieval hop. <code>wit</code> starts from the opposite principle: keep retrieval deterministic, inspectable, and offline. <code>pyproject.toml</code> declares <code>dependencies = []</code>; the CLI is pure Python standard library over local Markdown files, with zero API keys and zero model calls per query <span class="lab fact">FACT</span>.</p>
+  <p><strong>Contradictions stay.</strong> Hard decisions are tradeoffs, so a tension edge holds both ends and names the context that picks a side. The graph holds its own founding claim <code>dissolve-lines</code> (one graph for work and life) beside <code>forced-unification</code>, which warns that a pattern fitted onto a splinter compresses accurately and kills the nuance, and beside <code>values-hierarchy</code>, which orders family against career time when they collide. It holds <code>graph-retrieval-bounds</code> next to <code>llm-wiki-method</code>: a nested wiki wins on open-ended synthesis across many notes, while atomic claims with <code>When not</code> limits win on narrow, high-stakes decisions.</p>
 
   <figure class="fig">
-    <svg viewBox="0 0 700 248" role="img" aria-label="wit retrieval pipeline: 122 units and 356 edges on disk, pure-stdlib BM25F walk, budgeted brief or honest miss">
+<svg viewBox="0 0 700 248" role="img" aria-label="sah retrieval pipeline: claims and typed edges on disk, pure-stdlib BM25F walk, budgeted brief or honest miss">
       <rect x="4" y="4" width="692" height="240" rx="12" fill="#0b0f1c" stroke="#23324d" stroke-width="1.3"/>
-      <text x="20" y="30" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="#e8ba54" letter-spacing="1.2">FROM CLAIM GRAPH TO DECISION IN 1 TO 4 KB · ZERO MODEL CALLS PER HOP</text>
+      <text x="20" y="30" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="#e8ba54" letter-spacing="1.2">FROM CLAIM GRAPH TO DECISION · ZERO MODEL CALLS PER HOP</text>
 
       <rect x="20" y="46" width="152" height="112" rx="9" fill="#111a2c" stroke="#e8ba54" stroke-opacity=".8" stroke-width="1.3"/>
       <text x="32" y="66" font-family="ui-monospace,Menlo,monospace" font-size="9.2" font-weight="700" fill="#f7dc94">1 · GRAPH ON DISK</text>
-      <text x="32" y="86" font-family="system-ui,sans-serif" font-size="11.5" fill="#ebe8e2">122 units · 356 edges</text>
-      <text x="32" y="102" font-family="system-ui,sans-serif" font-size="11" fill="#b9b4ab">62 tensions · 12 themes</text>
+      <text x="32" y="86" font-family="system-ui,sans-serif" font-size="11.5" fill="#ebe8e2">one claim per file</text>
+      <text x="32" y="102" font-family="system-ui,sans-serif" font-size="11" fill="#b9b4ab">typed edges, held tensions</text>
       <text x="32" y="119" font-family="system-ui,sans-serif" font-size="11" fill="#b9b4ab">Claim · Why · When not</text>
       <text x="32" y="136" font-family="system-ui,sans-serif" font-size="11" fill="#b9b4ab">Recall · Sources · date</text>
 
@@ -167,9 +136,8 @@ footer.end a{color:var(--fg3);text-decoration:underline}
       <rect x="216" y="46" width="152" height="112" rx="9" fill="#0e1f24" stroke="#4ad6ce" stroke-opacity=".8" stroke-width="1.3"/>
       <text x="228" y="66" font-family="ui-monospace,Menlo,monospace" font-size="9.2" font-weight="700" fill="#67e8f9">2 · LEXICAL WALK</text>
       <text x="228" y="86" font-family="system-ui,sans-serif" font-size="11.5" fill="#ebe8e2">Pure-stdlib BM25F</text>
-      <text x="228" y="102" font-family="system-ui,sans-serif" font-size="11" fill="#b9b4ab">6 fields + edge assertions</text>
-      <text x="228" y="119" font-family="system-ui,sans-serif" font-size="11" fill="#b9b4ab">hop decay · threshold .25</text>
-      <text x="228" y="136" font-family="ui-monospace,Menlo,monospace" font-size="9.2" fill="#4ad6ce">dependencies = []</text>
+      <text x="228" y="102" font-family="system-ui,sans-serif" font-size="11" fill="#b9b4ab">claims + edge assertions</text>
+      <text x="228" y="119" font-family="system-ui,sans-serif" font-size="11" fill="#b9b4ab">hop decay</text>
 
       <line x1="372" y1="102" x2="402" y2="102" stroke="#4ad6ce" stroke-width="1.6"/>
       <polygon points="400,98 408,102 400,106" fill="#4ad6ce"/>
@@ -178,7 +146,7 @@ footer.end a{color:var(--fg3);text-decoration:underline}
       <text x="424" y="66" font-family="ui-monospace,Menlo,monospace" font-size="9.2" font-weight="700" fill="#93c5fd">3 · SURFACES</text>
       <text x="424" y="86" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#ebe8e2">brief</text>
       <text x="424" y="102" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#ebe8e2">walk · route</text>
-      <text x="424" y="119" font-family="system-ui,sans-serif" font-size="10.5" fill="#b9b4ab">1 to 4 KB budget</text>
+      <text x="424" y="119" font-family="system-ui,sans-serif" font-size="10.5" fill="#b9b4ab">budgeted to a size</text>
       <text x="424" y="136" font-family="system-ui,sans-serif" font-size="10.5" fill="#b9b4ab">When not + tensions</text>
 
       <line x1="544" y1="102" x2="574" y2="102" stroke="#4c8bf5" stroke-width="1.6"/>
@@ -192,119 +160,70 @@ footer.end a{color:var(--fg3);text-decoration:underline}
       <text x="594" y="132" font-family="ui-monospace,Menlo,monospace" font-size="8.6" fill="#f87171">this"</text>
 
       <rect x="20" y="176" width="660" height="52" rx="8" fill="#111623" stroke="#23324d" stroke-width="1"/>
-      <text x="34" y="197" font-family="ui-monospace,Menlo,monospace" font-size="9.2" fill="#e8ba54">PROVEN BOUNDS: 50/50 UNIQUE BRIEFS (--budget 4000) · 15 GRAPH GATES + 13 CODE GATES · 88 TESTS</text>
+      <text x="34" y="197" font-family="ui-monospace,Menlo,monospace" font-size="9.2" fill="#e8ba54">NO EMBEDDINGS · NO VECTOR STORE · NO MODEL CALL PER HOP</text>
       <text x="34" y="216" font-family="system-ui,sans-serif" font-size="10.2" fill="#cbd5e1">Curated Recall keys cover the vocabulary; uncovered words return an explicit one-line miss.</text>
     </svg>
-    <figcaption>How <code>wit</code> answers a hard decision: deterministic BM25F over nodes and edge assertions, budgeted brief with <code>When not</code> limits and tensions, zero model calls per hop. Source: <code>wit/README.md</code> and <code>docs/approach.md</code> (17 Dec 2026) <span class="lab fact">FACT</span>.</figcaption>
+    <figcaption>A claim is usable with its boundary and its tensions. The walk returns a brief that carries both, or a one-line miss. Source: <code>sah</code> <code>graph/units/</code> and <code>docs/approach.md</code> (Dec 2026).</figcaption>
   </figure>
 
-  <p>Two properties of a cryptographic hash map cleanly onto this design. First, <strong>distillation as a one-way digest</strong>: a private record feeds the graph only through the hash test, asking whether a stranger could reconstruct the raw record from the node. If yes, cut or generalise it. The node keeps the operational claim, boundary, and bearing; the private vault keeps the record <span class="lab fact">FACT</span>.</p>
+  <h2><span class="num">Part 03</span>The hash analogy: deterministic traversal, an honest miss</h2>
+  <p>Most personal knowledge systems reach for vector embeddings or a model call on every retrieval hop. <code>sah</code> goes the other way: pure Python standard library over local Markdown files, with no API key, no vector store and no model call per query. BM25F over the node fields and the edge assertions, a strict hop decay, a threshold and a few sanity caps.</p>
 
-  <p>Second, <strong>high output cardinality per input</strong>: each query is deterministic (same input produces byte-identical output), yet distinct queries span a vast reachable space of claim subgraphs, <code>When not</code> limits, and tensions. Across 50 owned-domain probe queries at <code>--budget 4000</code>, all 50 produced distinct briefs and distinct walk trajectories, mean 3,377 chars (3.30 KB) <span class="lab fact">FACT</span>.</p>
+  <p>Two properties of a cryptographic hash map onto the design. First, distillation as a one-way digest: a private record feeds the graph through the hash test, which asks whether a stranger could reconstruct the raw record from the node. If yes, cut or generalise it; the node keeps the claim, the boundary and the bearing, the private vault keeps the record.</p>
 
-  <figure class="fig">
-    <svg viewBox="0 0 700 236" role="img" aria-label="wit combinatorial scale on a log axis: 122 nodes, 356 edges, 1.51e14 walk sets, 5.05e20 ordered walks">
-      <rect x="4" y="4" width="692" height="228" rx="12" fill="#0b0f1c" stroke="#23324d" stroke-width="1.3"/>
-      <text x="20" y="30" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="#e8ba54" letter-spacing="1.2">COMBINATORIAL SURFACE (LOG10) · WHY OFFLINE TUNING IS INFEASIBLE AND UNNECESSARY</text>
+  <p>Second, high output cardinality per input: each query is deterministic, the same input giving byte-identical output, yet distinct queries reach a wide space of claim subgraphs, boundaries and tensions. That is what lets a deterministic walk work as retrieval rather than a lookup table, and it puts a small offline eval set out of reach: a handful of nodes can be entered and ordered in more ways than any sample covers, so tuning on a fixed set would only memorize the slice it saw (<code>benchmarks-measure-memorization</code>). <code>sah</code> tests itself at real consumer boundaries instead: vocabulary misses, whether a decision moved, and repeated walk collisions.</p>
 
-      <!-- log10 scale: 0..20.70 mapped x=166..526 (360px) -->
-      <g font-family="ui-monospace,Menlo,monospace" font-size="9">
-        <text x="158" y="61" text-anchor="end" fill="#93c5fd">122 nodes</text>
-        <rect x="166" y="50" width="360" height="15" rx="4" fill="#0f172a" stroke="#1e2c44"/>
-        <rect x="166" y="50" width="36" height="15" rx="4" fill="#4c8bf5"/>
-        <text x="534" y="62" fill="#93c5fd" font-size="8.6">122 (10^2.09)</text>
-
-        <text x="158" y="89" text-anchor="end" fill="#93c5fd">356 edges</text>
-        <rect x="166" y="78" width="360" height="15" rx="4" fill="#0f172a" stroke="#1e2c44"/>
-        <rect x="166" y="78" width="44" height="15" rx="4" fill="#60a5fa"/>
-        <text x="534" y="90" fill="#93c5fd" font-size="8.6">356 (10^2.55)</text>
-
-        <text x="158" y="117" text-anchor="end" fill="#67e8f9">3-word Chao1</text>
-        <rect x="166" y="106" width="360" height="15" rx="4" fill="#0f172a" stroke="#1e2c44"/>
-        <rect x="166" y="106" width="118" height="15" rx="4" fill="#4ad6ce"/>
-        <text x="534" y="118" fill="#67e8f9" font-size="8.6">6.38e6 (2.76e6-1.47e7)</text>
-
-        <text x="158" y="145" text-anchor="end" fill="#f7dc94">walk sets</text>
-        <rect x="166" y="134" width="360" height="15" rx="4" fill="#0f172a" stroke="#1e2c44"/>
-        <rect x="166" y="134" width="247" height="15" rx="4" fill="#e8ba54"/>
-        <text x="534" y="146" fill="#f7dc94" font-size="8.6">1.51e14 sets (k&lt;=10)</text>
-
-        <text x="158" y="173" text-anchor="end" fill="#f2c864">ordered walks</text>
-        <rect x="166" y="162" width="360" height="15" rx="4" fill="#0f172a" stroke="#1e2c44"/>
-        <rect x="166" y="162" width="360" height="15" rx="4" fill="#f2c864"/>
-        <text x="534" y="174" fill="#f2c864" font-size="8.6">5.05e20 walks (k&lt;=10)</text>
-      </g>
-
-      <rect x="20" y="192" width="660" height="28" rx="7" fill="#111623" stroke="#e8ba54" stroke-opacity=".45"/>
-      <text x="350" y="210" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8.8" fill="#cbd5e1">LIVE SAMPLES: M=8,000 TRIPLES 99.85% UNIQUE WALKS · M=1,000 BRIEFS 99.90% UNIQUE BLOCKS · M=8,000 PAIRS 98.64% UNIQUE</text>
-    </svg>
-    <figcaption>Combinatorial ceilings and live BM25F sample results on 122 nodes, 356 edges. Source: <code>wit/log/agt.md</code> round 14 and <code>wit/README.md</code> (17 Dec 2026) <span class="lab fact">FACT</span>.</figcaption>
-  </figure>
-
-  <p>The exact ceilings on the live graph are <code>1.51e14</code> unordered node sets (<code>sum C(122,k)</code>, <code>1 &lt;= k &lt;= 10</code>) and <code>5.05e20</code> ordered rankings (<code>sum P(122,k)</code>). Across 3-word curated recall queries (<code>C(895,3) = 1.19e8</code>), a Chao1 estimate yields <code>6.38e6</code> ordered walks (95% CI <code>[2.76e6, 1.47e7]</code>); in an <code>M = 8,000</code> sample, <code>7,988 / 8,000</code> (<code>99.85%</code>) were unique ordered walks, and <code>976 / 977</code> (<code>99.90%</code>) brief blocks were unique <span class="lab fact">FACT</span>.</p>
-
-  <p>Because the reachable space is already <code>10^5</code> to <code>10^7+</code> outcomes inside a <code>10^14</code> to <code>10^20</code> structural space with no closed reward function, global offline tuning on a small eval set would only memorize that slice (<code>benchmarks-measure-memorization</code>). So <code>wit</code> keeps retrieval deterministic, zero-dependency, and transparent, and tests itself only at real consumer boundaries: <code>c1</code> (vocabulary misses), <code>c4</code> (whether decisions move), and <code>c5</code> (repeated path collisions) <span class="lab fact">FACT</span>.</p>
+  <p>A miss is an answer. When a question falls outside the curated <code>Recall</code> keys, the brief says <code>The graph does not own this. Say so.</code> in one line, with the nearest matches by word as a hint and never as evidence. A folder tree cannot say what it does not hold.</p>
 
   <div class="box sea">
-    <h4>Why not embeddings or a per-hop LLM?</h4>
-    <p>Conjecture <code>c1</code> in <code>wiki/conjectures.md</code> states the falsifier plainly: embeddings enter only if a 20-query stranger-word audit misses at least 25% of owned claims after <code>Recall</code> key fixes. Lexical retrieval with a clean <code>Recall</code> vocabulary runs in milliseconds, never fails offline, and gives an explicit miss (<code>The graph does not own this. Say so.</code>) instead of an opaque similarity score <span class="lab fact">FACT</span>.</p>
+    <h4>Why not embeddings, or a model call per hop</h4>
+    <p>The bet is kept as a falsifier rather than a preference. Conjecture <code>c1</code> in the graph's <code>wiki/conjectures.md</code> holds pure-stdlib BM25 and curated <code>Recall</code> keys open to attack: embeddings reopen the question if a 20-query stranger-word audit from <code>phi</code> or a sibling consumer misses a quarter of the owned claims after the keys are fixed, if the vocabulary outgrows hand-kept keys, or if a ranking audit names the hand-set type prior that multiplies every walk score. Lexical retrieval runs in milliseconds, works offline, and fails in the open.</p>
   </div>
 
-  <h2><span class="num">Part 04</span>What moved real decisions</h2>
-  <p>A graph is judged by whether its output changes a real decision, not by node count. Two consumer rounds from 2026-12-16 showed the mechanism working in opposite directions: one improved a harness, the other caught a dropped clause in prose <span class="lab fact">FACT</span>.</p>
+  <h2><span class="num">Part 04</span>What moved a decision</h2>
+  <p>A graph is judged by whether its output changes a real decision. Consumer rounds in December 2026 showed the mechanism working in different directions.</p>
 
-  <ul>
-    <li><strong>Harness benchmark and architecture reviews (<code>phi</code>):</strong> <code>wit walk</code> and <code>wit route</code> surfaced <code>coverage-is-not-a-gate</code>, <code>gates-must-fail</code>, and <code>benchmarks-measure-memorization tensions proof-over-prose</code>. That framed unseen transfer folds against memorized scores, guided harness upgrades, and fed four retrieval fixes back into <code>wit</code> <span class="lab fact">FACT</span>.</li>
-    <li><strong>Document and claim review (private sibling workspace, distilled):</strong> <code>wit brief</code> surfaced <code>word-commoditised-judgement-not</code> and <code>objective-first</code>. The reviewer caught a dropped judgement clause that deterministic format gates and an initial cross-family critic pass had missed. The round also produced the new principle <code>score-travels-with-its-scope</code> and tighter review hygiene (<code>reviewer-other-family</code>, <code>non-goals-are-load-bearing</code>) <span class="lab fact">FACT</span>.</li>
-  </ul>
+  <p>In <a href="https://github.com/adrianmatias/phi">phi</a>, benchmark and architecture reviews ran <code>sah walk</code> and <code>sah route</code> and got back <code>coverage-is-not-a-gate</code>, <code>gates-must-fail</code>, and the tension between <code>benchmarks-measure-memorization</code> and <code>proof-over-prose</code>. The tension framed unseen transfer folds against memorized scores, guided the harness changes, and sent retrieval fixes back into the graph.</p>
 
-  <p>The strongest open falsifier is still <code>c4</code>: if two consecutive consumer rounds report no decision moved by a tension, a <code>When not</code> boundary, or a route, collapse <code>wit</code> into a nested llm-wiki and keep the vaults as the record. That kill condition stays public in <code>wiki/conjectures.md</code> <span class="lab fact">FACT</span>.</p>
+  <p>In a document review (a private sibling workspace, distilled), <code>sah brief</code> surfaced <code>word-commoditised-judgement-not</code> and <code>objective-first</code>. The reviewer caught a dropped judgement clause that the deterministic format gates and a first cross-family pass had both missed, and the round left a new principle behind: <code>score-travels-with-its-scope</code>.</p>
 
-  <h2><span class="num">Part 05</span>Systems over goals, and the four open bets</h2>
-  <p>Following Scott Adams's systems-over-goals distinction, <code>ini</code> runs on goals (a target and a stopping condition that closes a bounded episode) while <code>wit</code> runs on a system (invariants, expand-and-compress metabolism, and selection pressure across an open game with no finish line). David Deutsch's <em>The Beginning of Infinity</em> supplies the frame: knowledge is the beginning of infinity, and the graph grows by better routes and criticism <span class="lab">REPORTED</span>.</p>
+  <p>In a job-search round the graph owned no node for job slop, outreach, referrals or counterparty checks, and a quoted phrase returned the miss line while its own words matched; the router learned to retry such a phrase word by word. The round added the anti-slop rules: <code>slop-is-legible</code> ("AI slop is legible before its content is read. The positive test: one sentence only you could have written, or the message is slop and is not sent"), <code>counterparty-check</code>, and <code>every-touch-carries-a-new-fact</code>.</p>
 
-  <div class="tbl-wrap">
-    <table>
-      <thead>
-        <tr><th>id</th><th>open conjecture (<code>wit/wiki/conjectures.md</code>)</th><th>falsifier if</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong><code>c1</code></strong></td><td>Pure-stdlib BM25 plus curated <code>Recall</code> keys beats embeddings and per-hop LLM calls at this graph size</td><td>a 20-query stranger-word audit misses &gt;= 25% of owned claims after recall-key fixes, or the graph outgrows hand-maintained keys</td></tr>
-        <tr><td><strong><code>c2</code></strong></td><td>Deliberately distilling <code>ini</code>'s harness into <code>wit</code> keeps the tree green without coupling</td><td>refreshing the harness costs more than re-distilling from scratch, or a gate blocks a round without catching a real defect</td></tr>
-        <tr><td><strong><code>c3</code></strong></td><td>Graph value compounds with cross-domain tension edges, not node count</td><td>added nodes raise no tension count between themes, or callers report no decision moved</td></tr>
-        <tr><td><strong><code>c4</code></strong></td><td>The traversable graph moves decisions a nested llm-wiki could not</td><td>two consecutive consumer rounds report no decision moved by a tension, a <code>When not</code>, or a route</td></tr>
-        <tr><td><strong><code>c5</code></strong></td><td>Parking local Hebbian usage evolution until repeated path collisions avoids small-sample overfitting</td><td>two consecutive consumer rounds show unweighted BM25 ranking a routine path above a needed claim across &gt; 5 competing candidates</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <p>The kill condition stays public. If two consecutive consumer rounds report no decision moved by a tension, a <code>When not</code> boundary or a route, the graph collapses into a nested llm-wiki and the vaults keep the record. That is conjecture <code>c4</code> in the graph's <code>wiki/conjectures.md</code>, and it is the one that would end the project.</p>
 
-  <p>Conjecture <code>c5</code> is why local usage reinforcement stays parked. A parameter-free harmonic recency overlay (<code>H(e) = sum 1/(1 + T - t_i)</code>, mapped via midrank percentile to <code>w(e) = 1 + r(e)</code> in <code>[1, 2]</code>, tensions exempt via <code>max(w(e), median active w)</code>) is designed and documented, yet not shipped because there is no evidence of real BM25 ranking collisions yet. Adding complexity before measuring friction would trade a simple transparent graph for small-sample noise <span class="lab fact">FACT</span>.</p>
+  <h2><span class="num">Part 05</span>A system, and its own name as a claim</h2>
+  <p>Following Scott Adams's systems-over-goals distinction, <code>ini</code> runs on goals (a target and a stopping condition that closes a bounded episode) while <code>sah</code> runs on a system: invariants, an expand-and-compress metabolism, and selection pressure from real use, with no finish line. David Deutsch supplies the frame: knowledge grows by conjecture and refutation, and the graph takes that literally. Every strategic claim arrives with an id and a falsifier in the same edit that states it; a claim that never moves is a belief the project pays for.</p>
+
+  <p>The name is a claim too. On 2026-12-20 the repository was renamed from <code>wit</code> to <code>sah</code>, the ancient Egyptian name of Orion, the constellation the night traces. The rename entered the graph as a dated conjecture with its own falsifier: the name is legible to a stranger where the old one read as cleverness, and it is wrong if a consumer round reports the name misleads, if <code>sah brief orion</code> fails to reach the graph or the name, or if consumers lose the keys they recalled under the old name.</p>
+
+  <p>The graph turns the same criticism on itself. <code>forced-unification</code> warns that a pattern fitted onto everything compresses accurately and is also a form of killing, and it sits in tension with <code>dissolve-lines</code>, the graph's own founding claim. Local usage reinforcement, a Hebbian overlay that would raise recently walked edges within a bounded range, is designed and unshipped: no recorded round has shown plain BM25 ranking a routine path above a needed claim. Complexity waits for friction.</p>
 
   <h2><span class="num">Part 06</span>How the constellation is kept</h2>
-  <p><code>wit</code> is built across fourteen crawl rounds from 47 nodes and 56 edges (2026-12-15) to 122 nodes and 356 edges, with round 8 distilling 597 X archive entries (339 originals, 120 replies, 2014 to 2026) into 14 nodes and 74 edges, and round 9 harvesting <code>ini</code>'s 13-gate <code>ci/</code> harness into the repository without a runtime link <span class="lab fact">FACT</span>.</p>
+  <p>The graph grows in crawl rounds: read a stream, keep what moves a decision, kill the rest with reasons, append the log, render the map. One round distilled the public X archive into the graph; another harvested <code>ini</code>'s harness down into the repository without a runtime link.</p>
 
-  <p>Every round closes green across two proof layers: <code>uv run wit check</code> enforces 15 graph rules (0 findings) over claim equality, edge homes, theme coverage, vault state, and ASCII hygiene; <code>uv run python -m ci gates</code> enforces 13 code rules (13/13 green) plus <code>--prove</code> planted defects; <code>uv run pytest -q</code> passes 88 tests, including 32 gate-witness checks <span class="lab fact">FACT</span>. Visual identity follows the same celestial cartography: deep lapis-obsidian sky, Egyptian gold Orion hourglass, Orion's Belt as the Triad's unifying centre mark, and exact Obsidian graph colours rendered from the live <code>Graph.load</code>.</p>
+  <p>Every round closes green. <code>uv run sah check</code> enforces the graph rules over claim equality, edge homes, theme coverage, vault state and ASCII hygiene; <code>uv run python -m ci gates</code> enforces the code rules and plants a defect per gate with <code>--prove</code>; <code>uv run pytest -q</code> runs the behaviour suite. The visual grammar is the same celestial cartography: lapis-obsidian sky, gold Orion hourglass, Orion's Belt as the triad's centre mark.</p>
 
   <blockquote>
     To see the subtle star in the starry night, the eye must divest the look from it. To embrace the subtle knowledge, the mind must focus out of it.
-    <footer>Adrian Matias, public X aphorism (cited in <code>wit/README.md</code>)</footer>
+    <footer>Adrian Matias, public X aphorism (cited in the <code>sah</code> README)</footer>
   </blockquote>
 
   <div class="box">
     <h4>One graph per decision, no end</h4>
-    <p><code>wit</code> does not compete with model capability. It preserves the dated, contrarian, boundary-marked priors that weights dilute and generic context windows forget, in a form that opens in Obsidian, runs offline with <code>uv run wit brief</code>, and answers an explicit miss when a question falls outside what the graph owns. The next round is S7 open-web distillation for the 8 <code>named-not-opened</code> rows and a second consumer round testing <code>c4</code> <span class="lab fact">FACT</span>.</p>
+    <p><code>sah</code> does not compete with model capability. It keeps the dated, contrarian, boundary-marked priors that weights blur and generic context forgets, in a form that opens in Obsidian, answers offline with <code>uv run sah brief</code>, and says so when a question falls outside the graph. The open work is open-web distillation for the rows named and not yet opened, and a consumer round that tests <code>c4</code>.</p>
   </div>
 
-  <p>Read the repository (<a href="https://github.com/adrianmatias/wit">github.com/adrianmatias/wit</a>), browse the Sovereign Triad map (<a href="../../infog/triad/">The Sovereign Triad: ini · phi · wit</a>), or open the vault in Obsidian: <a href="https://github.com/adrianmatias/wit/blob/main/graph/MAP.md"><code>graph/MAP.md</code></a> is the front page.</p>
+  <p>Read the repository (<a href="https://github.com/adrianmatias/sah">github.com/adrianmatias/sah</a>), browse the triad map (<a href="../../infog/triad/">The Sovereign Triad: ini · phi · wit</a>), or open <a href="https://github.com/adrianmatias/sah/blob/main/graph/MAP.md"><code>graph/MAP.md</code></a>, the vault's front page, in Obsidian.</p>
 
   <section class="sources">
-    <h2>Sources &amp; verification (as of 17 Dec 2026)</h2>
+    <h2>Sources (as of 21 Dec 2026)</h2>
+    <p>This piece follows the rule its own nodes state: the argument and its sources are here, and the counts of the work (nodes, edges, gates, tests, the measurement tables) live with the record in the repository, one link away.</p>
     <ol>
-      <li>Adrian Matias: <em>wit</em> repository, commit <code>c281f10</code> (<code>122</code> nodes, <code>356</code> edges, <code>62</code> tensions, <code>12</code> themes, <code>15</code> graph + <code>13</code> code gates, <code>88</code> pytest tests, <code>0</code> runtime deps; live <code>wit check</code> <code>0</code> findings and <code>ci gates</code> <code>13/13</code> on 17 Dec 2026; <a href="https://github.com/adrianmatias/wit">github.com/adrianmatias/wit</a>) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>wit</em> README (<a href="https://github.com/adrianmatias/wit/blob/main/README.md">README.md</a>), <em>approach</em> (<a href="https://github.com/adrianmatias/wit/blob/main/docs/approach.md">docs/approach.md</a>), graph seed (<a href="https://github.com/adrianmatias/wit/blob/main/graph/seed.md">graph/seed.md</a>), themes (<a href="https://github.com/adrianmatias/wit/blob/main/graph/themes.md">graph/themes.md</a>), and conjectures (<a href="https://github.com/adrianmatias/wit/blob/main/wiki/conjectures.md">wiki/conjectures.md</a>), 15-17 Dec 2026 <span class="lab fact">FACT</span></li>
-      <li><code>wit</code> round 14 measurements (<a href="https://github.com/adrianmatias/wit/blob/main/log/agt.md">log/agt.md</a>): exact combinatorial ceilings (<code>1.51e14</code> unordered sets, <code>5.05e20</code> ordered walks), live BM25F sample results (<code>50/50</code> unique briefs, <code>7,988/8,000</code> unique 3-word walks, Chao1 <code>6.38e6</code> [2.76e6, 1.47e7]), and cross-family review dispositions, 16 Dec 2026 <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>The Sovereign Triad: ini · phi · wit</em> (zoomable map &amp; essay; <a href="../../infog/triad/">taoaieng.io/pub/infog/triad/</a>, 17 Dec 2026); <em>phi: One Recursive Primitive Over a Framework</em> (<a href="../phi/">taoaieng.io/pub/essays/phi/</a>, 17 Dec 2026); <em>The Next Last Bottleneck</em> (<a href="../the-next-last-bottleneck/">taoaieng.io/pub/essays/the-next-last-bottleneck/</a>, 03 Dec 2026) <span class="lab fact">FACT</span></li>
-      <li>David Deutsch: <em>The Beginning of Infinity</em> (Viking, 2011); Scott Adams: <em>How to Fail at Almost Everything and Still Win Big</em> (2013) <span class="lab">REPORTED</span></li>
+      <li>Adrian Matias: <em>sah</em>, the repository formerly named <em>wit</em> (<a href="https://github.com/adrianmatias/sah">github.com/adrianmatias/sah</a>), <a href="https://github.com/adrianmatias/sah/blob/main/README.md">README</a>, <a href="https://github.com/adrianmatias/sah/blob/main/docs/approach.md">docs/approach.md</a> and <a href="https://github.com/adrianmatias/sah/blob/main/docs/guide.md">docs/guide.md</a>, 15-21 Dec 2026</li>
+      <li><em>sah</em> graph: <a href="https://github.com/adrianmatias/sah/blob/main/graph/seed.md">graph/seed.md</a>, <a href="https://github.com/adrianmatias/sah/blob/main/graph/themes.md">graph/themes.md</a>, and the unit files under <code>graph/units/</code> cited here, from <code>proof-over-prose</code> and <code>keep-the-uncertainty</code> to <code>slop-is-legible</code> and <code>every-touch-carries-a-new-fact</code>, 15-21 Dec 2026</li>
+      <li><em>sah</em> <a href="https://github.com/adrianmatias/sah/blob/main/wiki/conjectures.md">wiki/conjectures.md</a> (<code>c1</code>, <code>c4</code>, <code>c8</code>) and the crawl and measurement record in <a href="https://github.com/adrianmatias/sah/blob/main/log/agt.md">log/agt.md</a>, Dec 2026</li>
+      <li>Adrian Matias: <em>The Sovereign Triad: ini · phi · wit</em> (zoomable map and essay; <a href="../../infog/triad/">taoaieng.io/pub/infog/triad/</a>, 17 Dec 2026, the third vertex under its old name); <em>phi: One Recursive Primitive Over a Framework</em> (<a href="../phi/">taoaieng.io/pub/essays/phi/</a>, 17 Dec 2026); <em>The Next Last Bottleneck</em> (<a href="../the-next-last-bottleneck/">taoaieng.io/pub/essays/the-next-last-bottleneck/</a>, 03 Dec 2026)</li>
+      <li>David Deutsch: <em>The Beginning of Infinity</em> (Viking, 2011); Scott Adams: <em>How to Fail at Almost Everything and Still Win Big</em> (2013), named in the graph and not opened there</li>
     </ol>
   </section>
 
@@ -320,7 +239,7 @@ footer.end a{color:var(--fg3);text-decoration:underline}
   </div>
 
   <footer class="end">
-    Self-contained static HTML: no trackers, no cookies, no external fonts or scripts. Text <a href="../../LICENSE">MITNC-1.0</a> · source <a href="https://github.com/adrianmatias/pub">github.com/adrianmatias/pub</a>.
+    Self-contained static HTML: no trackers, no cookies, no external fonts or scripts. Text <a href="../../LICENSE">MIT</a> · source <a href="https://github.com/adrianmatias/pub">github.com/adrianmatias/pub</a>.
   </footer>
 </main>
 </body>

@@ -1,0 +1,51 @@
+# The pub environment: one declaration here, one lock (`uv.lock`), every command via `uv run`.
+
+[project]
+name = "pub"
+version = "0.1.0"
+description = "The public shelf: essays, infogs and the archive at taoaieng.io/pub, checked by its own harness"
+readme = "README.md"
+license = "MIT"
+# 3.14 is the floor: deferred annotations, template strings, supported free-threading.
+requires-python = ">=3.14"
+# The pieces are static HTML; the package holds the shelf's own check and the standard library does
+# the work. The gate toolchain lives in the dev group (`uv sync` installs both).
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "coverage>=7.17",
+    "pydantic>=2.14",
+    "pylint>=4.1",
+    "pytest>=9.2",
+    "ruff==0.17.5",
+    "ty==0.0.105",
+    "vulture>=2.16",
+]
+
+[tool.uv]
+# pub is not installed as a package: the harness runs from the tree (`python -m ci`).
+package = false
+
+[tool.ini]
+# Flat layout: the package at the root; the harness and the hand-run scripts are script scope.
+src = "."
+package = "pub"
+tests = "tests"
+scripts = ["ci", "tools", "infog/closing-doors/research/src", "infog/ini/research/src", "infog/triad/research/src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+# Editor feedback only; each gate passes its own rules (`uv run python -m ci gates --list`).
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q -p no:cacheprovider"
+
+[tool.ty.environment]
+python-version = "3.14"

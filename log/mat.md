@@ -77,3 +77,14 @@ ok
 ## prompt
 
 - ok, commit-push-publish
+
+# 2026-12-21
+
+## prompt
+
+- i have updated the agent and anchors steering this project.
+- more context at the bottom of /home/mat/pro/mat/log/agt.md
+- i validate file:///home/mat/pro/mat/drafts/sah-essay-2026-12-21/draft-r2-clean.html
+- commit all this
+- propagate the update in the steering anchors across this project
+- update wit as sah everywhere, no need to retrocompatibility in names or references

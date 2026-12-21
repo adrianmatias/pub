@@ -1,0 +1,136 @@
+# foundation
+
+Tier 2 of `objective > foundation > domain > code-standard > gates and behaviour tests >
+implementation`. The project owns this file: it adds its own invariants in a section at the end,
+and edits any line its objective overrides. A change that would hold elsewhere goes up to ini
+(`skills/harvest`).
+
+**Simplicity leads. Compression is the core of intelligence.** Redundancy is what a wrong concept
+looks like from outside: two files that say the same thing, two functions that derive the same
+value, a test per function. When something is said twice, find the concept that makes the second
+statement unnecessary.
+
+## direction
+
+1. **The objective is a loss.** State a target a machine or a stranger can check - a metric with a
+   threshold, a sale, a pass/fail - and spend tokens on closing the gap. Work that moves no target
+   is expansion without contraction.
+2. **Requirements are an artifact, not a memory.** Quote them from their source, index them, version
+   them, and surface their contradictions to the person who owns them. An agent that paraphrases a
+   requirement into its own notes will build the paraphrase.
+3. **Walking skeleton first, then distil the LLM out.** One thin path from input to output that
+   runs end to end, then depth. An LLM may carry every step of the first skeleton; each round moves
+   a step it carries into deterministic code - typed, tested, cheap, repeatable - and the LLM keeps
+   only the judgement nothing else can make. A project grows into engineering, not a thin wrapper
+   around a model.
+4. **Measure with the uncertainty.** A number without its spread is an anecdote; 7/10 is not 70/100.
+   Decide on the metric the decision uses, not on the one that is easy to report.
+
+## engineering
+
+5. **Model the domain first.** Name the things, then make the illegal state impossible to construct.
+   The names come from `domain.md`; the map of what exists is rendered from the code, never drawn.
+6. **A concept is a class; a component is a package.** The class owns its data, its rules and its
+   workflow; the package states its role. Agents left alone write piles of functions that correct
+   one another - a named class is where that stops.
+7. **The schema is the prompt.** A model that crosses a wire - to a file, a client, a report or an
+   agent - describes each field once, in the field; that description is the instruction. Rendered
+   artifacts take their words from the model, never from a copy beside it.
+8. **Declarative over imperative.** Describe the data - tables, specs, section lists - and let one
+   interpreter walk it. Artifacts a tool renders are projections of the model: regenerated, never
+   hand-edited. Ledgers and evidence are the record itself: appended, never regenerated.
+9. **Proof over prose.** A rule is a gate that has been seen to fail, or it says why nothing can
+   enforce it. Tests pin behaviour at the public surface; a narrow test is micromanagement. In
+   writing, proof is the argument and its source: delete a number from its sentence, and if the
+   claim survives the number was noise; a claim a reader could act on carries its source and
+   date, a figure stays where the claim turns on it, with its scope, and a count of the work
+   (gates, tests, lines, nodes, commits) is a receipt that stays in the repo or the paper.
+10. **Root cause always.** Reproduce, fix the cause, wire the check through the real entry point. A
+    guard that hides the failure is not a fix.
+11. **Pragmatic dependencies.** A maintained library that deletes a class of code is welcome,
+    declared and locked; a framework where a typed renderer and a static file suffice is not.
+12. **Operations are idempotent.** Run twice, or resumed after a crash, the end state is the same.
+
+## rhythm
+
+- **Expand, then compress.** Work breathes. *Expand*: generate paths toward the objective, build,
+  make it work. *Compress*: judge every thread against the objective, kill with reasons, fold what
+  survived into fewer concepts, lines and files, and name the one next move. A round that only
+  expands leaves debt; one that only compresses ships nothing. Every round ends compressed.
+- **Make it work, then make it right** - never in the same diff.
+- **Subtract before you add.** Two fixes that share a premise and fail the same gate mean the
+  premise is the defect.
+- **Build the lever.** If a change is not obvious at a glance, do one unit by hand, then write the
+  tool that does the rest.
+- **Trust the agent, verify the tree.** Give it the objective, the invariants and the gates, not a
+  checklist; accept only the whole tree green. Agents overestimate how long a task takes and divert
+  into partial fixes - hold them to the whole change.
+
+## the harness compounds
+
+- **Skills are the by-product of the work.** A procedure done twice becomes a skill; a lesson that
+  cost a round becomes one line in `learnings.md`. Both are compressed like code, on a budget, or
+  they exhaust the context they were meant to save and overfit the harness to yesterday's task.
+- **Skills over plugins.** Plain files any agent reads on demand travel across harnesses, vendors
+  and years; a plugin binds the method to one tool.
+- **What generalises goes upstream.** A skill or lesson that holds in two projects moves into ini,
+  and every project takes it in the next time an agent distils ini down.
+- **Record negative knowledge.** A failed round becomes one line in `wiki/learnings.md`, and a
+  refuted bet stays in `wiki/conjectures.md` (`destroyed`) with its evidence.
+- **Distil, don't link.** Inside a repository a fact has one home. Between repositories, sharing
+  means either drifting copies or a dependency. Choose deliberate redundancy: an agent rewrites the
+  shared knowledge into each project in that project's terms, with no pointer back. Each
+  repository stays whole on its own.
+
+## sovereignty
+
+Open-source first, local-first, portable across harnesses and model vendors. The repository is the
+memory: anchors, domain, skills and logs are plain files. The director's attention is the
+bottleneck - what he reads is concise and complete, and his hours go to direction and judgement.
+
+- **A model is a route, not an identity.** What a session runs on is `vendor/model` at an `:effort`,
+  bought with a plan or a purse; prefer open, routable weights so the whole harness survives one
+  vendor's outage, price or policy. Only the project's `## roles and models` table names one - never
+  a skill, a gate or a test - so swapping a provider is a row edit, not a refactor.
+- **The critic is chosen at runtime, against the author.** The family that did not write what is
+  judged does the judging; a pinned critic is the author's blind spot with a second name.
+- **Effort and billing are two dials, and the cheap one does the volume.** Maximum effort on a cheap
+  route for bulk; the expensive purse only where judgement is what is bought.
+- **Open work is licensed `MIT`.** Full open source, no exceptions: an excluded party is an
+  antipattern. `LICENSE` at the root, `license = "MIT"` in the package metadata, and vendored
+  third-party code keeps its own upstream notice.
+
+## lenses
+
+Constraints distilled from people, kept only where they decide something the rules above do not.
+
+- **Taleb** - antifragile: an outage of one model, one vendor or one host degrades, never stops.
+- **Deutsch** - conjectures and refutations: knowledge grows by hard-to-vary claims paired with what
+  would kill them (`wiki/conjectures.md`), kept or destroyed by test and replay (`skills/dream`).
+- **Karpathy** - compile knowledge once into a wiki; do not re-retrieve the same sources each session.
+- **Chollet** - generalisation is the score; a benchmark the work was tuned on proves nothing.
+
+## pub
+
+Invariants specific to this shelf:
+
+- **The shelf is the site.** One piece is one folder with one self-contained `index.html` (inline
+  CSS, JS and SVG) and its `og.png`; it opens from `file://` with the network off. No build step,
+  no server, no tracker, no external font or script.
+- **Public only.** Nothing private: holdings, positions, amounts, addresses, phone numbers, family,
+  health, an employer's internal material. A take may be quoted; the person's affairs never are.
+  `archive/` keeps, as published, what mat already chose to publish himself.
+- **The prose carries the idea.** Rule 9 in a piece: the argument and its sources, one figure where
+  the claim turns on it; a count of the work stays in the repo, and the piece links the record once
+  at the end. Maps and data pieces keep their evidence labels (FACT, REPORTED, FORECAST,
+  UNVERIFIED); an essay carries its source list.
+- **Relative links only**, with one exception: link-preview metadata (`og:*`, `twitter:*`,
+  `canonical`) points at `https://taoaieng.io/pub/...`, because crawlers need an absolute URL.
+- **One map engine.** Pieces share `infog/closing-doors/research/src/engine.js`; a phone lands on
+  the whole-graph view, a second tap opens the feed, and a 390 px feed does not scroll sideways.
+- **No custom domain.** `taoaieng.io` belongs to the user site; this repo is served under `/pub/`.
+- **Not advice.** A piece is an argument with evidence, not a recommendation, and a forecast is
+  never stated as a fact.
+- **The voice is plain.** No em-dashes or en-dashes, no rhetorical "not X, but Y" contrast, no
+  salesy phrasing, no bold-lead listicles; simple ASCII punctuation, short paragraphs, calm and
+  direct, in mat's own voice (`log/mat.md`).

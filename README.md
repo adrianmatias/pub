@@ -26,8 +26,16 @@ archive/                    what was published elsewhere, pulled and kept
   github/                   READMEs of the repos the CV links to, snapshotted
   README.md                 the source map: every public link, its status, what was kept
 tools/                      blog.py + yt.py pull the archive; render.py turns its markdown into static HTML
-skills/                     plain-file agent workflows (review, delegate, compress, dream, harvest)
+pub/                        the shelf's own check: core/piece.py (what a piece must carry), cli/check.py
+tests/                      the behaviour suite for pub/
+ci/                         the harness: 13 witness-proven gates, `uv run python -m ci gates`
+wiki/                       learnings.md + conjectures.md
+objective.md, foundation.md, domain.md, code-standard.md   the tiers (`objective > foundation > domain > code-standard`)
+now.md                      what is true today
+skills/                     plain-file agent workflows (the eight ini skills: kickoff, mode, review,
+                            delegate, restructure, compress, dream, harvest)
 log/                        mat.md + agt.md (the append-only trail)
+pyproject.toml, uv.lock    the environment (`uv sync`)
 AGENTS.md                   agent contract
 ```
 
@@ -49,7 +57,8 @@ AGENTS.md                   agent contract
 
 - **Public only.** Nothing private, nothing personal: no holdings, no positions, no addresses, no
   family. A take may be quoted; the person's affairs never are.
-- **Cite or omit.** Every number carries its source and its date. A gap is drawn as a gap.
+- **Cite or omit.** A claim a reader could act on carries its source and its date; a gap is drawn
+  as a gap. The prose carries the idea, and a count of the work stays in the repo or the paper.
 - **Self-contained.** One file per piece. Inline CSS/JS/SVG. No CDN, no analytics, no cookies.
 - **Plain prose.** No AI watermarks or hype: plain ASCII punctuation, no em-dashes, calm direct sentences.
 - **Not advice.** Pieces are arguments with evidence, not recommendations.
@@ -72,5 +81,4 @@ its own; a `cname` here would claim the apex and drop the `/pub` path. Order mat
 
 ## license
 
-[MITNC-1.0](LICENSE): permissive MIT-style terms for every user except Anthropic, PBC, with
-text-and-data-mining rights reserved.
+[MIT](LICENSE): reuse anything with the copyright and permission notice.

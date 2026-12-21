@@ -339,3 +339,67 @@ Prompt (`log/mat.md` 2026-12-20, «commit push each repo»). Committed the MITNC
 round (`LICENSE`, `README.md`, `AGENTS.md`, `index.html`, the five essay footers, the tsunami map
 footer, this log) and pushed to `origin/master`; GitHub Pages serves `master` from the repo root,
 so the site carries the license on the next deploy.
+
+# 2026-12-21
+
+## revert MITNC-1.0 to plain MIT
+
+- `LICENSE` is plain MIT; `README.md` license section and the home footer name MIT; the five essay
+  footers and the tsunami map footer say MIT; the phi and wit essays say `code (MIT)`.
+- 0 `MITNC-1.0` left outside this append-only log. Held uncommitted.
+
+## the sah essay draft and the boundary rule
+
+- `essays/wit/index.html` drafted for mat's validation as `sah: A Traversable Constellation of
+  Judgement`: the receipts removed (2,229 to 2,208 words; 212 to 62 numeric tokens; 31 FACT and
+  THESIS labels to 0; 2 figures to 1; 0 em dashes; 19/19 links resolve); links to
+  github.com/adrianmatias/sah; `og.png` rebuilt from `drafts/sah-essay-2026-12-21/`; uncommitted
+  and not published.
+- `AGENTS.md` (Proof over prose, Cite or omit, roles table per `job/AGENTS.md`), `README.md`
+  cite-or-omit rule and `skills/delegate/SKILL.md` line 45: the boundary (a count of the work is a
+  receipt and stays in the repo or the paper).
+
+## ini distilled into pub, and the essay drafted again
+
+Prompt (`mat/log/mat.md` bottom, 2026-12-21): pub misses ini, install it (it could steer behaviour
+through the principles better than patching do and do-not), `sah` is not active here, update the
+anchors, and try the draft again for validation before full propagation.
+
+Phase: expand (harness in) → compress (one check, one rule; the draft).
+
+### ini installed (`skills/harvest`, down)
+
+- Harness: `ci/` copied from ini without `ci/tests/`; `.githooks/pre-push` adapted to `master`;
+  `git config core.hooksPath .githooks`.
+- Knowledge: `foundation.md` (ini's + a `## pub` section: the shelf is the site, public only, the
+  prose carries the idea, the voice is plain, relative links with the preview-metadata exception,
+  one map engine, no custom domain, not advice), `code-standard.md`, `objective.md` (the target:
+  `uv run python -m pub.cli.check` finds no defect in a piece), `domain.md` with its rendered
+  ontology, `wiki/learnings.md` (ini's) and `wiki/conjectures.md` (pub's own c1 to c3), `now.md`.
+- Skills: the eight ini skills replace the five older pub copies; em dashes turned to `-` (the
+  pub voice rule); kickoff keeps no `templates/` (as in `phi`).
+- Package: `pub/core/piece.py` (`Piece.defects()`: `index.html` and `og.png` present, canonical,
+  `og:url` and `og:image` in the head, no external script or remote asset, every relative link
+  resolves outside the inline scripts) and `pub/cli/check.py`; `tests/test_shelf.py` pins the run
+  script and each defect. `pyproject.toml` (`[tool.ini]`: `src = "."`, `package = "pub"`,
+  `tests = "tests"`, `scripts = ["ci", "tools", "infog/*/research/src"]`), `uv.lock`,
+  `.python-version` 3.14, `.gitignore` for the venv and tool caches.
+- `AGENTS.md` rewritten in the installed shape (tiers, the round, roles table per
+  `job/AGENTS.md`, the eight skills, gates, pub's own do/don't, commands); `README.md` layout
+  updated.
+- `uv run python -m pub.cli.check`: 9 pieces ok, 0 defects. Gates: `--adopt` recorded the scripts'
+  debt (lint 19, annotations 4, types 10, complexity 1), then 13/13 green, `--prove` 13/13, 7
+  tests.
+
+### the draft again, clean context
+
+- A delegated child on the base route (`deepseek:deepseek-flash`, max; the Gemini plan answered
+  quota reached) read the installed anchors and the `sah` sources and rewrote
+  `essays/wit/index.html` from them, with no instruction about numbers.
+- Result: 2,301 words, 55 numeric tokens (2.4 per 100 words, r1: 2.8, published: 9.5), 0 evidence
+  labels, one inline SVG, 0 SVG overflow, 0 em dashes, 19/19 relative links resolve; a new Part 05
+  on the name as a claim (`c8`) and on the job-search round (anti-slop nodes); `pub.cli.check` 0
+  defects. The child hit its 40-turn cap before `done()` and left a literal `{SVG}` placeholder in
+  the figure; the SVG from the r1 draft was spliced in. r1 and r2 kept at
+  `mat/drafts/sah-essay-2026-12-21/` (`draft-r1.html`, `draft-r2-clean.html`).
+- Held uncommitted; the file waits for mat's validation before propagation to the other surfaces.

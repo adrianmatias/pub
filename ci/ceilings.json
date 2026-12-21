@@ -1,0 +1,27 @@
+{
+  "annotations": {
+    "tools/yt.py::ANN001": 3,
+    "tools/yt.py::ANN201": 1
+  },
+  "complexity": {
+    "tools/yt.py::C901::main": 1
+  },
+  "lint": {
+    "infog/closing-doors/research/src/build.py::E401": 1,
+    "infog/closing-doors/research/src/build.py::I001": 1,
+    "infog/closing-doors/research/src/build.py::RUF001": 5,
+    "infog/closing-doors/research/src/port_tsunami.py::E401": 1,
+    "infog/closing-doors/research/src/port_tsunami.py::I001": 1,
+    "infog/closing-doors/research/src/port_tsunami.py::RUF001": 4,
+    "infog/ini/research/src/build.py::RUF001": 5,
+    "infog/triad/research/src/build.py::RUF001": 1
+  },
+  "types": {
+    "tools/blog.py::import-not-found": 2,
+    "tools/render.py::import-not-found": 1,
+    "tools/render.py::invalid-argument-type": 2,
+    "tools/yt.py::missing-union-attribute": 3,
+    "tools/yt.py::no-matching-overload": 1,
+    "tools/yt.py::not-subscriptable": 1
+  }
+}
