@@ -9,7 +9,7 @@ belief pub pays for.
 
 | id | conjecture | refuted if | status |
 |---|---|---|---|
-| c1 | **the prose carries the idea and the counts of the work stay in the repo** (`foundation.md` rule 9; `log/mat.md` 2026-12-21) | a piece drafted under the installed anchors still fills its prose with counts of the work (gates, lines, nodes, commits) with no one asking | open (2026-12-21) |
+| c1 | **the prose carries the idea and the scale of its problem; the counts of the work stay in the repo** (`foundation.md` rule 9; `log/mat.md` 2026-12-21) | a piece drafted under the installed anchors fills its prose with counts of the work (gates, lines, commits, runs) or leaves the reader without the scale of the problem, with no one asking | open (2026-12-21) |
 | c2 | **one self-contained file per piece outlives a hosted blog** | a piece needs a build step, a server or a third-party script to be readable from disk | open (2026-12-21) |
 | c3 | **the shelf check catches a broken piece before a reader does** (`pub/core/piece.py`) | a piece ships with a defect `Piece.defects()` names and `uv run python -m pub.cli.check` still exited 0 | open (2026-12-21) |
 

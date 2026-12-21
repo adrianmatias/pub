@@ -22,6 +22,8 @@ gate fails when the rendered block is older than the code.
 | ratchet | recorded debt per gate and key that may shrink and never grow | an ignore list |
 | harness | `ci/`: the gates, the ratchet and the ontology renderer, run from the tree | an installed package |
 | conjecture | a falsifiable, hard-to-vary claim with an id and its refutation condition in `wiki/conjectures.md` | a vibe |
+| scale | the dimension, the cardinality or the impact of the problem a piece is about: what the thesis, the solution and the alternative each change | a receipt |
+| receipt | a count of the work itself (gates, tests, lines, commits, runs), kept in the repo or the paper, one link away | the scale of the problem |
 
 <!-- ontology:begin — `python -m ci domain --write` renders this block; a stale block is red -->
 

@@ -41,10 +41,12 @@ statement unnecessary.
    hand-edited. Ledgers and evidence are the record itself: appended, never regenerated.
 9. **Proof over prose.** A rule is a gate that has been seen to fail, or it says why nothing can
    enforce it. Tests pin behaviour at the public surface; a narrow test is micromanagement. In
-   writing, proof is the argument and its source: delete a number from its sentence, and if the
-   claim survives the number was noise; a claim a reader could act on carries its source and
-   date, a figure stays where the claim turns on it, with its scope, and a count of the work
-   (gates, tests, lines, nodes, commits) is a receipt that stays in the repo or the paper.
+   writing, proof is the argument and its source: a piece gives the scale of the problem it is
+   about (its dimension, its cardinality, the impact of the thesis, the solution and the
+   alternative); a claim a reader could act on carries its source and date; a figure stays where
+   the claim turns on it, with its scope; a count of the work itself (gates, tests, lines,
+   commits, runs) is a receipt that stays in the repo or the paper. Delete a number from its
+   sentence: if the claim goes flat, the number was the scale; if it survives, it was noise.
 10. **Root cause always.** Reproduce, fix the cause, wire the check through the real entry point. A
     guard that hides the failure is not a fix.
 11. **Pragmatic dependencies.** A maintained library that deletes a class of code is welcome,
@@ -120,10 +122,12 @@ Invariants specific to this shelf:
 - **Public only.** Nothing private: holdings, positions, amounts, addresses, phone numbers, family,
   health, an employer's internal material. A take may be quoted; the person's affairs never are.
   `archive/` keeps, as published, what mat already chose to publish himself.
-- **The prose carries the idea.** Rule 9 in a piece: the argument and its sources, one figure where
-  the claim turns on it; a count of the work stays in the repo, and the piece links the record once
-  at the end. Maps and data pieces keep their evidence labels (FACT, REPORTED, FORECAST,
-  UNVERIFIED); an essay carries its source list.
+- **The prose carries the idea, and the scale of its problem.** Rule 9 in a piece: the argument
+  and its sources, the overall numbers that make the problem tangible (its size, its cardinality,
+  the impact of the thesis, the solution and the alternative), one figure where the claim turns on
+  it; a count of the work stays in the repo, and the piece links the record once at the end. Maps
+  and data pieces keep their evidence labels (FACT, REPORTED, FORECAST, UNVERIFIED); an essay
+  carries its source list.
 - **Relative links only**, with one exception: link-preview metadata (`og:*`, `twitter:*`,
   `canonical`) points at `https://taoaieng.io/pub/...`, because crawlers need an absolute URL.
 - **One map engine.** Pieces share `infog/closing-doors/research/src/engine.js`; a phone lands on

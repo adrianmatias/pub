@@ -25,8 +25,10 @@ host. The loss is the number of defects over the shelf, zero when the objective 
 2. A new piece ships as one folder (`index.html` + `og.png`), passes `pub.cli.check` and a
    cross-family review (`skills/review`), and lands in the shelf index and `README.md` the same
    round.
-3. Every claim a reader could act on carries its source and date; the prose argues the idea and the
-   counts of the work live in the repo, one link away.
+3. Every claim a reader could act on carries its source and date; the prose argues the idea and
+   gives the scale of the problem it is about (its dimension, its cardinality, the impact of the
+   thesis, the solution and the alternative); the counts of the work live in the repo, one link
+   away.
 
 ## kill
 

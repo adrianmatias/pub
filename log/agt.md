@@ -464,3 +464,81 @@ Phase: compress (one boundary carried to every surface; one name).
 `uv run python -m pub.cli.check`: 9 pieces ok, 0 defects; `uv run python -m ci gates` 13/13
 (`--prove` 13/13); `uv run pytest` 7 passed; 0 em or en dashes on the published pages; 0 `wit`
 outside the dated history in `essays/sah/`.
+
+## the scale of the problem in the steering ladder, and the numbers back
+
+Prompt (`log/mat.md` bottom, 2026-12-21, fourth): mat validated the sah essay and asked for
+overall numbers that give a tangible feeling of the dimension, the size, the cardinality of the
+single problem a piece of writing is about, and the impact of the main thesis, the solution and
+the alternative; encode it in the steering ladder and propagate again.
+
+Reading: the boundary rule over-corrected. It stripped the scale of the problem along with the
+receipts of the work. The distinction is now a named pair: `scale` (dimension, cardinality, the
+impact of the thesis, the solution and the alternative: it belongs in the piece) and `receipt` (a
+count of the work itself: gates, tests, lines, commits, runs: it stays in the repo or the paper).
+
+Phase: compress (one distinction, carried through the ladder).
+
+### the ladder (`pub`)
+
+- `objective.md` scenario 3: the prose argues the idea, gives the scale of the problem, and the
+  counts of the work live in the repo.
+- `foundation.md` rule 9: the writing proof with the delete test: delete a number and if the
+  claim goes flat the number was the scale; if it survives it was noise. `## pub`: the prose
+  carries the idea and the scale of its problem.
+- `domain.md`: two words join the language table: `scale` and `receipt`.
+- `AGENTS.md` `## writing` (117 lines, budget 120): the overall numbers that make the dimension
+  tangible; a count of the work is a receipt and stays in the repo.
+- `README.md` rules, `wiki/learnings.md` (the over-application and its overshoot),
+  `wiki/conjectures.md` `c1` (restated: receipts, or a piece left without scale, refutes it).
+
+### the pieces
+
+- `essays/sah/index.html`: 129 dated claims, 378 typed edges, 65 held tensions, 12 question
+  themes; the type split (49 principles, 34 verdicts, 22 works, 15 people, 9 systems); the walk
+  space (1.51e14 unordered node sets and 5.05e20 ordered walks at 122 nodes, 2.68e14 and 9.00e20
+  at 129, exact sums over k <= 10); the alternative (a vector store, a model call per hop, a
+  nested wiki). The `proof-over-prose` clause now reads "a number that comes from data is
+  computed by the tool that owns it". 2.1 to 2.9 numeric tokens per 100 words (48 to 69 tokens).
+- `essays/phi/index.html`: 5.1x and 9.5x fewer tokens than `dsh` and `hermes`, 6.2x leaner than
+  `pi` at matched effort; `dsh`'s 443-package tree; 66% of root turns three lines or fewer, 24 KB
+  files cut into four or five turns, 63/80 against 54/80 on R6-J; output 55% to 80% of the bill
+  at 71% to 89% cache hit; c11 cut output 3.46x (-71%), wall time 2.67x, cost 43%, and 9,045x
+  speedup against 7,620x on `vf2`; eight audits, baseline eighth of nine (105/160, four hard
+  gates), c15 third of nine (119/160, all eight, -31% turns, -24% cost), pre-guard 2 of 7, c17
+  tied first of five at 5/8 and -16% cost; `terminus-2`'s 6.5M output tokens (6.7x), 3.3x cost,
+  10.6 hours for 3 of 7; turns -21% more, -45% overall. 5.8 to 7.2 tokens per 100 words (164 to
+  203; the pre-boundary essay was 15.0).
+- `index.html` cards, `README.md` rows, and the `infog/triad` ledger tile (rebuilt): the scale of
+  the problem in the prose, the receipt in the repo. `index.html` 5.5 to 6.4 tokens per 100
+  words, `README.md` 2.4 to 2.9. The other essays and maps kept their analytic numbers.
+
+### the anchors (same rule, one sentence, every repo)
+
+- `ini`: `foundation.md` rule 9, the kickoff template `## do`, `wiki/learnings.md`, `now.md`.
+- `phi`: `foundation.md` rule 9, `AGENTS.md` `## do`.
+- `sah` (`~/pro/wit`): `foundation.md` rule 9, `AGENTS.md`, `graph/units/proof-over-prose.md`
+  (claim, Why, When not, Bearing), the `pub` edge assertion in `graph/units/pub.md` and its
+  mirror in `proof-over-prose.md`, `graph/seed.md`; `render --write` and `export` regenerated MAP,
+  hubs, `dist/sah.json` and `dist/INDEX.md`; `sah check` 0 findings, gates 13/13.
+- `mat/AGENTS.md`, `job/AGENTS.md` (one line, 120-line budget) and the kickoff template,
+  `opo/AGENTS.md` and `opo/foundation.md`, `inc/foundation.md` and `inc/code-standard.md`,
+  `sys/foundation.md`, `pat/PRINCIPLES.md` and `pat/patterns/fan-out.md`,
+  `adrianmatias.github.io/principles/index.html`.
+- Held uncommitted outside `pub`, as before.
+
+### critic (openrouter:minimax/minimax-m4, high, clean context)
+
+5 findings, all accepted: the R8-J denominator is nine scored arms, not eight (fixed: `eighth of
+nine`, `third of nine` in the essay and `README.md`); the mirrored `pub` edge assertion still
+carried the old wording (fixed and re-rendered); the sah essay's `proof-over-prose` clause
+contradicted the numbers beside it (fixed); `phi/AGENTS.md` drifted from the template (aligned,
+delete test included); and the brief cited the wrong commit for the pre-rewrite phi essay
+(`f051879^` is right).
+
+### measured
+
+`pub.cli.check` 9 pieces ok, 0 defects; gates 13/13, `--prove` 13/13, 7 tests; ini 13/13; phi
+13/13; sah check 0 findings, gates 13/13; inc 13/13; opo 14/14; job 13/13. Headless Chromium at
+390 px: 0 JS errors, 0 SVG text overflow, 0 horizontal overflow on the index, the two essays and
+the triad map. 0 em or en dashes added. Committed in `pub`; not pushed.

@@ -32,10 +32,12 @@ concepts, lines and files, name the one next move (`skills/compress`). Every rou
 
 ## writing
 
-- **The prose carries the idea; the counts stay in the repo or the paper.** Delete a number from
-  its sentence: if the claim survives, the number was noise. A claim a reader could act on carries
-  its source and date; a count of the work (gates, tests, lines, nodes, commits) is a receipt, not
-  evidence. The voice is plain (`foundation.md` section `pub`).
+- **The prose carries the idea and the scale of its problem.** Give the reader the overall numbers
+  that make the dimension tangible: the size, the cardinality, the impact of the thesis, the
+  solution and the alternative. A claim a reader could act on carries its source and date; a count
+  of the work (gates, tests, lines, commits, runs) is a receipt and stays in the repo or the paper.
+  Delete a number from its sentence: if the claim goes flat it was the scale, if it survives it was
+  noise. The voice is plain (`foundation.md` section `pub`).
 
 ## roles and models
 

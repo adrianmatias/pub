@@ -43,9 +43,9 @@ AGENTS.md                   agent contract
 
 | date | piece | what |
 |---|---|---|
-| 2026-12-17 | [sah: A Traversable Constellation of Judgement](essays/sah/) | judgement as a pure-stdlib graph of dated claims, typed edges and held tensions, walked lexically: a budgeted brief or an explicit miss, no embeddings, no model call per hop, and a hash-test privacy boundary |
+| 2026-12-17 | [sah: A Traversable Constellation of Judgement](essays/sah/) | judgement as a pure-stdlib graph of 129 dated claims, 378 typed edges and 65 held tensions, walked lexically: a budgeted brief or an explicit miss, no embeddings, no model call per hop, and a hash-test privacy boundary |
 | 2026-12-17 | [The Sovereign Triad: ini · phi · sah](infog/triad/) | one method in three decoupled repositories: structure (`ini` crystal), runtime (`phi` golden spiral) and judgement (`sah` Orion constellation) working outward on one zoomable map |
-| 2026-12-17 | [phi: One Recursive Primitive Over a Framework](essays/phi/) | harness decay (c8), the three-vertex triangle and one recursive Python REPL primitive, the Spark checkpoint lesson and live AST execution graph (c13), the cost paradox and wire-level CoT amnesia fix (c11), the blind repo audit and its refuted rollback (c16), the public Terminal-Bench slice, and the open conjectures |
+| 2026-12-17 | [phi: One Recursive Primitive Over a Framework](essays/phi/) | harness decay (c8), the three-vertex triangle and one recursive Python REPL primitive, the Spark checkpoint lesson and live AST execution graph (c13), the cost paradox and wire-level CoT amnesia fix (c11), the blind repo audit (third of nine, every hard gate) and its refuted rollback (c16), the 5/8 Terminal-Bench tie at 16% lower cost, and the open conjectures |
 | 2026-12-03 | [The Next Last Bottleneck](essays/the-next-last-bottleneck/) | distance over intermediate layers, Goodhart's paradox and 12-hour agent regression (MisalignmentBench), Socratic alignment vs. compliance wrappers, AI enabling 10x and -10x output while raising the bar to wisdom, loyalty (Taleb), and bottlenecks as artifacts of perception |
 | 2026-11-25 | [From Ambiguity to a Trusted AI System](essays/ambiguity-to-production/) | stage-by-stage deployment playbook for ML and agentic AI: decision cost first, deterministic-to-generative ladder, ontology &amp; DDD with Clean Architecture boundaries (Evans, Uncle Bob, Matt Pocock), evaluation without clean labels, witness-proven gates, and handover |
 | 2026-11-25 | [Closed AI vs. Sovereign AI](essays/sovereign-ai/) | tokens-to-tasks value-chain move (Druckenmiller) and geopolitical/monetary critique of closed frontier-AI capture paired with lived local-first practice (`ragblog` on one 16 GB GPU, `The Mirror` / Uqbar compiled-memory architecture, `ini`, and bridge to *Tsunami &amp; Printing Press*) |
@@ -58,7 +58,8 @@ AGENTS.md                   agent contract
 - **Public only.** Nothing private, nothing personal: no holdings, no positions, no addresses, no
   family. A take may be quoted; the person's affairs never are.
 - **Cite or omit.** A claim a reader could act on carries its source and its date; a gap is drawn
-  as a gap. The prose carries the idea, and a count of the work stays in the repo or the paper.
+  as a gap. The prose carries the idea and the scale of its problem; a count of the work stays in
+  the repo or the paper.
 - **Self-contained.** One file per piece. Inline CSS/JS/SVG. No CDN, no analytics, no cookies.
 - **Plain prose.** No AI watermarks or hype: plain ASCII punctuation, no em-dashes, calm direct sentences.
 - **Not advice.** Pieces are arguments with evidence, not recommendations.

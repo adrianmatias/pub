@@ -88,3 +88,7 @@ ok
 - commit all this
 - propagate the update in the steering anchors across this project
 - update wit as sah everywhere, no need to retrocompatibility in names or references
+## prompt
+
+- good, but we need some overall numbers to have an tangible feeling of the dimension, the size, the cardinality, about the single problem a piece of writing is about. the impact of the main thesis, the solution, the alternative.
+- try encoding this in the steerling ladder and propagate again
