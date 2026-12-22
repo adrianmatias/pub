@@ -9,9 +9,9 @@ belief pub pays for.
 
 | id | conjecture | refuted if | status |
 |---|---|---|---|
-| c1 | **the prose carries the idea and the scale of its problem; the counts of the work stay in the repo** (`foundation.md` rule 9; `log/mat.md` 2026-12-21) | a piece drafted under the installed anchors fills its prose with counts of the work (gates, lines, commits, runs) or leaves the reader without the scale of the problem, with no one asking | open (2026-12-21) |
 | c2 | **one self-contained file per piece outlives a hosted blog** | a piece needs a build step, a server or a third-party script to be readable from disk | open (2026-12-21) |
 | c3 | **the shelf check catches a broken piece before a reader does** (`pub/core/piece.py`) | a piece ships with a defect `Piece.defects()` names and `uv run python -m pub.cli.check` still exited 0 | open (2026-12-21) |
+| c4 | **conditioning provenance to verification (verify before writing) and letting genre govern concreteness yields natural essays and sharp infographics without number-budget rules** (`foundation.md` `## pub`, `log/mat.md` 2026-12-22) | a piece drafted under these anchors fabricates or overclaims an experimental figure, puts inline audit stamps or CI receipts into essay prose, or strips quantitative anchors out of an infographic's visual tiles | open (2026-12-22) |
 
 ## promoted
 
@@ -22,6 +22,7 @@ belief pub pays for.
 
 | id | conjecture | what killed it |
 |---|---|---|
+| c1 | **the prose carries the idea and the scale of its problem; the counts of the work stay in the repo** (`foundation.md` rule 9; `log/mat.md` 2026-12-21) | two calibration rounds on 2026-12-21 (`f051879`, `426c177`) tried to steer writing with numeric-token ratios and a `scale` vs `receipt` delete test; the rule felt parametric, leaked `"scale here / receipts in the repo"` onto a public map, and regressed `infog/ini` and `infog/triad` by stripping their scannable KPI tiles (`log/mat.md` 2026-12-22) |
 
 ## rule
 

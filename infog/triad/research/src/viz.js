@@ -166,18 +166,18 @@ function triadTriangleSVG() {
 
   // Edge annotations
   g += `<text class="dgm" x="180" y="148" text-anchor="end" style="fill:#F2C864;font-size:8.8px">goals vs systems</text>`;
-  g += `<text class="dgm" x="180" y="162" text-anchor="end" style="fill:#94A3B8;font-size:8px">gates -> sah</text>`;
+  g += `<text class="dgm" x="180" y="162" text-anchor="end" style="fill:#94A3B8;font-size:8px">13 gates -> sah</text>`;
   g += `<text class="dgm" x="460" y="148" text-anchor="start" style="fill:#67E8F9;font-size:8.8px">queries &amp; harvests</text>`;
   g += `<text class="dgm" x="460" y="162" text-anchor="start" style="fill:#94A3B8;font-size:8px">priors in, fixes back</text>`;
-  g += `<text class="dgm" x="320" y="236" text-anchor="middle" style="fill:#86EFAC;font-size:8.2px">distils gates</text>`;
+  g += `<text class="dgm" x="320" y="236" text-anchor="middle" style="fill:#86EFAC;font-size:8.2px">distils 13 gates</text>`;
 
   // Top vertex: sah (uniform 42x42 squircle badge!)
   g += `<rect x="184" y="18" width="272" height="86" rx="10" fill="#111A2C" stroke="#E8BA54" stroke-opacity="0.86" stroke-width="1.4"/>`;
   g += squircle(217, 61, 42, "#E8BA54") + iconOrion(217, 61, 12.5, k, false);
   g += `<text class="dgm" x="250" y="42" style="fill:#F7DC94;font-size:11.5px;font-weight:700">sah</text>`;
   g += `<text class="dgm" x="444" y="41" text-anchor="end" style="fill:#C9A45C;font-size:8.5px">orion | systems</text>`;
-  g += `<text class="dg" x="250" y="63" style="font-size:10.5px;fill:#CBD5E1">dated claims, typed edges, held tensions</text>`;
-  g += `<text class="dgm" x="250" y="84" style="fill:#E8BA54;font-size:8.6px">pure-stdlib BM25F · no runtime deps</text>`;
+  g += `<text class="dg" x="250" y="63" style="font-size:10.5px;fill:#CBD5E1">122 nodes, 356 edges, 62 tensions</text>`;
+  g += `<text class="dgm" x="250" y="84" style="fill:#E8BA54;font-size:8.6px">pure-stdlib BM25F · 0 runtime deps</text>`;
 
   // Center Orion's Belt mark
   g += iconBelt(320, 170, 20);
@@ -188,16 +188,16 @@ function triadTriangleSVG() {
   g += squircle(53, 249, 42, "#4C8BF5") + iconCrystal(53, 249, 14, false);
   g += `<text class="dgm" x="86" y="230" style="fill:#93C5FD;font-size:11.5px;font-weight:700">ini</text>`;
   g += `<text class="dgm" x="242" y="229" text-anchor="end" style="fill:#60A5FA;font-size:8.5px">crystal | goals</text>`;
-  g += `<text class="dg" x="86" y="251" style="font-size:10.5px;fill:#CBD5E1">steering ladder · AST domain</text>`;
-  g += `<text class="dgm" x="86" y="272" style="fill:#93C5FD;font-size:8.6px">witness-proven gates</text>`;
+  g += `<text class="dg" x="86" y="251" style="font-size:10.5px;fill:#CBD5E1">6 tiers · 882 L · 41 AST</text>`;
+  g += `<text class="dgm" x="86" y="272" style="fill:#93C5FD;font-size:8.6px">13/13 gates + --prove</text>`;
 
   // Bottom-right vertex: phi (uniform 42x42 squircle badge!)
   g += `<rect x="386" y="206" width="234" height="86" rx="10" fill="#0E1F24" stroke="#4AD6CE" stroke-opacity="0.86" stroke-width="1.4"/>`;
   g += squircle(419, 249, 42, "#4AD6CE") + iconSpiral(419, 249, 26, k, false);
   g += `<text class="dgm" x="452" y="230" style="fill:#67E8F9;font-size:11.5px;font-weight:700">phi</text>`;
   g += `<text class="dgm" x="608" y="229" text-anchor="end" style="fill:#4AD6CE;font-size:8.5px">spiral | runtime</text>`;
-  g += `<text class="dg" x="452" y="251" style="font-size:10.5px;fill:#CBD5E1">one recursive primitive</text>`;
-  g += `<text class="dgm" x="452" y="272" style="fill:#67E8F9;font-size:8.6px">frozen folds · lower cost</text>`;
+  g += `<text class="dg" x="452" y="251" style="font-size:10.5px;fill:#CBD5E1">2,803 kernel LOC · 2 deps</text>`;
+  g += `<text class="dgm" x="452" y="272" style="fill:#67E8F9;font-size:8.6px">5/8 TB 5.0 #1 tie (-16%)</text>`;
 
   // Three outward connectors
   g += `<line x1="137" y1="292" x2="137" y2="309" stroke="#4C8BF5" stroke-width="1.4" marker-end="url(#ag_${k})"/>`;
@@ -210,9 +210,9 @@ function triadTriangleSVG() {
   return g + `</svg>`;
 }
 const triadTriangleHTML = () => `<div class="tri-cards">
-  <div class="tri-card v-ini"><div class="tri-head">${miniIniSVG()}<b>ini · Structure</b></div><div class="sym">Crystal · Goals</div><span>Steering ladder, portable knowledge, witness-proven gates.</span></div>
-  <div class="tri-card v-phi"><div class="tri-head">${miniPhiSVG()}<b>phi · Runtime</b></div><div class="sym">Spiral · invoke()</div><span>One recursive primitive, small kernel, frozen folds.</span></div>
-  <div class="tri-card v-sah"><div class="tri-head">${miniSahSVG()}<b>sah · Judgement</b></div><div class="sym">Orion · Systems</div><span>Dated claims, typed edges, held tensions, no runtime deps.</span></div>
+  <div class="tri-card v-ini"><div class="tri-head">${miniIniSVG()}<b>ini · Structure</b></div><div class="sym">Crystal · Goals</div><span>6-tier ladder, 882 L knowledge, 13/13 witness-proven gates.</span></div>
+  <div class="tri-card v-phi"><div class="tri-head">${miniPhiSVG()}<b>phi · Runtime</b></div><div class="sym">Spiral · invoke()</div><span>2,803 kernel LOC, 2 deps, 5/8 TB 5.0 #1 tie (-16% USD).</span></div>
+  <div class="tri-card v-sah"><div class="tri-head">${miniSahSVG()}<b>sah · Judgement</b></div><div class="sym">Orion · Systems</div><span>122 nodes, 356 edges, 62 tensions, 0 runtime deps.</span></div>
 </div><div class="tri-belt">${miniBeltSVG()}<div><b>distill-dont-link</b>Three sovereign repos with zero runtime coupling, pointing outward at real AI engineering work.</div></div>`;
 
 // ===========================================================================
@@ -224,7 +224,7 @@ function visualGrammarSVG() {
   const cols = [
     { x: 20, fill: "#101B2B", stroke: "#4C8BF5", hi: "#93C5FD", k: "INI · #4C8BF5", t: "Crystal Lattice", sub: "Low-entropy seed & boundary",
       emblem: (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="40" fill="url(#haloC_${k})"/>${iconCrystal(cx, cy, 30, true)}` },
-    { x: 224, fill: "#0E1F24", stroke: "#4AD6CE", hi: "#67E8F9", k: "PHI · #4AD6CE", t: "Golden Spiral", sub: "one recursive REPL primitive",
+    { x: 224, fill: "#0E1F24", stroke: "#4AD6CE", hi: "#67E8F9", k: "PHI · #4AD6CE", t: "Golden Spiral", sub: "1 recursive REPL primitive",
       emblem: (cx, cy) => iconSpiral(cx, cy, 62, k, true) },
     { x: 428, fill: "#111A2C", stroke: "#E8BA54", hi: "#F7DC94", k: "SAH · #E8BA54", t: "Orion Hourglass", sub: "Constellation & tension chords",
       emblem: (cx, cy) => iconOrion(cx, cy, 25, k, true) }
@@ -240,7 +240,7 @@ function visualGrammarSVG() {
   });
   g += `<rect x="20" y="224" width="600" height="34" rx="8" fill="#0D1628" stroke="#23324D" stroke-width="1.1"/>`;
   g += iconBelt(56, 241, 14);
-  g += `<text class="dgm" x="336" y="245" text-anchor="middle" style="fill:#CBD5E1;font-size:8.6px">SHARED CANVAS: CELESTIAL SLATE · ORION'S BELT MARK · NO CROSS-REPO ASSET LINKS</text>`;
+  g += `<text class="dgm" x="336" y="245" text-anchor="middle" style="fill:#CBD5E1;font-size:8.6px">SHARED CANVAS: CELESTIAL SLATE · ORION'S BELT MARK · 0 CROSS-REPO ASSET LINKS</text>`;
   return g + `</svg>`;
 }
 const visualGrammarHTML = () => `<div class="tri-cards">
@@ -263,7 +263,7 @@ function goalsVsSystemsSVG() {
 
   const rows = [
     { accent: "#4C8BF5", icon: (cx, cy) => iconCrystal(cx, cy, 11.5, false), fill: "#101B2B", hi: "#93C5FD",
-      tag: "INI · GOALS", clock: "Bounded episodes", desc: "Target, checkable loss, kill date; closes cleanly when the gates pass." },
+      tag: "INI · GOALS", clock: "Bounded episodes", desc: "Target, checkable loss, kill date; closes cleanly when 13 gates pass." },
     { accent: "#4AD6CE", icon: (cx, cy) => iconSpiral(cx, cy, 22, k, false), fill: "#0E1F24", hi: "#67E8F9",
       tag: "PHI · RUNTIME", clock: "Frozen folds", desc: "Changes ship only after beating unseen evals or get reverted in public." },
     { accent: "#E8BA54", icon: (cx, cy) => iconOrion(cx, cy, 10, k, false), fill: "#111A2C", hi: "#F7DC94",
@@ -281,7 +281,7 @@ function goalsVsSystemsSVG() {
 }
 const goalsVsSystemsHTML = () => `<div class="flow-list">
   <div class="flow-row f-rust"><div class="dir">Failure mode · Coupled monolith</div><div class="ans">One clock for three jobs</div><div class="how">Merging standards, runtime code, and personal priors couples unrelated change rates and drags dependencies into every project.</div></div>
-  <div class="flow-row f-ini"><div class="dir">ini · Goals (Scott Adams)</div><div class="ans">Bounded episodes with checkable loss</div><div class="how">Target, threshold, kill date. A goal closes once its witness-proven gates turn green.</div></div>
+  <div class="flow-row f-ini"><div class="dir">ini · Goals (Scott Adams)</div><div class="ans">Bounded episodes with checkable loss</div><div class="how">Target, threshold, kill date. A goal closes once 13 witness-proven gates turn green.</div></div>
   <div class="flow-row f-phi"><div class="dir">phi · Runtime</div><div class="ans">Fast empirical benchmark cadence</div><div class="how">Changes ship only after beating frozen folds (R8-J, Terminal-Bench 5.0) or get reverted in public.</div></div>
   <div class="flow-row f-sah"><div class="dir">sah · Systems</div><div class="ans">Unbounded evolutionary metabolism</div><div class="how">Never finishes: accumulates dated judgements, When not boundaries, and held tensions across years.</div></div>
 </div>`;
@@ -307,7 +307,7 @@ function iniCrystalSVG() {
   g += `<text class="dgm" x="320" y="40" text-anchor="middle" style="fill:#93C5FD;font-size:9px">INI CRYSTAL SEED</text>`;
   g += `<circle cx="320" cy="108" r="54" fill="url(#haloC_${k})"/>`;
   g += iconCrystal(320, 108, 42, true);
-  g += `<text class="dgm" x="320" y="180" text-anchor="middle" style="fill:#93C5FD;font-size:8.4px">steering ladder · skills</text>`;
+  g += `<text class="dgm" x="320" y="180" text-anchor="middle" style="fill:#93C5FD;font-size:8.4px">6 tiers · 882 L · 8 skills</text>`;
 
   g += `<line x1="420" y1="108" x2="448" y2="108" stroke="#4AD6CE" stroke-width="1.6" marker-end="url(#at_${k})"/>`;
 
@@ -322,7 +322,7 @@ function iniCrystalSVG() {
       g += `<circle cx="${gx}" cy="${gy}" r="3.8" fill="#0C1322" stroke="${(r + c) % 2 === 0 ? "#4AD6CE" : "#6EE7B7"}" stroke-width="1.8"/>`;
     }
   }
-  g += `<text class="dgm" x="537" y="180" text-anchor="middle" style="fill:#94A3B8;font-size:8.4px">AST domain · proven gates</text>`;
+  g += `<text class="dgm" x="537" y="180" text-anchor="middle" style="fill:#94A3B8;font-size:8.4px">41 AST · 13/13 gates</text>`;
 
   g += `<rect x="20" y="208" width="600" height="36" rx="8" fill="#0D1628" stroke="#23324D" stroke-width="1.1"/>`;
   g += `<text class="dgm" x="320" y="230" text-anchor="middle" style="fill:#CBD5E1;font-size:8.8px">STEERING LADDER: objective &gt; foundation &gt; domain &gt; code-standard &gt; gates &amp; tests &gt; implementation</text>`;
@@ -330,10 +330,10 @@ function iniCrystalSVG() {
 }
 const iniCrystalHTML = () => `<ul class="tier-list">
   <li class="top"><b>TIER 1</b><span>objective.md</span><em>claim, checkable loss, kill date</em></li>
-  <li class="top"><b>TIER 2</b><span>foundation.md</span><em>principles, rhythm, lenses</em></li>
-  <li><b>TIER 3</b><span>domain.md</span><em>entities rendered from the AST</em></li>
-  <li><b>TIER 4</b><span>code-standard.md</span><em>shape and complexity caps, thin CLI</em></li>
-  <li><b>TIER 5</b><span>ci/ gates &amp; tests</span><em>witness-proven gates, public-surface tests</em></li>
+  <li class="top"><b>TIER 2</b><span>foundation.md</span><em>principles, rhythm, 4 lenses</em></li>
+  <li><b>TIER 3</b><span>domain.md</span><em>41 AST entities, 5 pkgs, 7 edges</em></li>
+  <li><b>TIER 4</b><span>code-standard.md</span><em>PILE &lt;= 6, C901 &lt;= 6, thin CLI</em></li>
+  <li><b>TIER 5</b><span>ci/ gates &amp; tests</span><em>13/13 gates + --prove, 19 tests</em></li>
   <li><b>TIER 6</b><span>implementation</span><em>lowest authority, yields upward</em></li>
 </ul>`;
 
@@ -350,7 +350,7 @@ function phiPrimitiveSVG() {
   g += `<text class="dgb" x="32" y="60" style="font-size:14px;fill:#F1F5F9">LLM Reasoning</text>`;
   g += `<text class="dg" x="32" y="82" style="font-size:10.8px;fill:#CBD5E1">Native python(code) tool</text>`;
   g += `<text class="dg" x="32" y="98" style="font-size:10.8px;fill:#CBD5E1">+ reasoning_content replay</text>`;
-  g += `<text class="dgm" x="32" y="120" style="fill:#94A3B8;font-size:8.6px">direct HTTP and CLI backends</text>`;
+  g += `<text class="dgm" x="32" y="120" style="fill:#94A3B8;font-size:8.6px">5 HTTP + 4 CLI backends</text>`;
 
   // Vertex 2: Symbolic (top-right REPL >_ badge)
   g += `<rect x="225" y="20" width="190" height="114" rx="10" fill="#0E1F24" stroke="#4AD6CE" stroke-opacity="0.88" stroke-width="1.4"/>`;
@@ -359,7 +359,7 @@ function phiPrimitiveSVG() {
   g += `<text class="dgb" x="237" y="60" style="font-size:14px;fill:#F1F5F9">Isolated REPL</text>`;
   g += `<text class="dg" x="237" y="82" style="font-size:10.8px;fill:#CBD5E1">/dev/null stdio subprocess</text>`;
   g += `<text class="dg" x="237" y="98" style="font-size:10.8px;fill:#CBD5E1">Error-tail guard (c17)</text>`;
-  g += `<text class="dgm" x="237" y="120" style="fill:#4AD6CE;font-size:8.6px">witness-proven gates</text>`;
+  g += `<text class="dgm" x="237" y="120" style="fill:#4AD6CE;font-size:8.6px">13/13 gates · 66 tests</text>`;
 
   // Vertex 3: Metacognition (top-right DAG badge)
   g += `<rect x="430" y="20" width="190" height="114" rx="10" fill="#111A2C" stroke="#E8BA54" stroke-opacity="0.78" stroke-width="1.3"/>`;
@@ -377,14 +377,14 @@ function phiPrimitiveSVG() {
   // Bottom kernel bar with framed Golden Spiral squircle
   g += `<rect x="20" y="164" width="600" height="84" rx="10" fill="#0E1F24" stroke="#4AD6CE" stroke-opacity="0.85" stroke-width="1.4"/>`;
   g += squircle(68, 206, 62, "#4AD6CE") + iconSpiral(68, 206, 46, k, true);
-  g += `<text class="dgm" x="116" y="187" style="fill:#67E8F9;font-size:9px">ONE RECURSIVE PRIMITIVE (SMALL KERNEL · DEPS: PYDANTIC, RICH)</text>`;
+  g += `<text class="dgm" x="116" y="187" style="fill:#67E8F9;font-size:9px">ONE RECURSIVE PRIMITIVE (2,803 KERNEL LOC · 2 DEPS: PYDANTIC, RICH)</text>`;
   g += `<text class="dgb" x="116" y="210" style="font-size:14px;fill:#F1F5F9">invoke(task, *, model, effort, **inputs) -&gt; delegate / swarm</text>`;
   g += `<text class="dgm" x="116" y="232" style="fill:#94A3B8;font-size:8.6px">Chollet ARC-AGI framing: symbolic verification grounds fluid reasoning in code</text>`;
   return g + `</svg>`;
 }
 const phiPrimitiveHTML = () => `<div class="flow-list">
-  <div class="flow-row f-ini"><div class="dir">Vertex 1 · Statistical</div><div class="ans">LLM reasoning + wire parity</div><div class="how">Native python(code) tool with reasoning_content replay across direct HTTP and official CLI backends.</div></div>
-  <div class="flow-row f-phi"><div class="dir">Vertex 2 · Symbolic</div><div class="ans">Isolated subprocess REPL + error-tail guard</div><div class="how">Fresh process with /dev/null stdio, the c17 symbolic error-tail guard, and witness-proven gates.</div></div>
+  <div class="flow-row f-ini"><div class="dir">Vertex 1 · Statistical</div><div class="ans">LLM reasoning + wire parity</div><div class="how">Native python(code) tool with reasoning_content replay across 5 HTTP and 4 official CLI backends.</div></div>
+  <div class="flow-row f-phi"><div class="dir">Vertex 2 · Symbolic</div><div class="ans">Isolated subprocess REPL + error-tail guard</div><div class="how">Fresh process with /dev/null stdio, c17 symbolic error-tail guard, 13 witness-proven gates, 66 tests.</div></div>
   <div class="flow-row f-sah"><div class="dir">Vertex 3 · Metacognition</div><div class="ans">Acyclic ExecutionGraph + Hook | Hook</div><div class="how">Stage-qualified (turn, step) DAG, deterministic stop_reason, inline status_line, and composable Hook algebra.</div></div>
 </div>`;
 
@@ -393,20 +393,20 @@ const phiPrimitiveHTML = () => `<div class="flow-list">
 // ===========================================================================
 function sahOrionSVG() {
   const k = "sah";
-  let g = `<svg viewBox="0 0 640 264" role="img" aria-label="sah Orion constellation: dated claims, typed edges, held tensions, deterministic BM25F walk">${skyFrame(k, 640, 264)}`;
+  let g = `<svg viewBox="0 0 640 264" role="img" aria-label="sah Orion constellation: 122 nodes, 356 typed edges, 62 held tensions, deterministic BM25F walk">${skyFrame(k, 640, 264)}`;
   g += `<rect x="20" y="20" width="204" height="176" rx="10" fill="#111A2C" stroke="#E8BA54" stroke-opacity="0.78" stroke-width="1.3"/>`;
   g += `<text class="dgm" x="122" y="40" text-anchor="middle" style="fill:#F7DC94;font-size:9px">SAH / ORION GRAPH</text>`;
   g += iconOrion(122, 108, 42, k, true);
   g += `<text class="dgm" x="122" y="180" text-anchor="middle" style="fill:#E8BA54;font-size:8.4px">walk path · dashed tensions</text>`;
 
   g += `<rect x="236" y="20" width="384" height="176" rx="10" fill="#0F172A" stroke="#23324D" stroke-width="1.2"/>`;
-  g += `<text class="dgm" x="252" y="40" style="fill:#F7DC94;font-size:9px">CLOSED SCHEMA · PURE STDLIB</text>`;
+  g += `<text class="dgm" x="252" y="40" style="fill:#F7DC94;font-size:9px">CLOSED SCHEMA · 0 RUNTIME DEPS</text>`;
   [
-    ["Nodes", "principles, verdicts, works, people, systems"],
-    ["Edges", "refines, instantiates, tensions, grounds"],
+    ["122 nodes", "45 principles, 32 verdicts, 22 works, 14 people, 9 systems"],
+    ["356 edges", "121 refines, 105 instantiates, 62 tensions, 56 grounds"],
     ["Bounds", "Claim, Why, When not, Bearing, Recall, Sources"],
-    ["Walk", "BM25F fields plus hop decay; an honest miss offline"],
-    ["Proof", "sah check on the graph, witness-proven code gates, tests"]
+    ["Walk", "6-field BM25F + hop decay; honest miss over embeddings"],
+    ["Proof", "15 graph gates (sah check) + 13 code gates + 88 tests"]
   ].forEach(([lbl, v], i) => {
     const y = 66 + i * 25;
     g += `<text class="dgm" x="252" y="${y}" style="fill:#F1F5F9;font-size:9px">${lbl}</text>`;
@@ -414,13 +414,13 @@ function sahOrionSVG() {
   });
 
   g += `<rect x="20" y="208" width="600" height="36" rx="8" fill="#0D1628" stroke="#E8BA54" stroke-opacity="0.52" stroke-width="1.1"/>`;
-  g += `<text class="dgm" x="320" y="230" text-anchor="middle" style="fill:#F7DC94;font-size:8.8px">DETERMINISTIC WALK: DISTINCT BRIEFS FOR DISTINCT QUESTIONS · AN HONEST MISS OUTSIDE SCOPE</text>`;
+  g += `<text class="dgm" x="320" y="230" text-anchor="middle" style="fill:#F7DC94;font-size:8.8px">CARDINALITY: 50/50 UNIQUE BRIEFS (--budget 4000) · 1.51e14 WALK SETS · 5.05e20 WALKS</text>`;
   return g + `</svg>`;
 }
 const sahOrionHTML = () => `<div class="flow-list">
-  <div class="flow-row f-sah"><div class="dir">Dated units, grouped by question</div><div class="ans">Closed node and relation vocabularies</div><div class="how">Principles, verdicts, works, people, and systems, joined by typed assertion edges that include held tensions.</div></div>
-  <div class="flow-row f-phi"><div class="dir">Deterministic BM25F walk</div><div class="ans">Pure stdlib, no runtime dependencies</div><div class="how">A budgeted brief built from the ranked claims and their edges, and an explicit miss when the question falls outside the graph.</div></div>
-  <div class="flow-row f-ini"><div class="dir">Two-layer proof</div><div class="ans">Graph gates plus code gates</div><div class="how">sah check enforces schema, provenance, and boundary hygiene alongside the code gates distilled from ini and a public-surface test suite.</div></div>
+  <div class="flow-row f-sah"><div class="dir">122 atomic units · 12 themes</div><div class="ans">Closed node and relation vocabularies</div><div class="how">45 principles, 32 verdicts, 22 works, 14 people, 9 systems; 356 typed assertion edges including 62 held tensions.</div></div>
+  <div class="flow-row f-phi"><div class="dir">Deterministic BM25F walk</div><div class="ans">Pure stdlib, 0 runtime dependencies</div><div class="how">50/50 unique briefs at --budget 4000; structural ceiling 1.51e14 walk sets and 5.05e20 ordered rankings; honest misses when outside scope.</div></div>
+  <div class="flow-row f-ini"><div class="dir">Two-layer proof</div><div class="ans">15 graph gates + 13 code gates</div><div class="how">sah check enforces schema, provenance, and boundary hygiene alongside 13 ini-distilled code gates and 88 pytest tests.</div></div>
 </div>`;
 
 // ===========================================================================
@@ -430,14 +430,14 @@ function sixEdgesSVG() {
   const k = "flw";
   let g = `<svg viewBox="0 0 640 296" role="img" aria-label="Six directed semantic distillation flows across ini, phi, and sah">${skyFrame(k, 640, 296)}`;
   g += iconBelt(48, 32, 12);
-  g += `<text class="dgm" x="76" y="36" style="fill:#F7DC94;font-size:9px">DISTILL-DONT-LINK · DIRECTED DISTILLATION BOTH WAYS · NO PACKAGE IMPORTS</text>`;
+  g += `<text class="dgm" x="76" y="36" style="fill:#F7DC94;font-size:9px">DISTILL-DONT-LINK · 6 DIRECTED SEMANTIC FLOWS · 0 PACKAGE IMPORTS</text>`;
 
   const flows = [
-    ["INI", "#4C8BF5", "PHI", "#4AD6CE", `ac_${k}`, "Witness-proven gates, AST domain map, code standard"],
-    ["PHI", "#4AD6CE", "INI", "#4C8BF5", `at_${k}`, "Harvested cross-family critic rules and multi-model routing"],
+    ["INI", "#4C8BF5", "PHI", "#4AD6CE", `ac_${k}`, "13 witness-proven gates, AST domain map, code standard"],
+    ["PHI", "#4AD6CE", "INI", "#4C8BF5", `at_${k}`, "Harvested 3-family critic rules & multi-model routing"],
     ["SAH", "#E8BA54", "PHI", "#4AD6CE", `ag_${k}`, "gates-must-fail, score-travels-with-its-scope, OOF discipline"],
-    ["PHI", "#4AD6CE", "SAH", "#E8BA54", `at_${k}`, "BM25 retrieval fixes and new recall keys from live audits"],
-    ["INI", "#4C8BF5", "SAH", "#E8BA54", `ac_${k}`, "Typed ci/ harness, code standard, public-surface tests"],
+    ["PHI", "#4AD6CE", "SAH", "#E8BA54", `at_${k}`, "4 BM25 retrieval fixes & new recall keys from live audits"],
+    ["INI", "#4C8BF5", "SAH", "#E8BA54", `ac_${k}`, "Typed ci/ harness (13 gates), code standard, 88 pytest tests"],
     ["SAH", "#E8BA54", "INI", "#4C8BF5", `ar_${k}`, "Scott Adams systems-over-goals lens, explicit ini tensions sah"]
   ];
   flows.forEach(([src, sc, dst, dc, mk, txt], i) => {
@@ -453,11 +453,11 @@ function sixEdgesSVG() {
   return g + `</svg>`;
 }
 const sixEdgesHTML = () => `<div class="flow-list">
-  <div class="flow-row f-ini"><div class="dir">ini -&gt; phi</div><div class="how">Witness-proven gates, AST domain map, and typed module boundaries.</div></div>
+  <div class="flow-row f-ini"><div class="dir">ini -&gt; phi</div><div class="how">13 witness-proven gates, AST domain map, and typed module boundaries.</div></div>
   <div class="flow-row f-phi"><div class="dir">phi -&gt; ini</div><div class="how">Harvested cross-family review protocol, model routing, and round hygiene.</div></div>
   <div class="flow-row f-sah"><div class="dir">sah -&gt; phi</div><div class="how">Priors and tensions (gates-must-fail, score-travels-with-its-scope, unseen folds).</div></div>
-  <div class="flow-row f-phi"><div class="dir">phi -&gt; sah</div><div class="how">BM25 retrieval fixes and missing recall keys caught during live harness reviews.</div></div>
-  <div class="flow-row f-ini"><div class="dir">ini -&gt; sah</div><div class="how">Distilled ci/ code harness, typed modules, and a public-surface test suite.</div></div>
+  <div class="flow-row f-phi"><div class="dir">phi -&gt; sah</div><div class="how">Four BM25 retrieval fixes and missing recall keys caught during live harness reviews.</div></div>
+  <div class="flow-row f-ini"><div class="dir">ini -&gt; sah</div><div class="how">Distilled ci/ code harness (13 gates), typed modules, and 88 pytest tests.</div></div>
   <div class="flow-row f-rust"><div class="dir">sah -&gt; ini</div><div class="how">Scott Adams systems-over-goals lens and explicit ini tensions sah boundary.</div></div>
 </div>`;
 
@@ -466,17 +466,17 @@ const sixEdgesHTML = () => `<div class="flow-list">
 // ===========================================================================
 function iniGatesSVG() {
   const k = "gat";
-  let g = `<svg viewBox="0 0 640 250" role="img" aria-label="Witness-proven gates across four bands plus the --prove red witness">${skyFrame(k, 640, 250)}`;
+  let g = `<svg viewBox="0 0 640 250" role="img" aria-label="Thirteen witness-proven gates across four bands plus --prove red witness">${skyFrame(k, 640, 250)}`;
   // Header strip with crystal squircle
   g += squircle(40, 38, 30, "#4C8BF5") + iconCrystal(40, 38, 10, false);
-  g += `<text class="dgm" x="66" y="34" style="fill:#93C5FD;font-size:9.2px">INI CI LATTICE · DETERMINISTIC GATES</text>`;
-  g += `<text class="dgm" x="66" y="49" style="fill:#94A3B8;font-size:8.4px">distilled independently into ini, phi, and sah</text>`;
+  g += `<text class="dgm" x="66" y="34" style="fill:#93C5FD;font-size:9.2px">INI CI LATTICE · 13 DETERMINISTIC GATES (1,764 LOC)</text>`;
+  g += `<text class="dgm" x="66" y="49" style="fill:#94A3B8;font-size:8.4px">distilled independently into ini (19 tests), phi (66), and sah (88)</text>`;
 
   const bands = [
-    ["STATIC", "#4C8BF5", "lint (ruff check/fmt) · annotations · types (ty) · duplication · deadcode"],
-    ["STRUCTURE", "#4AD6CE", "shape (bounds on free functions and file size) · complexity (function budget)"],
-    ["CONTRACT", "#6EE7B7", "docs · surface · domain (rendered from the AST) · harness line budgets"],
-    ["BEHAVIOUR", "#E8BA54", "behaviour (public-surface pytest) · crap; pre-push runs every gate"]
+    ["STATIC (5)", "#4C8BF5", "lint (ruff check/fmt) · annotations · types (ty) · duplication · deadcode"],
+    ["STRUCTURE (2)", "#4AD6CE", "shape (PILE <= 6 free fns, caps) · complexity (C901 <= 6)"],
+    ["CONTRACT (4)", "#6EE7B7", "docs · surface · domain (41 AST DAG) · harness (120/150/160 L)"],
+    ["BEHAVIOUR (2)", "#E8BA54", "behaviour (public-surface pytest) · crap (<= 8); pre-push runs all 13"]
   ];
   bands.forEach(([lbl, col, desc], i) => {
     const y = 64 + i * 34;
@@ -490,14 +490,14 @@ function iniGatesSVG() {
   g += `<rect x="20" y="204" width="600" height="30" rx="8" fill="#17121A" stroke="#6EE7B7" stroke-opacity="0.62" stroke-width="1.2"/>`;
   g += `<circle cx="38" cy="219" r="4" fill="#F87171"/>`;
   g += `<text class="dgm" x="52" y="222" style="fill:#F87171;font-size:8.8px">--prove:</text>`;
-  g += `<text class="dgm" x="110" y="222" style="fill:#6EE7B7;font-size:8.8px">EVERY SYNTHETIC FAULT REJECTED RED BEFORE GREEN TRUST (17 DEC 2026)</text>`;
+  g += `<text class="dgm" x="110" y="222" style="fill:#6EE7B7;font-size:8.8px">13/13 SYNTHETIC FAULTS REJECTED RED BEFORE GREEN TRUST (17 DEC 2026)</text>`;
   return g + `</svg>`;
 }
 const iniGatesHTML = () => `<div class="flow-list">
-  <div class="flow-row f-ini"><div class="dir">Static and types</div><div class="how">lint (ruff check + format), annotations, types (ty), duplication (pylint), deadcode (vulture).</div></div>
-  <div class="flow-row f-phi"><div class="dir">Structure</div><div class="how">shape (bounds on free functions and file size) and complexity (function budget).</div></div>
-  <div class="flow-row f-ini"><div class="dir">Contract</div><div class="how">docs, surface, domain (the AST ontology), and harness line budgets.</div></div>
-  <div class="flow-row f-sah"><div class="dir">Behaviour + --prove</div><div class="how">behaviour (public-surface pytest) and crap; .githooks/pre-push runs every gate, and --prove rejects each synthetic fault red.</div></div>
+  <div class="flow-row f-ini"><div class="dir">Static &amp; types (5)</div><div class="how">lint (ruff check + format), annotations, types (ty), duplication (pylint), deadcode (vulture).</div></div>
+  <div class="flow-row f-phi"><div class="dir">Structure (2)</div><div class="how">shape (PILE &lt;= 6 free functions, size caps) and complexity (C901 &lt;= 6).</div></div>
+  <div class="flow-row f-ini"><div class="dir">Contract (4)</div><div class="how">docs, surface, domain (41 AST entities, 5 pkgs, 7 edges), harness (120/150/160 L budgets).</div></div>
+  <div class="flow-row f-sah"><div class="dir">Behaviour (2) + --prove</div><div class="how">behaviour (public-surface pytest: 19 ini / 66 phi / 88 sah) and crap (&lt;= 8); .githooks/pre-push runs all 13; --prove rejected 13/13 synthetic faults red.</div></div>
 </div>`;
 
 // ===========================================================================
@@ -505,18 +505,18 @@ const iniGatesHTML = () => `<div class="flow-list">
 // ===========================================================================
 function sahScaleSVG() {
   const k = "scl";
-  let g = `<svg viewBox="0 0 640 250" role="img" aria-label="sah log-scale combinatorial expansion from a curated graph to ordered walks">${skyFrame(k, 640, 250)}`;
+  let g = `<svg viewBox="0 0 640 250" role="img" aria-label="sah log-scale combinatorial expansion from 122 curated nodes to 5.05e20 ordered walks">${skyFrame(k, 640, 250)}`;
   g += squircle(40, 38, 30, "#E8BA54") + iconOrion(40, 38, 9, k, false);
-  g += `<text class="dgm" x="66" y="34" style="fill:#F7DC94;font-size:9.2px">COMBINATORIAL SURFACE (LOG SCALE · PURE STDLIB BM25F)</text>`;
+  g += `<text class="dgm" x="66" y="34" style="fill:#F7DC94;font-size:9.2px">COMBINATORIAL SURFACE (LOG10 SCALE · PURE STDLIB BM25F)</text>`;
   g += `<text class="dgm" x="66" y="49" style="fill:#94A3B8;font-size:8.4px">small curated graph on disk -> vast inspectable walk cardinality</text>`;
 
-  // Log10 scale bars: bar area x=166..448, w=282, relative lengths only
+  // Log10 scale bars (max log10(5.05e20) = 20.70 -> bar area x=166..448, w=282)
   const rows = [
-    ["dated units", 2.09, "#4C8BF5", "a small graph on disk"],
-    ["typed edges", 2.55, "#60A5FA", "typed assertions, held tensions"],
-    ["BM25 walks", 6.80, "#4AD6CE", "reachable three-word walks"],
-    ["walk node sets", 14.18, "#E8BA54", "unordered sets of linked claims"],
-    ["ordered rankings", 20.70, "#F7DC94", "ordered walks, each inspectable"]
+    ["122 atomic units", 2.09, "#4C8BF5", "122 nodes · 12 themes"],
+    ["356 typed edges", 2.55, "#60A5FA", "356 edges (62 tensions)"],
+    ["3-word BM25 walks", 6.80, "#4AD6CE", "6.38e6 Chao1 [2.76e6, 1.47e7]"],
+    ["walk node sets", 14.18, "#E8BA54", "1.51e14 sets (1 <= k <= 10)"],
+    ["ordered rankings", 20.70, "#F7DC94", "5.05e20 ordered walks"]
   ];
   rows.forEach(([lbl, lg, col, val], i) => {
     const y = 64 + i * 27;
@@ -528,11 +528,11 @@ function sahScaleSVG() {
   });
 
   g += `<rect x="20" y="204" width="600" height="30" rx="8" fill="#0D1628" stroke="#E8BA54" stroke-opacity="0.55" stroke-width="1.1"/>`;
-  g += `<text class="dgm" x="320" y="222" text-anchor="middle" style="fill:#F7DC94;font-size:8.8px">DISTINCT BRIEFS FOR DISTINCT QUESTIONS · GRAPH GATES AND CODE GATES · AN HONEST MISS OUTSIDE SCOPE</text>`;
+  g += `<text class="dgm" x="320" y="222" text-anchor="middle" style="fill:#F7DC94;font-size:8.8px">LIVE PROBE: 50/50 UNIQUE BRIEFS (--budget 4000) · 15 GRAPH + 13 CODE GATES · 88 TESTS</text>`;
   return g + `</svg>`;
 }
 const sahScaleHTML = () => `<div class="flow-list">
-  <div class="flow-row f-ini"><div class="dir">On disk</div><div class="how">Dated units grouped by question theme, joined by typed assertion edges that include held tensions, in plain Markdown.</div></div>
-  <div class="flow-row f-phi"><div class="dir">Live BM25F probes</div><div class="how">Distinct questions reach distinct briefs at a fixed budget, and the reachable walk surface sits far above the node count.</div></div>
-  <div class="flow-row f-sah"><div class="dir">The surface</div><div class="how">Ordered subsets of linked claims, and the ordered walks over them, grow combinatorially; graph gates and code gates keep every step honest.</div></div>
+  <div class="flow-row f-ini"><div class="dir">On disk</div><div class="how">122 atomic units across 12 themes, 356 typed edges (62 tensions), 0 runtime deps.</div></div>
+  <div class="flow-row f-phi"><div class="dir">Live BM25F probes</div><div class="how">50/50 unique briefs at --budget 4000; 6.38e6 Chao1 3-word walks (95% CI [2.76e6, 1.47e7]).</div></div>
+  <div class="flow-row f-sah"><div class="dir">Structural ceiling</div><div class="how">1.51e14 unordered walk sets and 5.05e20 ordered rankings (1 &lt;= k &lt;= 10); 15 graph + 13 code gates, 88 tests.</div></div>
 </div>`;

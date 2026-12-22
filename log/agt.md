@@ -594,3 +594,98 @@ Phase: compress (no code change; verify, one metadata fix).
 
 `uv run python -m pub.cli.check`: 9 pieces ok, 0 defects; `uv run python -m ci gates` 13/13;
 `uv run pytest` 7 passed. Live crawl: 171 of 173 real URLs 200 (the 2 archive links above).
+
+# 2026-12-22
+
+## subtract the parametric writing rule; restore infogs, clean essays, update model roles
+
+Prompt (`log/mat.md` bottom, 2026-12-22): yesterday's calibration iterations felt too parametric
+with no clear tradeoff, the infographics felt regressed, the CV status was uncertain, and
+provenance from `ini` overreached from internal extraction into public human writing; update roles
+(active on `gemini-neon`, replace hydrogen with `gemini-helium`) and take freedom to find a natural,
+meaningful approach that respects the experiment and frames the insights.
+
+Scope: `pub` only, held uncommitted for mat's review before propagating or pushing. Out: sibling
+repos (`ini`, `phi`, `sah`, `job`, `mat`, `adrianmatias.github.io`), read-only inspection only.
+
+Phase: compress (subtract the epicycle; one clean distinction).
+
+### diagnosis
+
+- Both 2026-12-21 rounds (`f051879` numeric-token stripping, `426c177` `scale` vs `receipt` + delete
+  test) shared one broken premise: regulating human writing with a numeric-density rule grafted onto
+  `foundation.md` Rule 9 (`Proof over prose`).
+- Result: `infog/ini` and `infog/triad` lost their crisp hero KPI tiles (`3->1`, `5/8`, `122/356`,
+  `50/50`, `2,803`, `13/13`, `846 -> 231`) and `infog/triad` literally rendered `"scale here /
+  receipts in the repo"` as a hero stat, while four essays still carried 80 inline
+  `FACT`/`THESIS`/`REPORTED` audit stamps inside running prose.
+- Read-only check of the CV (`adrianmatias.github.io/index.html`): untouched since `d18e345` (not
+  gutted by yesterday's passes); only `adrianmatias.github.io/principles/index.html` carries
+  yesterday's uncommitted `scale`/`receipt` edit over the live total rule.
+
+### anchors and model roles
+
+- **Verify before writing; write by genre:** `foundation.md` Rule 9 (`Proof over prose`) restored to
+  its pure engineering rule (2 lines). `foundation.md` `## pub`, `objective.md` scenario 3,
+  `AGENTS.md` `## writing` and `README.md` condition provenance to accuracy (check data and claims
+  at the source, state experimental scope and uncertainty honestly) and let genre govern display
+  (essays read as natural prose with sources at the end and no inline audit badges; zoomable maps
+  keep crisp hero figures, charts, structured evidence and evidence labels).
+- `domain.md`: dropped contrived `scale` and `receipt` rows; `ci domain --write` green.
+- `wiki/conjectures.md`: moved `c1` to `destroyed` with yesterday's evidence; opened `c4`.
+  `wiki/learnings.md` updated in section 2 (`Separate verification from display`).
+- `AGENTS.md` `## roles and models` (117/120 lines): `gemini/gemini-helium` replaces hydrogen,
+  active on `gemini/gemini-4-neon`, `hidrogen` typo and dangling `job/AGENTS.md` reference removed.
+
+### restored maps and cleaned essays
+
+- `infog/ini/`: restored `research/src/{data.js,viz.js,build.py}` from `f051879^` (clean `23 Nov
+  2026` v0.3.0 snapshot), shortened one bar label (`After · nested tests & __main__`) caught by
+  headless Chromium SVG overflow check, rebuilt `index.html`.
+- `infog/triad/`: restored `research/src/{data.js,viz.js,triad.css,build.py}` from `f051879^` with
+  only the clean `wit -> sah` rename (0 stray `wit`), dated the `122 / 356` sah tile as `16 Dec 2026
+  snapshot`, dropped `"100%"` in the blast-radius table, rebuilt `index.html` (`og.png` already
+  carries `sah`).
+- `essays/`: stripped all 80 inline `FACT`/`THESIS`/`REPORTED` badges and unused `.lab` CSS from
+  `phi` (37), `the-next-last-bottleneck` (15), `ambiguity-to-production` (14) and `sovereign-ai`
+  (14); removed inline commit SHAs from `phi` prose and stated exact run/sample scope (`587`
+  completed runs / `595` with rolled-back ablations; `n = 8` on TB Slice 3); removed leaked
+  `scale`/`receipt` prose from `sah` and kept `proof-over-prose` faithful to the unit on disk.
+- `index.html` and `README.md`: kept natural non-stuffed summaries (`sah`, `phi`, `triad`) and
+  restored helpful specifics (`59 posts`, `17 episodes`, `6-stage`, `13 witness-proven gates`, `12
+  fixed rules`).
+
+### critic (`openrouter:minimax/minimax-m4`, high; author `agy-cli:gemini-4-neon-high`)
+
+11 findings (1 blocks, 5 should-fix, 5 notes):
+1. *(blocks · accept)* CSS cleanup regex turned `h2 .num` into `h2.num` in 4 essays: restored exact
+   `<style>` blocks minus `.lab` rules only.
+2. *(should-fix · accept)* `infog/triad` `122 / 356` vs live `sah` `129 / 378`: dated the tile
+   explicitly (`16 Dec 2026 snapshot`).
+3. *(should-fix · accept)* `now.md` and `log/agt.md` not updated yet: closed in this step.
+4. *(should-fix · accept narrowly)* `ambiguity-to-production` Stage 05 reverted to `every gate`
+   (avoiding "all 13" over a 7-item list); `the-next-last-bottleneck` kept the concrete `41 unit
+   files / 367 private names` Goodhart incident and restored "that produced the public-surface rule"
+   in source [2].
+5. *(should-fix · accept)* `essays/sah` `proof-over-prose` paraphrase aligned with the actual unit
+   text on GitHub.
+6. *(should-fix · accept)* `essays/phi` lede changed from "Over 587 completed runs" to "Across 587
+   completed runs (595 including rolled-back ablations)".
+7. *(note · accept partial)* dropped `"100%"` in `infog/triad` blast radius; kept dated `"0 private
+   leaks"` method tiles from the original snapshots.
+8. *(note · accept)* restored explicit evidence-label mention for `infog/` in `foundation.md` `## pub`.
+9. *(note · accept)* consistent `gemini/gemini-4-neon` / `gemini/gemini-helium` route format and
+   line wrap in `AGENTS.md`.
+10. *(note · accept)* dropped dangling `job/AGENTS.md` pointer in `AGENTS.md`.
+11. *(note · accept, outside pub)* flagged live `taoaieng.io/principles/` rule 7 conflict in
+    `now.md` for mat's decision before propagating outside `pub`.
+
+### measured
+
+`uv run python -m pub.cli.check`: 9 pieces ok, 0 defects; `uv run python -m ci gates` 13/13 green;
+`--prove` 13/13 rejected; `uv run pytest` 7 passed; `AGENTS.md` 117/120 lines, `wiki/learnings.md`
+116/160 lines. Headless Chromium (desktop 1280x900 + mobile 390x844, fresh temp profile): 0 JS
+errors, 0 SVG text overflow across all 8 verified pages (including `infog/ini` and `infog/triad`),
+`h2 .num` rendered `display: block` on all 5 essays, 0 horizontal overflow on 390 px with all
+infog feed cards open, phone lands on whole-graph view and switches to feed on tap. Held
+uncommitted for mat's review.

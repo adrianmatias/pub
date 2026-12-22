@@ -69,9 +69,6 @@ table{width:100%;border-collapse:collapse;font:14px/1.5 var(--sans);min-width:52
 th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:500}
 td strong{color:var(--fg)}
-.lab{display:inline-block;font:10px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:4px;border:1px solid var(--line2);color:var(--fg3);vertical-align:1px;margin-left:4px}
-.lab.fact{border-color:var(--sea);color:var(--sea)}
-.lab.forecast{border-color:var(--gold2);color:var(--gold)}
 .sources{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
 .sources h2{font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);margin:0 0 14px}
 .sources ol{font:13.5px/1.55 var(--sans);color:var(--fg3);padding-left:20px}
@@ -110,7 +107,7 @@ footer.end a{color:var(--fg3);text-decoration:underline}
 
   <div class="box">
     <h3>The short version</h3>
-    <p>Across eleven years of applied ML <span class="lab fact">FACT</span> [6] (scoring, ranking, fraud, financial NLP) and recent enterprise LLM work, systems rarely fail because the model lacked parameters. They fail because nobody fixed the decision cost before modelling, because an LLM was given work a deterministic check should own, because offline and online features drifted apart, or because an early demo hid broken edge cases. Durable deployments follow the same six stages.</p>
+    <p>Across eleven years of applied ML [6] (scoring, ranking, fraud, financial NLP) and recent enterprise LLM work, systems rarely fail because the model lacked parameters. They fail because nobody fixed the decision cost before modelling, because an LLM was given work a deterministic check should own, because offline and online features drifted apart, or because an early demo hid broken edge cases. Durable deployments follow the same six stages.</p>
   </div>
 
   <figure class="fig">
@@ -217,7 +214,7 @@ footer.end a{color:var(--fg3);text-decoration:underline}
   </ul>
 
   <h2><span class="num">Stage 04</span>Evaluate without clean ground truth</h2>
-  <p>Real business workflows rarely come with a clean labelled test set. Waiting for perfect labels stalls delivery; shipping without measurement invites silent failure. In my own pre-registered out-of-fold agent benchmark (MBPP+, <code>n = 120</code>), agents passing <strong>98-100%</strong> of visible checks still failed full hidden test suites on roughly <strong>one task in six</strong> (~83% hidden pass), while an LLM judge systematically overestimated reliability (<code>0.913</code> mean predicted pass vs <code>0.837</code> observed) <span class="lab fact">FACT</span> [3]. At the frontier, Scale Labs reported a similar <strong>17.8-point</strong> gap between public (<code>99.4%</code>) and private (<code>81.6%</code>) sets on SWE-Bench Pro V2 <span class="lab fact">FACT</span> [4].</p>
+  <p>Real business workflows rarely come with a clean labelled test set. Waiting for perfect labels stalls delivery; shipping without measurement invites silent failure. In my own pre-registered out-of-fold agent benchmark (MBPP+, <code>n = 120</code>), agents passing <strong>98-100%</strong> of visible checks still failed full hidden test suites on roughly <strong>one task in six</strong> (~83% hidden pass), while an LLM judge systematically overestimated reliability (<code>0.913</code> mean predicted pass vs <code>0.837</code> observed) [3]. At the frontier, Scale Labs reported a similar <strong>17.8-point</strong> gap between public (<code>99.4%</code>) and private (<code>81.6%</code>) sets on SWE-Bench Pro V2 [4].</p>
 
   <p>Three practical patterns hold when labels are scarce or expensive:</p>
   <ol>
@@ -227,9 +224,9 @@ footer.end a{color:var(--fg3);text-decoration:underline}
   </ol>
 
   <h2><span class="num">Stage 05</span>Prove every gate red and lock train/serve parity</h2>
-  <p>Trust in production AI remains low: in Stack Overflow's 2026 developer survey, only <strong>6.6%</strong> of developers reported trusting AI output for important decisions <span class="lab fact">FACT</span> [5]. Prose guidelines do not close that gap; mechanical verification does.</p>
+  <p>Trust in production AI remains low: in Stack Overflow's 2026 developer survey, only <strong>6.6%</strong> of developers reported trusting AI output for important decisions [5]. Prose guidelines do not close that gap; mechanical verification does.</p>
   <ul>
-    <li><strong>A gate is only a gate once seen red.</strong> An inert check looks identical to a clean codebase. In <a href="../../infog/ini/"><code>ini</code></a>, every gate (types, banned surfaces, AST module shape, complexity, ontology parity, public-surface behaviour tests, CRAP) must fail on a planted defect inside a scratch replica (<code>--prove</code>) before it counts <span class="lab fact">FACT</span> [2].</li>
+    <li><strong>A gate is only a gate once seen red.</strong> An inert check looks identical to a clean codebase. In <a href="../../infog/ini/"><code>ini</code></a>, every gate (including types, banned surfaces, AST module shape, complexity, ontology parity, public-surface behaviour tests, and CRAP) must fail on a planted defect inside a scratch replica (<code>--prove</code>) before it counts [2].</li>
     <li><strong>Train/serve parity as an automated workflow.</strong> Whenever offline evaluation disagrees with live behaviour, trace the discrepancy to the exact feature, tokenization, or prompt transformation that drifted, fix the root cause, and freeze it with an automated parity test so that failure class cannot return quietly.</li>
     <li><strong>Cross-family review for non-mechanical judgement.</strong> Where no deterministic check can rule (requirements fidelity, subtle domain drift, architectural trade-offs), have a reviewer from a different model family inspect the contract and the artifact, returning concrete failing cases rather than adjectives [2].</li>
   </ul>
@@ -250,15 +247,15 @@ footer.end a{color:var(--fg3);text-decoration:underline}
   <section class="sources">
     <h2>Sources &amp; evidence</h2>
     <ol>
-      <li>Zietsman: <em>The specification as quality gate</em> (<a href="https://arxiv.org/abs/2603.25773">arXiv:2603.25773</a>, 26 Mar 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>ini: Constraining the Generative</em> (witness-proven gates, the <code>--prove</code> replica harness; <a href="../../infog/ini/">infog/ini</a> · <a href="https://github.com/adrianmatias/ini">github.com/adrianmatias/ini</a>, 23 Nov 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>Closing Doors</em>, tile <em>An eval is a model</em> (pre-registered MBPP+ out-of-fold run, <code>n = 120</code>, 98-100% visible vs ~83% hidden, judge 0.913 vs 0.837; <a href="../../infog/closing-doors/#oof">infog/closing-doors/#oof</a>, 9 Oct 2026) <span class="lab fact">FACT</span></li>
-      <li>Scale Labs: <em>SWE-Bench Pro V2</em> (Claude Opus 5: 99.4% public vs 81.6% private across separate task sets; <a href="https://labs.scale.com/blog/swe-bench-pro-v2">labs.scale.com</a>, 22 Sep 2026) <span class="lab fact">FACT</span></li>
-      <li>Stack Overflow: <em>2026 Developer Survey, AI data</em> (6.6% trust AI output for important decisions; <a href="https://survey.stackoverflow.co/2026/ai/data">survey.stackoverflow.co</a>, 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>How I work</em> (the fixed engineering principles; applied ML since 2015; <a href="https://taoaieng.io/principles/">taoaieng.io/principles</a>, Nov 2026) <span class="lab fact">FACT</span></li>
-      <li>Eric Evans: <em>Domain-Driven Design: Tackling Complexity in the Heart of Software</em> (ubiquitous language &amp; bounded contexts; Addison-Wesley, 2003) <span class="lab fact">FACT</span></li>
-      <li>Matt Pocock: <em>mattpocock/skills</em> (<code>grill-me</code>, <code>grill-with-docs</code>, <code>domain-modeling</code>; <a href="https://github.com/mattpocock/skills">github.com/mattpocock/skills</a> · <a href="https://aihero.dev">aihero.dev</a>, 2026) <span class="lab fact">FACT</span></li>
-      <li>Robert C. Martin ("Uncle Bob"): <em>The Clean Architecture</em> (The Dependency Rule &amp; concentric domain boundaries; <a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">blog.cleancoder.com</a>, 13 Aug 2012) <span class="lab fact">FACT</span></li>
+      <li>Zietsman: <em>The specification as quality gate</em> (<a href="https://arxiv.org/abs/2603.25773">arXiv:2603.25773</a>, 26 Mar 2026)</li>
+      <li>Adrian Matias: <em>ini: Constraining the Generative</em> (v0.3.0: 13 witness-proven gates, 41 AST-tracked entities, <code>--prove</code> replica harness; <a href="../../infog/ini/">infog/ini</a> · <a href="https://github.com/adrianmatias/ini">github.com/adrianmatias/ini</a>, 23 Nov 2026)</li>
+      <li>Adrian Matias: <em>Closing Doors</em>, tile <em>An eval is a model</em> (pre-registered MBPP+ out-of-fold run, <code>n = 120</code>, 98-100% visible vs ~83% hidden, judge 0.913 vs 0.837; <a href="../../infog/closing-doors/#oof">infog/closing-doors/#oof</a>, 9 Oct 2026)</li>
+      <li>Scale Labs: <em>SWE-Bench Pro V2</em> (Claude Opus 5: 99.4% public vs 81.6% private across separate task sets; <a href="https://labs.scale.com/blog/swe-bench-pro-v2">labs.scale.com</a>, 22 Sep 2026)</li>
+      <li>Stack Overflow: <em>2026 Developer Survey, AI data</em> (6.6% trust AI output for important decisions; <a href="https://survey.stackoverflow.co/2026/ai/data">survey.stackoverflow.co</a>, 2026)</li>
+      <li>Adrian Matias: <em>How I work</em> (12 fixed engineering principles; applied ML since 2015; <a href="https://taoaieng.io/principles/">taoaieng.io/principles</a>, Nov 2026)</li>
+      <li>Eric Evans: <em>Domain-Driven Design: Tackling Complexity in the Heart of Software</em> (ubiquitous language &amp; bounded contexts; Addison-Wesley, 2003)</li>
+      <li>Matt Pocock: <em>mattpocock/skills</em> (<code>grill-me</code>, <code>grill-with-docs</code>, <code>domain-modeling</code>; <a href="https://github.com/mattpocock/skills">github.com/mattpocock/skills</a> · <a href="https://aihero.dev">aihero.dev</a>, 2026)</li>
+      <li>Robert C. Martin ("Uncle Bob"): <em>The Clean Architecture</em> (The Dependency Rule &amp; concentric domain boundaries; <a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">blog.cleancoder.com</a>, 13 Aug 2012)</li>
     </ol>
   </section>
 

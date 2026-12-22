@@ -10,8 +10,8 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else D.parent.parent / "ind
 URL = "https://taoaieng.io/pub/infog/triad/"
 TITLE = "The Sovereign Triad: ini · phi · sah"
 DESC = (
-    "One method in three decoupled parts: ini sets structure and gates, phi is the runtime where a model reasons through code, "
-    "and sah is the graph of judgement an agent consults before a hard decision, pointing outward."
+    "Structure (ini crystal), runtime (phi golden spiral), and judgement (sah Orion constellation) "
+    "as one decoupled sovereign AI engineering entity working outward, with counts recomputed on disk 17 December 2026."
 )
 
 head = f"""<!DOCTYPE html>
@@ -57,7 +57,7 @@ body = """</style>
 <div id="mini" class="hud"></div>
 <div id="help"><div>
   <h4>How to move</h4>
-  <p>Four columns run left to right: <b>I · ini</b> (cobalt crystal, structure and witness-proven gates), <b>II · phi</b> (teal golden spiral, the runtime where a model reasons through code), <b>III · sah</b> (Egyptian gold Orion constellation, the graph of judgement an agent consults before a hard decision), and <b>IV · triad</b> (directed distillation flows, held tensions, and outward AI engineering work). Three rows run top to bottom: <b>the entity</b> (crown), <b>the three vertices</b>, and <b>proof &amp; outward work</b>. Four depths: <b>overview</b>, <b>far</b>, <b>near</b> (click a tile), and <b>closer</b> (click a diagram or source list).</p>
+  <p>Four columns run left to right: <b>I · ini</b> (cobalt crystal, goals, 13 proven gates), <b>II · phi</b> (teal golden spiral, one recursive Python REPL primitive, 587+ empirical runs), <b>III · sah</b> (Egyptian gold Orion constellation, systems over goals, deterministic BM25F graph), and <b>IV · triad</b> (six directed semantic flows, held tensions, and outward AI engineering work). Three rows run top to bottom: <b>the entity</b> (crown), <b>the three vertices</b>, and <b>proof &amp; outward work</b>. Four depths: <b>overview</b>, <b>far</b>, <b>near</b> (click a tile), and <b>closer</b> (click a diagram or source list).</p>
   <p style="margin-top:10px"><kbd>scroll</kbd> / <kbd>-</kbd> <kbd>+</kbd> zoom · <kbd>drag</kbd> pan · <kbd>click</kbd> dive · <kbd>Esc</kbd> rise · <kbd>← ↑ → ↓</kbd> walk the map · <kbd>0</kbd> whole map · <kbd>R</kbd> read as an article · a superscript number jumps to its source.</p>
   <p style="margin-top:10px">Labels: <span class="lab FACT">FACT</span> verified directly from the repositories on disk or a primary source · <span class="lab">REPORTED</span> single or second-hand · <span class="lab FORECAST">FORECAST</span> a dated target or open falsifier · <span class="lab UNVERIFIED">UNVERIFIED</span> could not be confirmed. Verified as of 17 December 2026.</p>
 </div></div>

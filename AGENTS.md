@@ -32,28 +32,29 @@ concepts, lines and files, name the one next move (`skills/compress`). Every rou
 
 ## writing
 
-- **The prose carries the idea and the scale of its problem.** Give the reader the overall numbers
-  that make the dimension tangible: the size, the cardinality, the impact of the thesis, the
-  solution and the alternative. A claim a reader could act on carries its source and date; a count
-  of the work (gates, tests, lines, commits, runs) is a receipt and stays in the repo or the paper.
-  Delete a number from its sentence: if the claim goes flat it was the scale, if it survives it was
-  noise. The voice is plain (`foundation.md` section `pub`).
+- **Verify before writing; write by genre.** Check figures, quotes and results at the source and
+  state experimental scope or uncertainty honestly, without turning verification into a quota on
+  prose. Essays lead with the insight and experimental story, with sources at the end and no inline
+  audit stamps; zoomable maps (`infog/`) keep crisp visual KPIs, charts and structured evidence.
+  Plain voice (`foundation.md` section `pub`).
 
 ## roles and models
 
 Roles are portable; routes are config. A route is `vendor/model`; `:effort` is the tier it is bought
-at. No skill, gate or test names a model; `job/AGENTS.md` is the reference table.
+at. No skill, gate or test names a model; this table is the project's single route config.
 
 | tier | route (2026-12) | effort | billing | for |
 |---|---|---|---|---|
 | director | mat | - | - | direction, judgement, pushes |
 | base | `deepseek/deepseek-flash` | max | per-token pool, shared | lanes, bulk, extraction, drafts |
-| capable | `gemini-hidrogen/neon` (plan; while at limit, base route) | xhigh | plan | plans, merges, code |
-| wisdom | `gemini-hidrogen/neon-xhigh` (plan; while at limit, base route) | xhigh | plan | judgement nothing cheaper can make |
-| critic | `minimax/minimax-m4` or `moonshotai/kimi-k3.1-pro` (never the author's family) | high | per-token pool | review, adversarial passes |
+| capable | `gemini/gemini-helium` or `gemini/gemini-4-neon` (plan; base route at limit) | high | plan | plans, merges, code |
+| wisdom | `gemini/gemini-4-neon` (plan; base route at limit) | xhigh | plan | judgement nothing cheaper can make |
+| critic | `deepseek/deepseek-flash` (main, if not author; else `minimax/minimax-m4` or `moonshotai/kimi-k3.1-pro`) | max | per-token pool | review, adversarial passes |
 
-The critic is dynamic and never the author's family. While the Gemini plan is at its limit, capable
-and wisdom use the base route. Billing is two purses: a plan never runs parallel lanes, a strong
+The critic is dynamic (`deepseek/deepseek-flash` at `max` when it did not author; else another
+family). Active on `gemini/gemini-4-neon`
+(`gemini/gemini-helium` replaces hydrogen); if a Gemini plan hits its limit, capable and wisdom
+fall back to the base route. Billing is two purses: a plan never runs parallel lanes, a strong
 per-token route never does bulk. Default is **none**: one session, direct; delegate when it earns it.
 
 ## log

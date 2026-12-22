@@ -72,9 +72,6 @@ th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--lin
 th{font:11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:500}
 td strong{color:var(--fg)}
 .numcol{font-family:var(--mono);white-space:nowrap}
-.lab{display:inline-block;font:10px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:4px;border:1px solid var(--line2);color:var(--fg3);vertical-align:1px;margin-left:4px}
-.lab.fact{border-color:var(--sea);color:var(--sea)}
-.lab.thesis{border-color:var(--gold2);color:var(--gold)}
 .sources{margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
 .sources h2{font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--fg3);margin:0 0 14px}
 .sources ol{font:13.5px/1.55 var(--sans);color:var(--fg3);padding-left:20px}
@@ -113,13 +110,13 @@ footer.end a{color:var(--fg3);text-decoration:underline}
 
   <div class="box">
     <h4>Core frame</h4>
-    <p>A recurring macro thesis treats closed US frontier AI as the opposite of an AI bubble: keep frontier capabilities concentrated inside a handful of labs and hyperscalers, move up the value chain from selling commodity tokens to executing high-margin vertical tasks, capture industrial rents through robotized reshoring, and outgrow sovereign debt while external blocs stay dependent on US silicon and APIs. Two pieces of that view hold: the <strong>bimodal outcome</strong> and <strong>Stanley Druckenmiller's tokens-to-tasks value-chain shift</strong> [1]. Yet that upward move collides with four structural counterforces and turns centralized AI providers into their customers' future rivals, pushing instead toward a multipolar, <strong>sovereign AI</strong> paradigm <span class="lab thesis">THESIS</span>.</p>
+    <p>A recurring macro thesis treats closed US frontier AI as the opposite of an AI bubble: keep frontier capabilities concentrated inside a handful of labs and hyperscalers, move up the value chain from selling commodity tokens to executing high-margin vertical tasks, capture industrial rents through robotized reshoring, and outgrow sovereign debt while external blocs stay dependent on US silicon and APIs. Two pieces of that view hold: the <strong>bimodal outcome</strong> and <strong>Stanley Druckenmiller's tokens-to-tasks value-chain shift</strong> [1]. Yet that upward move collides with four structural counterforces and turns centralized AI providers into their customers' future rivals, pushing instead toward a multipolar, <strong>sovereign AI</strong> paradigm.</p>
   </div>
 
   <h2><span class="num">Part 01</span>Where the closed-AI thesis holds</h2>
   <ul>
     <li><strong>Bimodal outcome, no comfortable middle.</strong> Either the current AI buildout proves a capital-destroying bubble or it drives sustained acceleration without modern precedent. Both outcomes remain plausible; a quiet, linear middle path looks thin.</li>
-    <li><strong>Frontier labs moving up the value chain, from tokens to tasks.</strong> At the iConnections TomorrowX Summit (November 2026), Stanley Druckenmiller argued that leading frontier labs will not remain in the low-margin business of selling base model access by the token. Holding the strongest intelligence engines, they will move up the value chain to sell <strong>completed business tasks</strong> and verticalized services directly, pointing to cybersecurity (autonomous agent swarms defending networks and running investigations) and healthcare as prime targets <span class="lab">REPORTED</span> [1]. That economic logic backs vertical integration over raw API tolls, while also raising the stakes of vendor dependence.</li>
+    <li><strong>Frontier labs moving up the value chain, from tokens to tasks.</strong> At the iConnections TomorrowX Summit (November 2026), Stanley Druckenmiller argued that leading frontier labs will not remain in the low-margin business of selling base model access by the token. Holding the strongest intelligence engines, they will move up the value chain to sell <strong>completed business tasks</strong> and verticalized services directly, pointing to cybersecurity (autonomous agent swarms defending networks and running investigations) and healthcare as prime targets [1]. That economic logic backs vertical integration over raw API tolls, while also raising the stakes of vendor dependence.</li>
     <li><strong>Operational embedment as moat.</strong> Palantir's architecture docs describe Forward Deployed Engineering as "the human equivalent of backpropagation": tight feedback loops over real customer failure modes and business input-output patterns [2]. That depth explains both how value is captured and why deep foreign vendor embedment triggers sovereignty resistance.</li>
     <li><strong>Distillation is a real leak.</strong> Frontier distillation depends on inspecting reasoning traces and intermediate outputs. Major labs have progressively curtailed trace visibility, accepting friction on adoption and developer ergonomics in order to defend model edge.</li>
     <li><strong>Unsustainable IP exposure, sharpened by tokens-to-tasks.</strong> Neither enterprises nor individuals can indefinitely stream proprietary codebases, contracts, and operating decisions into third-party AI providers. Once frontier labs move up the value chain from neutral token utilities into direct task vendors competing in their customers' verticals [1], sending core operational context to a closed lab risks both competitor leakage and training the provider into your future rival. Structural balkanization follows naturally.</li>
@@ -176,7 +173,7 @@ footer.end a{color:var(--fg3);text-decoration:underline}
       </g>
       <rect x="16" y="38" width="668" height="50" rx="10" fill="#141416" stroke="#8f7524" stroke-width="1.5"/>
       <text x="30" y="59" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#d4ad3a">LAYER 3 · PORTABLE HARNESS (ini)</text>
-      <text x="30" y="77" font-family="system-ui,sans-serif" font-size="12.5" fill="#ebe8e2">Plain files, typed contracts, witness-proven gates, multi-family routing: provider outages degrade work, never stop it.</text>
+      <text x="30" y="77" font-family="system-ui,sans-serif" font-size="12.5" fill="#ebe8e2">Plain files, typed contracts, 13 proven gates, multi-family routing: provider outages degrade work, never stop it.</text>
 
       <rect x="16" y="98" width="668" height="50" rx="10" fill="#141416" stroke="#4fb3a9" stroke-width="1.4"/>
       <text x="30" y="119" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#4fb3a9">LAYER 2 · COMPILED SOVEREIGN MEMORY (The Mirror / Uqbar architecture)</text>
@@ -190,7 +187,7 @@ footer.end a{color:var(--fg3);text-decoration:underline}
   </figure>
 
   <h3>Layer 1 · Local RAG on one consumer GPU (<code>ragblog</code> · Episode 0014)</h3>
-  <p>In March 2026 (<a href="https://www.youtube.com/watch?v=c_JMsMy0DSM">not the tao #0014</a>, <a href="https://github.com/adrianmatias/ml-sandbox/tree/master/ragblog">ragblog</a>), I indexed <strong>52 posts</strong> (<strong>904 chunks</strong>) from a fifteen-year personal blog archive into local ChromaDB using <code>qwen3-embedding:8b</code> and ran three local open-weight models via Ollama on a single <strong>16 GB consumer GPU</strong> (RTX 5060 Ti; quantized 27B occupying ~13-14.5 GB VRAM) with <strong>zero tokens sent to the cloud</strong>. I scored them with Ragas over 16 test cases and inspected them side by side against a cloud frontier thinking model (Grok 4.2) <span class="lab fact">FACT</span> [3][4]:</p>
+  <p>In March 2026 (<a href="https://www.youtube.com/watch?v=c_JMsMy0DSM">not the tao #0014</a>, <a href="https://github.com/adrianmatias/ml-sandbox/tree/master/ragblog">ragblog</a>), I indexed <strong>52 posts</strong> (<strong>904 chunks</strong>) from a fifteen-year personal blog archive into local ChromaDB using <code>qwen3-embedding:8b</code> and ran three local open-weight models via Ollama on a single <strong>16 GB consumer GPU</strong> (RTX 5060 Ti; quantized 27B occupying ~13-14.5 GB VRAM) with <strong>zero tokens sent to the cloud</strong>. I scored them with Ragas over 16 test cases and inspected them side by side against a cloud frontier thinking model (Grok 4.2) [3][4]:</p>
 
   <div class="tbl-wrap">
     <table>
@@ -212,7 +209,7 @@ footer.end a{color:var(--fg3);text-decoration:underline}
 
   <blockquote>
     "The mirror breathes out. Uqbar breathes in. [...] The moat is not the method. The moat is the material. What you've lived, thought, written, made, loved, failed at. That cannot be downloaded. That cannot be replicated. That is what makes your wiki sovereign."
-    <footer><a href="https://github.com/adrianmatias/the-mirror">The Mirror README</a> &amp; <a href="https://www.youtube.com/watch?v=zgjyRVkJTZc">not the tao #0017</a>, May 2026 <span class="lab fact">FACT</span></footer>
+    <footer><a href="https://github.com/adrianmatias/the-mirror">The Mirror README</a> &amp; <a href="https://www.youtube.com/watch?v=zgjyRVkJTZc">not the tao #0017</a>, May 2026</footer>
   </blockquote>
 
   <p>That micro-level insight scales straight to enterprise sovereignty: once weights commoditize and run on premise, competitive advantage moves out of rented frontier APIs into the <strong>compiled, verified institutional memory</strong> kept inside an organization's own boundary.</p>
@@ -223,20 +220,20 @@ footer.end a{color:var(--fg3);text-decoration:underline}
   <h2><span class="num">Part 04</span>Bridge to <em>Tsunami &amp; Printing Press</em></h2>
   <div class="box sea">
     <h4>The domestic tension meets the geopolitical layer</h4>
-    <p><a href="../../infog/tsunami-and-printing-press/"><em>Tsunami &amp; Printing Press</em></a> mapped the domestic squeeze as of October 2026: AI deflates what it sells (<strong>-13x/year</strong> in inference cost) while inflating what it buys (memory, power, debt-funded capex), against positive real yields (<strong>+2.91%</strong> US 10-year real yield) <span class="lab fact">FACT</span> [8]. Closed-AI national capture (moving up the value chain from tokens to tasks inside a protected oligopoly) is the only path that converts token deflation into rents large enough to outgrow sovereign debt. If open weights, non-US silicon, an unreplicated TSMC, slow domestic power buildout, and local sovereign stacks keep that wall porous, token deflation persists while capex stays heavy. That sharpens the clash between deflationary technology and an inflation-exporting reserve currency, pushing the policy balance closer to the printing press <span class="lab thesis">THESIS</span>.</p>
+    <p><a href="../../infog/tsunami-and-printing-press/"><em>Tsunami &amp; Printing Press</em></a> mapped the domestic squeeze as of October 2026: AI deflates what it sells (<strong>-13x/year</strong> in inference cost) while inflating what it buys (memory, power, debt-funded capex), against positive real yields (<strong>+2.91%</strong> US 10-year real yield) [8]. Closed-AI national capture (moving up the value chain from tokens to tasks inside a protected oligopoly) is the only path that converts token deflation into rents large enough to outgrow sovereign debt. If open weights, non-US silicon, an unreplicated TSMC, slow domestic power buildout, and local sovereign stacks keep that wall porous, token deflation persists while capex stays heavy. That sharpens the clash between deflationary technology and an inflation-exporting reserve currency, pushing the policy balance closer to the printing press.</p>
   </div>
 
   <section class="sources">
     <h2>Sources &amp; public artifacts</h2>
     <ol>
-      <li>Stanley Druckenmiller: interview with Iliana Bouzali at the <em>iConnections TomorrowX Summit</em> (frontier AI labs moving from selling tokens to selling completed tasks in verticals such as cybersecurity and healthcare; Nov 2026) <span class="lab">REPORTED</span></li>
-      <li>Palantir: <em>Foundry Architecture Center: Overview</em> (Forward Deployed Engineering as "the human equivalent of backpropagation"; <a href="https://www.palantir.com/docs/foundry/architecture-center/overview/">palantir.com/docs</a>, 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>RagBlog: Local RAG over Personal Blog Archives</em> (52 posts, 904 chunks, RTX 5060 Ti 16 GB, Ragas 16-case scores, Grok 4.2 comparison; <a href="https://github.com/adrianmatias/ml-sandbox/tree/master/ragblog">github.com/adrianmatias/ml-sandbox/tree/master/ragblog</a> · <a href="../../archive/github/ragblog.html">archived README</a>, Mar 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>not the tao #0014: rag on one gpu vs grok to clone my mind</em> (<a href="https://www.youtube.com/watch?v=c_JMsMy0DSM">YouTube</a> · <a href="../../archive/youtube/">archive index</a>, 26 Mar 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>The Mirror</em> (public architecture of Uqbar; <a href="https://github.com/adrianmatias/the-mirror">github.com/adrianmatias/the-mirror</a> · <a href="../../archive/github/the-mirror.html">archived README</a>, May 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>not the tao #0017: llm wiki as awareness for llms and The Mirror of Uqbar</em> (<a href="https://www.youtube.com/watch?v=zgjyRVkJTZc">YouTube</a> · <a href="../../archive/youtube/">archive index</a>, 30 May 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>ini: Constraining the Generative</em> (sovereignty &amp; Taleb antifragility lens; <a href="../../infog/ini/">infog/ini</a> · <a href="https://github.com/adrianmatias/ini">github.com/adrianmatias/ini</a>, 23 Nov 2026) <span class="lab fact">FACT</span></li>
-      <li>Adrian Matias: <em>Tsunami &amp; Printing Press</em> (token deflation -13x/year, US 10-year real yield +2.91%, AI capex sink; <a href="../../infog/tsunami-and-printing-press/">infog/tsunami-and-printing-press</a>, 14 Oct 2026) <span class="lab fact">FACT</span></li>
+      <li>Stanley Druckenmiller: interview with Iliana Bouzali at the <em>iConnections TomorrowX Summit</em> (frontier AI labs moving from selling tokens to selling completed tasks in verticals such as cybersecurity and healthcare; Nov 2026)</li>
+      <li>Palantir: <em>Foundry Architecture Center: Overview</em> (Forward Deployed Engineering as "the human equivalent of backpropagation"; <a href="https://www.palantir.com/docs/foundry/architecture-center/overview/">palantir.com/docs</a>, 2026)</li>
+      <li>Adrian Matias: <em>RagBlog: Local RAG over Personal Blog Archives</em> (52 posts, 904 chunks, RTX 5060 Ti 16 GB, Ragas 16-case scores, Grok 4.2 comparison; <a href="https://github.com/adrianmatias/ml-sandbox/tree/master/ragblog">github.com/adrianmatias/ml-sandbox/tree/master/ragblog</a> · <a href="../../archive/github/ragblog.html">archived README</a>, Mar 2026)</li>
+      <li>Adrian Matias: <em>not the tao #0014: rag on one gpu vs grok to clone my mind</em> (<a href="https://www.youtube.com/watch?v=c_JMsMy0DSM">YouTube</a> · <a href="../../archive/youtube/">archive index</a>, 26 Mar 2026)</li>
+      <li>Adrian Matias: <em>The Mirror</em> (public architecture of Uqbar; <a href="https://github.com/adrianmatias/the-mirror">github.com/adrianmatias/the-mirror</a> · <a href="../../archive/github/the-mirror.html">archived README</a>, May 2026)</li>
+      <li>Adrian Matias: <em>not the tao #0017: llm wiki as awareness for llms and The Mirror of Uqbar</em> (<a href="https://www.youtube.com/watch?v=zgjyRVkJTZc">YouTube</a> · <a href="../../archive/youtube/">archive index</a>, 30 May 2026)</li>
+      <li>Adrian Matias: <em>ini: Constraining the Generative</em> (sovereignty &amp; Taleb antifragility lens; <a href="../../infog/ini/">infog/ini</a> · <a href="https://github.com/adrianmatias/ini">github.com/adrianmatias/ini</a>, 23 Nov 2026)</li>
+      <li>Adrian Matias: <em>Tsunami &amp; Printing Press</em> (token deflation -13x/year, US 10-year real yield +2.91%, AI capex sink; <a href="../../infog/tsunami-and-printing-press/">infog/tsunami-and-printing-press</a>, 14 Oct 2026)</li>
     </ol>
   </section>
 

@@ -97,3 +97,19 @@ ok
 i have pushed
 https://taoaieng.io/pub/essays/wit/ returns 401. as clicked in https://taoaieng.io/pub/
 verify/complete the publishing
+
+# 2026-12-22
+## prompt
+
+yesterday i was not trying to fix the obsession with quotation and numbers in the writing for the public and human surface of the materials.
+i understand the ini provenenance and grounding crystalized at ini overreached from internal extraction towards cv, articles, infog, essays...
+i tried to fix it, a few interations to calibrate too much or too little. feel too parametric, not sure if possible to find a tradeoff. the infog feel regressed. the cv, i am not sure. maybe patching the anchors is not the way, maybe is removing the provenance principle or placing it conditioned to the right context. maybe something else. now on gemini-neon. replace hydrogen with gemini-helium. maybe another approach to feel natural, meaningful, informative, respect the experiment and frame the insights.
+take your freedom
+
+## prompt
+
+- deepseek-flash:max is a the main critic, if different from author
+- commit-push-publish this
+- review the infogs: they remain as number/quote-first
+- deprecate wit everywhere as sah
+- once we validate the infogs i will promote the anchors to ini
