@@ -1,0 +1,50 @@
+# pub: tao · ai · eng
+
+> Learn by compression, build by removal. Public shelf of Adrian Matias: essays on ML and agentic AI engineering, zoomable architecture and field maps, and the archive of what was published elsewhere. Static, self-contained HTML served from git at https://taoaieng.io/pub/ with no build step, no trackers, and MIT license.
+
+Zoomable maps render interactively in JS/SVG; append `#read` to any map URL for its linear reading view, or fetch its `index.html` directly (all tile data and sources are embedded inline as JSON/JS). Essays are plain static HTML with sources at the end. Raw Markdown already exists for `README.md`, `archive/README.md`, `archive/blog/README.md`, and `archive/blog/posts/`.
+
+## Start Here
+
+- [From Ambiguity to a Trusted AI System](https://taoaieng.io/pub/essays/ambiguity-to-production/): six-stage ML and agentic deployment playbook covering decision cost, lowest-rung choice, Domain-Driven Design and Clean Architecture boundaries, evaluation without clean labels, witness-proven gates, and handover.
+- [ini: Constraining the Generative](https://taoaieng.io/pub/infog/ini/): zoomable architecture map of domain modelling, object orientation, witness-proven gates, Deutsch conjectures, and budgeted plain-file skills.
+- [Closed AI vs. Sovereign AI](https://taoaieng.io/pub/essays/sovereign-ai/): tokens-to-tasks value-chain move, industrial and monetary critique of closed frontier-AI capture, and local-first practice.
+- [How I work (principles)](https://taoaieng.io/principles/): twelve fixed working rules on the root site.
+- [CV and portfolio](https://taoaieng.io/): main site on the apex domain.
+
+## Essays
+
+- [sah: A Traversable Constellation of Judgement](https://taoaieng.io/pub/essays/sah/) (2026-12-17): how sah compiles judgement into a graph of 129 dated claims and 378 typed edges, 65 of them held tensions, kept as plain Markdown and walked lexically with no model call per hop.
+- [phi: One Recursive Primitive Over a Framework](https://taoaieng.io/pub/essays/phi/) (2026-12-17): why agent harnesses decay as models improve, how phi collapses orchestration into one recursive Python REPL primitive with a live AST execution graph and typed error guard, and what blind audits and a public Terminal-Bench slice showed.
+- [The Next Last Bottleneck](https://taoaieng.io/pub/essays/the-next-last-bottleneck/) (2026-12-03): intermediate layers and Goodhart drift (MisalignmentBench), wide variance in human-augmented output, and bottlenecks as artifacts of perception.
+- [From Ambiguity to a Trusted AI System](https://taoaieng.io/pub/essays/ambiguity-to-production/) (2026-11-25): six-stage deployment playbook from decision framing to handover.
+- [Closed AI vs. Sovereign AI](https://taoaieng.io/pub/essays/sovereign-ai/) (2026-11-25): critique of closed frontier-AI capture paired with local-first practice (ragblog on one 16 GB GPU, The Mirror / Uqbar architecture, and ini).
+
+## Zoomable Maps
+
+- [The Sovereign Triad: ini · phi · sah](https://taoaieng.io/pub/infog/triad/) ([linear view](https://taoaieng.io/pub/infog/triad/#read), updated 2026-12-22): idea-first map of three sovereign repositories that distil each other's rules and share no code.
+- [ini: Constraining the Generative](https://taoaieng.io/pub/infog/ini/) ([linear view](https://taoaieng.io/pub/infog/ini/#read), updated 2026-12-22): idea-first map of domain schemas, OOP modularity, witness-proven gates, conjectures, and deliberate redundancy.
+- [Closing Doors](https://taoaieng.io/pub/infog/closing-doors/) ([linear view](https://taoaieng.io/pub/infog/closing-doors/#read), updated 2026-11-20): data science in the age of agents from 2007 to 2030, field, practice, and experiments on one sourced map.
+- [Tsunami & Printing Press](https://taoaieng.io/pub/infog/tsunami-and-printing-press/) ([linear view](https://taoaieng.io/pub/infog/tsunami-and-printing-press/#read), updated 2026-12-22): sourced map of money in the age of AI (bitcoin, zcash, bonds, equity, housing, yen carry trade, AI capex, quantum FUD, Austrian lens).
+
+## Archive
+
+- [Source map (HTML)](https://taoaieng.io/pub/archive/) | [raw Markdown](https://taoaieng.io/pub/archive/README.md): every public link, its status, and what was kept.
+- [delightful observaciones (HTML)](https://taoaieng.io/pub/archive/blog/) | [raw index Markdown](https://taoaieng.io/pub/archive/blog/README.md): 59 blog posts (2011-2026, Spanish), stored as Markdown under `archive/blog/posts/`.
+- [not the tao](https://taoaieng.io/pub/archive/youtube/): index of 17 video episodes.
+- [code](https://taoaieng.io/pub/archive/github/): READMEs of public repositories linked from the CV.
+
+## Elsewhere
+
+- [github.com/adrianmatias/pub](https://github.com/adrianmatias/pub): source repository for this shelf (MIT).
+- [github.com/adrianmatias/ini](https://github.com/adrianmatias/ini): open agentic engineering standard.
+- [github.com/adrianmatias/phi](https://github.com/adrianmatias/phi): minimal recursive Python AI harness and open research paper.
+- [github.com/adrianmatias/sah](https://github.com/adrianmatias/sah): graph of dated judgement, pure stdlib.
+- [opo.taoaieng.io](https://opo.taoaieng.io/): a product.
+
+## Optional
+
+- [sitemap.xml](https://taoaieng.io/pub/sitemap.xml): canonical URL list with last-modified dates.
+- [README.md](https://taoaieng.io/pub/README.md): repository overview, layout, rules, and publishing setup.
+- [objective.md](https://taoaieng.io/pub/objective.md): objective and shelf target.
+- [LICENSE](https://taoaieng.io/pub/LICENSE): MIT license.

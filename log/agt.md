@@ -767,3 +767,79 @@ active, 0 giant `.big` boxes, 3 grounded `.sig` bars each, 0 `FACT` badges, 0 qu
 0 SVG text overflow, 0 `.l0` vertical overflow, 0 horizontal overflow on 390 px map and full-open
 feed; `infog/closing-doors` and `infog/tsunami-and-printing-press` rebuilt with 0 JS errors and 0
 390 px overflow. Held uncommitted for mat's validation before pushing or promoting anchors to `ini`.
+
+## harvest up (ini + principles), harvest down (phi), agent-friendly entry
+
+Prompt (`log/mat.md` bottom, 2026-12-22 third): confirm `pub` committed and pushed, harvest up
+to `ini` and `principles` and push, harvest down to `phi` for validation (human surface only),
+consider bringing `adrianmatias.github.io` into `pub`, and add an agent-friendly entry for LLM
+crawls while keeping the human surface shape.
+
+Phase: compress (propagate the settled anchor; add zero-overhead crawler discovery; stop before
+structural domain cutover).
+
+### already live
+
+- `6207f64` (`origin/master`) already carried the idea-first redesign for `infog/ini` and
+  `infog/triad`, the shared engine `ideaFirst` mode, and the `verify before writing; write by
+  genre` anchors.
+
+### harvested up and pushed
+
+- `ini` (`ecc0b43`, `origin/main`, pre-push 13/13 gates green, `--prove` 13/13 rejected):
+  restored `foundation.md` Rule 9 to its two-line engineering rule and added `## writing`
+  (**Verify before writing; write by genre**, no project names); updated `AGENTS.md` and
+  `skills/kickoff/templates/AGENTS.md.tmpl` roles table (`gemini/gemini-helium`,
+  `gemini/gemini-4-neon`, `deepseek/deepseek-flash:max` main critic when not author) and template
+  `## do`; updated `wiki/learnings.md` §2 with **Separate verification from display**; included
+  the pending plain `MIT` revert (`LICENSE`, `pyproject.toml`, `README.md`, `foundation.md`).
+- `adrianmatias.github.io` (`77eb775`, `origin/master`): updated `principles/index.html` rule 7
+  to **Verify before writing. Write by genre.** (CV `index.html`, `cv.md`, and PDFs untouched);
+  included the pending plain `MIT` revert (`LICENSE`, `README.md`) and removed the `MITNC`
+  `robots.txt`.
+
+### harvested down to `phi` (held uncommitted for validation)
+
+- Updated `foundation.md`, `AGENTS.md`, `wiki/learnings.md` (159/160 lines), and `log/agt.md`.
+- Scanned `README.md`, `paper/README.md`, and `paper/index.html`: zero `scale`/`receipt`,
+  `FACT`/`THESIS` stamp, `gemini-hidrogen`, or `MITNC` hits; zero code, test, README or paper
+  edits made.
+
+### agent-friendly entry in `pub`
+
+- Added `llms.txt` (`llmstxt.org` index covering start-here, all 5 essays, all 4 maps with
+  `#read` linear view links, archive HTML + raw Markdown paths, and external repos) and
+  `sitemap.xml` (14 canonical `https://taoaieng.io/pub/...` URLs with git `lastmod` dates).
+- Added two invisible `<head>` discovery links (`rel="alternate" type="text/plain" href="llms.txt"`
+  and `rel="sitemap" type="application/xml" href="sitemap.xml"`) in `index.html` (zero visual
+  change) and one layout line in `README.md`.
+- Did not add `pub/robots.txt` because crawlers fetch origin-root `https://taoaieng.io/robots.txt`
+  (owned by `adrianmatias.github.io`).
+
+### critic (`deepseek:deepseek-flash`, author Gemini)
+
+4 findings (1 blocks, 3 should-fix), all 4 adjudicated and rejected:
+1. `[blocks] reject`: `·` in `llms.txt` matches the canonical published page titles (`tao · ai ·
+   eng`, `ini · phi · sah`); not an em-dash or en-dash.
+2. `[should-fix] reject`: model flagged 2026-11/2026-12 dates as future relative to its 2026-05-09
+   cutoff; system clock and git history confirm `2026-12-22`.
+3. `[should-fix] reject`: the `In practice:` claim-register sentence in `principles/index.html`
+   predates this edit and describes internal verification before publishing, not inline badges.
+4. `[should-fix] reject`: `https://taoaieng.io/` and `https://taoaieng.io/principles/` are external
+   sibling-site links matching `pub/index.html`, not broken intra-repo links.
+
+### deferred for director decision
+
+- Consolidating `adrianmatias.github.io` into `pub` was NOT executed because `pub/AGENTS.md` and
+  `pub/foundation.md` forbid setting a custom domain on `pub` or copying the CV here, and GitHub
+  Pages cannot serve both `taoaieng.io/` and `taoaieng.io/pub/` from one flat project repo without
+  changing URL topology or keeping an apex redirect. Options presented to mat in reply.
+
+### measured
+
+- `pub`: `uv run python -m pub.cli.check` 9 pieces ok, 0 defects; `uv run python -m ci gates`
+  13/13 green; `sitemap.xml` valid (14 URLs verified on disk); `llms.txt` valid (27 local `pub`
+  URLs verified on disk).
+- `ini`: 13/13 gates green, `--prove` 13/13 rejected, pre-push 13/13 green (`ecc0b43`).
+- `phi`: `13/13` gates green (`tests/test_runtime.py` passed 18/18 standalone after an initial
+  concurrent run flake; full `ci gates` re-run passed 13/13). Held uncommitted for validation.

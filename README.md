@@ -18,6 +18,7 @@ opens from disk in twenty years exactly as it opens today.
 
 ```
 index.html                  the home page (taoaieng.io/pub): start-here guide, essays, maps, archive, links
+llms.txt, sitemap.xml       agent- and crawler-friendly index of every piece, map, and archive entry
 essays/<slug>/index.html    one essay or playbook per folder, self-contained (inline CSS/SVG + og.png)
 infog/<slug>/index.html     one infographic per folder, self-contained (data, charts and sources inline)
 archive/                    what was published elsewhere, pulled and kept
