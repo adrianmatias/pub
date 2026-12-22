@@ -689,3 +689,81 @@ errors, 0 SVG text overflow across all 8 verified pages (including `infog/ini` a
 `h2 .num` rendered `display: block` on all 5 essays, 0 horizontal overflow on 390 px with all
 infog feed cards open, phone lands on whole-graph view and switches to feed on tap. Held
 uncommitted for mat's review.
+
+## publish 6d1d1c0, set deepseek-flash:max main critic, deprecate wit, redesign infogs idea-first
+
+Prompt (`log/mat.md` bottom, 2026-12-22 second): make `deepseek-flash:max` the main critic when
+different from author, commit-push-publish the prior round, review the infogs (they remain
+number/quote-first), deprecate `wit` everywhere as `sah`, and hold anchor promotion to `ini` until
+the infogs are validated.
+
+Phase: expand (shared engine `ideaFirst` mode) -> compress (subtract repo-receipt KPIs/charts and
+`FACT` pills from architecture maps).
+
+### published live (`6d1d1c0`)
+
+- Updated `AGENTS.md` `## roles and models`: `deepseek/deepseek-flash` (`max`) is the main critic
+  when it did not author (fallback `minimax/minimax-m4` or `moonshotai/kimi-k3.1-pro`).
+- Deprecated `wit` everywhere as `sah`: removed the three remaining prose mentions in
+  `essays/sah/index.html` (lede, Part 05, Source #1) and dropped the redirect-stub question from
+  `now.md`. Zero standalone `wit` remains outside append-only `log/` and `archive/`.
+- Committed and pushed `6d1d1c0` through `.githooks/pre-push` (13/13 gates green) to
+  `origin/master`; verified live HTTP 200 on `https://taoaieng.io/pub/`, `essays/sah/`,
+  `essays/phi/`, `infog/triad/`, and `infog/ini/`.
+
+### infogs review & idea-first redesign (held uncommitted for validation)
+
+- Root cause of number/quote-first feel: the shared map engine (`engine.js`, built originally for
+  macro-market reporting in `tsunami-and-printing-press`) forced every card to display a 150 px
+  `.big` number above `.v` (verdict), put `take` quotes at the top of column 2 ahead of the
+  mechanism, and stamped `FACT`/`REP` pills on every table row and source line. Restoring
+  `infog/ini` and `infog/triad` from `f051879^` had brought back repo-count KPIs (`882 L`, `2,803
+  kernel LOC`, `41 entities`, `14 templates`, `550 lines`, `0 private leaks`), commit SHAs, and
+  `FACT` stamps on architecture concepts.
+- Shared engine (`infog/closing-doors/research/src/{engine.js,style.css}`): added opt-in
+  `DATA.ideaFirst` mode (`body.idea-first`): macro `.lm` shows conceptual `n.tag`; `.l0` and phone
+  feed `.fc` lead with upright serif `.v` (the idea) and show an optional compact `.sig` evidence
+  bar below ONLY on empirical/scale tiles; `bodyHTML` places `take` quotes after `right`/`rightFacts`;
+  `factsTable` and `srcList` suppress `FACT`/`REP` pills while keeping `FORECAST`/`UNVERIFIED`.
+  Rebuilt all four map bundles (`ini`, `triad`, `closing-doors`, `tsunami-and-printing-press`).
+- `infog/triad/`: switched to `ideaFirst: true`, synced live `sah` scale (`129` claims, `378`
+  edges, `65` tensions, `2.68e14` walk sets, `9.00e20` walks) in both `data.js` and `viz.js`,
+  removed LOC/test-count receipts and commit SHAs, aligned `c18`/`c20` with `essays/phi`, kept 3
+  grounded `.sig` bars (`sah-orion`, `phi-proof`, `sah-hash`) across 12 tiles.
+- `infog/ini/`: switched to `ideaFirst: true`, removed repo-receipt charts (`ci/` LOC, harness
+  budget %, learnings section counts) and stale hardcoded model names in `delegate`, kept all
+  conceptual SVG diagrams and the 3 empirical charts (`agentic-ledger-bench`, `ratchet 846->231`,
+  `testing 13.5k->7.0k`), kept 3 grounded `.sig` bars (`shape`, `ratchet`, `testing`) across 18
+  tiles.
+- `foundation.md` (`## pub`), `AGENTS.md` (`## writing`, 118/120 lines), and `README.md`: refined
+  the map genre line to distinguish idea-first architecture maps from data/label-first market and
+  field maps. `infog/closing-doors` and `infog/tsunami-and-printing-press` remain market/field
+  maps (`ideaFirst` unset) and pass rebuild cleanly.
+
+### critic (`deepseek:deepseek-flash`, max; author `agy-cli:gemini-4-neon-high`)
+
+7 findings (0 blocks, 3 should-fix, 4 notes), all 7 accepted and fixed:
+1. *(should-fix · accept)* Shared engine updated without rebuilding `closing-doors` and `tsunami`:
+   rebuilt both via `build.py` and `port_tsunami.py`.
+2. *(should-fix · accept)* Five macro `tag` labels still echoed counts/KPIs (`shape`, `ratchet`,
+   `testing`, `phi-proof`, `sah-hash`): replaced with idea tags (`concept = class`, `debt only
+   shrinks`, `public surface first`, `same model, lean harness`, `deterministic lexical walk`).
+3. *(should-fix · accept)* `infog/triad/research/src/build.py` `DESC` still ended with "counts
+   recomputed on disk": rewritten around the triad method.
+4. *(note · accept)* `infog/ini` `objective` quote used parentheses in place of source dashes:
+   restored verbatim ASCII-hyphen punctuation from `foundation.md` §1.
+5. *(note · accept)* `README.md` blurbs for `ini` and `triad` still led with counts: aligned with
+   idea-first framing.
+6. *(note · accept)* `"Engineering, not prompt glue."` contrast in `infog/ini` `thesis`: changed to
+   `"Engineering over prompt glue."`.
+7. *(note · accept)* Bumped `article:modified_time` to `2026-12-22` on both `ini` and `triad`.
+
+### measured
+
+`uv run python -m pub.cli.check`: 9 pieces ok, 0 defects; `uv run python -m ci gates` 13/13 green;
+`--prove` 13/13 rejected; `uv run pytest` 7 passed; `AGENTS.md` 118/120 lines. Headless Chromium
+(desktop 1280x900 + mobile 390x844): `infog/ini` and `infog/triad` both 0 JS errors, `ideaFirst`
+active, 0 giant `.big` boxes, 3 grounded `.sig` bars each, 0 `FACT` badges, 0 quote-first columns,
+0 SVG text overflow, 0 `.l0` vertical overflow, 0 horizontal overflow on 390 px map and full-open
+feed; `infog/closing-doors` and `infog/tsunami-and-printing-press` rebuilt with 0 JS errors and 0
+390 px overflow. Held uncommitted for mat's validation before pushing or promoting anchors to `ini`.

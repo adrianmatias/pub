@@ -8,7 +8,7 @@ function counterbalanceSVG() {
   const rows = [
     ["HALLUCINATION", "ungrounded shapes & paraphrases", "Domain & Typed Schema", "BaseModel wire · Field docs · AST ontology"],
     ["UNBOUNDED COMPLEXITY", "piles of loose functions", "OOP Modular Abstraction", "concept = class · component = pkg · PILE ≤ 6"],
-    ["UNTESTED CLAIMS", "plausible prose & inert checks", "Deterministic Proof", "13 gates (--prove) · public-surface CRAP ≤ 8"]
+    ["UNTESTED CLAIMS", "plausible prose & inert checks", "Deterministic Proof", "gates seen red (--prove) · public-surface CRAP ≤ 8"]
   ];
   let g = `<svg viewBox="0 0 640 264" role="img" aria-label="Constraining generative LLMs into typed deterministic modularity">${SVGDEF}`;
   g += `<text class="dgm" x="128" y="16" text-anchor="middle" style="fill:#d0694a">GENERATIVE DRIFT (UNCONSTRAINED LLMS)</text>`;
@@ -33,7 +33,7 @@ function counterbalanceSVG() {
 const counterbalanceHTML = () => `<div class="cb-list">
   <div class="cb-row"><div class="risk">vs Hallucination</div><div class="ans">Domain &amp; Typed Schema</div><div class="how">Name the domain, forbid illegal states, describe every wire field (schema = prompt), render ontology from AST.</div></div>
   <div class="cb-row"><div class="risk">vs Unbounded Complexity</div><div class="ans">OOP Modular Abstraction</div><div class="how">A concept is a class; a component is a package; thin cli/ run layer; ≤6 free functions per module; C901 ≤ 6.</div></div>
-  <div class="cb-row"><div class="risk">vs Untested Claims</div><div class="ans">Deterministic Witness-Proven Proof</div><div class="how">13 gates proven able to fail (--prove), public-surface behaviour tests, CRAP ≤ 8, and cross-family adversarial review.</div></div>
+  <div class="cb-row"><div class="risk">vs Untested Claims</div><div class="ans">Deterministic Witness-Proven Proof</div><div class="how">Every gate proven able to fail (--prove), public-surface behaviour tests, CRAP ≤ 8, and cross-family adversarial review.</div></div>
 </div>`;
 
 // 1. The paradox resolved: drifting copies vs coupled dependency -> deliberate redundancy
@@ -74,10 +74,10 @@ const paradoxHTML = () => `<div class="px-grid">
 function steeringSVG() {
   const T = [
     ["TIER 1", "objective.md", "claim, checkable loss, kill criterion"],
-    ["TIER 2", "foundation.md", "12 principles, rhythm, lenses"],
+    ["TIER 2", "foundation.md", "principles, rhythm, lenses"],
     ["TIER 3", "domain.md", "words + AST-rendered ontology"],
     ["TIER 4", "code-standard.md", "shape, boundaries, refusals"],
-    ["TIER 5", "gates & tests", "13 witness-proven checks, public surface"],
+    ["TIER 5", "gates & tests", "witness-proven gates, public surface"],
     ["TIER 6", "implementation", "code the agent writes (lowest authority)"]
   ];
   const L = [
@@ -111,10 +111,10 @@ function steeringSVG() {
 }
 const steeringHTML = () => `<ol class="tier-list">
   <li class="top"><b>Tier 1</b><span>objective.md</span><em>claim, checkable loss, kill criterion</em></li>
-  <li><b>Tier 2</b><span>foundation.md</span><em>12 principles, rhythm, 4 lenses</em></li>
+  <li><b>Tier 2</b><span>foundation.md</span><em>principles, rhythm, 4 lenses</em></li>
   <li><b>Tier 3</b><span>domain.md</span><em>words + AST ontology</em></li>
   <li><b>Tier 4</b><span>code-standard.md</span><em>shape, boundaries, refusals</em></li>
-  <li class="top"><b>Tier 5</b><span>gates &amp; behaviour tests</span><em>13 witnesses, public surface</em></li>
+  <li class="top"><b>Tier 5</b><span>gates &amp; behaviour tests</span><em>witness-proven gates, public surface</em></li>
   <li><b>Tier 6</b><span>implementation</span><em>lowest authority, rewritten freely</em></li>
 </ol>`;
 
@@ -146,11 +146,11 @@ const skeletonHTML = () => `<div class="loop hot"><b>Round 1 · Walking skeleton
 // 4. ini's real AST-rendered ontology graph (verified from domain.md)
 function ontologySVG() {
   const B = [
-    ["ci", 66, 94, "entry", "0 entities"],
-    ["cli", 198, 94, "run layer", "0 entities"],
-    ["gates", 364, 42, "13 checks", "24 entities"],
-    ["ontology", 364, 148, "AST reader", "10 entities"],
-    ["core", 548, 94, "kernel", "7 entities"]
+    ["ci", 66, 94, "entry", "package root"],
+    ["cli", 198, 94, "run layer", "thin CLI"],
+    ["gates", 364, 42, "checks", "rules + witnesses"],
+    ["ontology", 364, 148, "AST reader", "domain renderer"],
+    ["core", 548, 94, "kernel", "shared types"]
   ];
   let g = `<svg viewBox="0 0 640 202" role="img" aria-label="ini AST-rendered package dependency graph from domain.md">${SVGDEF}`;
   const edges = [[112, 94, 148, 94], [248, 82, 304, 52], [248, 106, 304, 136], [248, 94, 488, 94], [424, 52, 490, 82], [424, 136, 490, 106], [364, 70, 364, 118]];
@@ -162,7 +162,7 @@ function ontologySVG() {
     g += `<text class="dgm" x="${x}" y="${y + 9}" text-anchor="middle" style="fill:#4fb3a9">${sub}</text>`;
     g += `<text class="dgm" x="${x}" y="${y + 21}" text-anchor="middle">${ent}</text>`;
   });
-  g += `<text class="dgm" x="320" y="194" text-anchor="middle">41 public entities · 26 components · 11 values · 2 vocabularies · 1 wire · 1 error</text>`;
+  g += `<text class="dgm" x="320" y="194" text-anchor="middle">rendered from Python AST · acyclic package graph · zero hand-drawn drift</text>`;
   return g + `</svg>`;
 }
 const ontologyHTML = () => `<div class="loop hot"><b>AST import graph (domain.md)</b><span>ci → cli → {gates, ontology, core}; gates → {ontology, core}; ontology → core. Zero cycles; 41 public entities rendered straight from Python AST.</span></div>`;
@@ -174,7 +174,7 @@ function proveSVG() {
     [206, 72, "Replica", "copy code + link data"],
     [352, 72, "plant witness", "1 defect per gate"],
     [492, 72, "run gate", "must fail in witness"],
-    [594, 72, "13 / 13", "proven"]
+    [594, 72, "all red", "proven"]
   ];
   let g = `<svg viewBox="0 0 640 144" role="img" aria-label="How --prove plants one witness per gate in a scratch replica">${SVGDEF}`;
   S.forEach(([x, y, a, b], i) => {
@@ -199,7 +199,7 @@ const proveHTML = () => `<ol class="round">
 function rhythmSVG() {
   const B = [
     [94, 46, "1 · expand", "explore & make it work"],
-    [268, 46, "2 · gates", "13/13 whole tree green"],
+    [268, 46, "2 · gates", "whole tree green"],
     [442, 46, "3 · critic", "other family, failing cases"],
     [442, 148, "4 · compress", "kill, fold, measure delta"],
     [268, 148, "5 · record", "now.md + log/agt.md"],

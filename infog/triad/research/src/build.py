@@ -10,8 +10,9 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else D.parent.parent / "ind
 URL = "https://taoaieng.io/pub/infog/triad/"
 TITLE = "The Sovereign Triad: ini · phi · sah"
 DESC = (
-    "Structure (ini crystal), runtime (phi golden spiral), and judgement (sah Orion constellation) "
-    "as one decoupled sovereign AI engineering entity working outward, with counts recomputed on disk 17 December 2026."
+    "One engineering method in three sovereign repositories: ini (structure and witness-proven gates), "
+    "phi (one recursive Python REPL primitive), and sah (bounded judgement graph walked lexically), "
+    "working outward on one zoomable map."
 )
 
 head = f"""<!DOCTYPE html>
@@ -40,7 +41,7 @@ head = f"""<!DOCTYPE html>
 <meta name="twitter:image" content="{URL}og.png">
 <meta name="author" content="Adrian Matias">
 <meta property="article:published_time" content="2026-12-17">
-<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-22">
 <style>
 """
 
@@ -57,9 +58,9 @@ body = """</style>
 <div id="mini" class="hud"></div>
 <div id="help"><div>
   <h4>How to move</h4>
-  <p>Four columns run left to right: <b>I · ini</b> (cobalt crystal, goals, 13 proven gates), <b>II · phi</b> (teal golden spiral, one recursive Python REPL primitive, 587+ empirical runs), <b>III · sah</b> (Egyptian gold Orion constellation, systems over goals, deterministic BM25F graph), and <b>IV · triad</b> (six directed semantic flows, held tensions, and outward AI engineering work). Three rows run top to bottom: <b>the entity</b> (crown), <b>the three vertices</b>, and <b>proof &amp; outward work</b>. Four depths: <b>overview</b>, <b>far</b>, <b>near</b> (click a tile), and <b>closer</b> (click a diagram or source list).</p>
+  <p>Four columns run left to right: <b>I · ini</b> (cobalt crystal, structure and goals), <b>II · phi</b> (teal golden spiral, one recursive Python REPL primitive), <b>III · sah</b> (Egyptian gold Orion constellation, systems and bounded judgement), and <b>IV · triad</b> (two-way distillation, held tensions, and outward work). Three rows run top to bottom: <b>the entity</b> (crown), <b>the three vertices</b>, and <b>proof &amp; outward work</b>. Four depths: <b>overview</b>, <b>far</b>, <b>near</b> (click a tile), and <b>closer</b> (click a diagram or source list).</p>
   <p style="margin-top:10px"><kbd>scroll</kbd> / <kbd>-</kbd> <kbd>+</kbd> zoom · <kbd>drag</kbd> pan · <kbd>click</kbd> dive · <kbd>Esc</kbd> rise · <kbd>← ↑ → ↓</kbd> walk the map · <kbd>0</kbd> whole map · <kbd>R</kbd> read as an article · a superscript number jumps to its source.</p>
-  <p style="margin-top:10px">Labels: <span class="lab FACT">FACT</span> verified directly from the repositories on disk or a primary source · <span class="lab">REPORTED</span> single or second-hand · <span class="lab FORECAST">FORECAST</span> a dated target or open falsifier · <span class="lab UNVERIFIED">UNVERIFIED</span> could not be confirmed. Verified as of 17 December 2026.</p>
+  <p style="margin-top:10px">Every tile links to its primary repository files, benchmark logs, or papers at the bottom of the card. Open bets and dated falsifiers carry a <span class="lab FORECAST">FORECAST</span> marker.</p>
 </div></div>
 
 <script>

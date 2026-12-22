@@ -121,9 +121,10 @@ Invariants specific to this shelf:
   or open caveats. Verification governs accuracy, never volume; checking a count does not oblige
   printing it. Let the genre set the form: essays lead with the insight, mechanism and experimental
   story in clean prose with sources at the end (no inline `FACT`/`THESIS` stamps or commit hashes
-  in running text); zoomable maps (`infog/`) use crisp hero figures, charts, structured evidence tables
-  and evidence labels (`FACT`, `REPORTED`, `FORECAST`, `UNVERIFIED`) where visual density aids
-  scanning.
+  in running text); conceptual or architecture maps (`infog/`) lead with the idea, visual diagrams and the
+  empirical results that ground them (no repo-count KPIs or `FACT` stamps on design principles);
+  market and empirical field maps keep headline figures and evidence labels (`FACT`, `REPORTED`,
+  `FORECAST`, `UNVERIFIED`) where separating data from forecasts is the point.
 - **Relative links only**, with one exception: link-preview metadata (`og:*`, `twitter:*`,
   `canonical`) points at `https://taoaieng.io/pub/...`, because crawlers need an absolute URL.
 - **One map engine.** Pieces share `infog/closing-doors/research/src/engine.js`; a phone lands on

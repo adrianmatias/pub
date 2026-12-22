@@ -35,8 +35,8 @@ concepts, lines and files, name the one next move (`skills/compress`). Every rou
 - **Verify before writing; write by genre.** Check figures, quotes and results at the source and
   state experimental scope or uncertainty honestly, without turning verification into a quota on
   prose. Essays lead with the insight and experimental story, with sources at the end and no inline
-  audit stamps; zoomable maps (`infog/`) keep crisp visual KPIs, charts and structured evidence.
-  Plain voice (`foundation.md` section `pub`).
+  audit stamps; architecture maps lead with the idea, diagrams and real empirical results, while
+  market/field maps keep headline figures and evidence labels. Plain voice (`foundation.md` `pub`).
 
 ## roles and models
 

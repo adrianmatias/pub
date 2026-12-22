@@ -4,37 +4,38 @@ What is true today; rewritten every round.
 
 ## state
 
-- 2026-12-22: replaced the parametric `scale` vs `receipt` writing rule with a
-  cleaner boundary: **verify before writing; write by genre**. `foundation.md` Rule 9 (`Proof over
-  prose`) returns to its engineering meaning; `foundation.md` `## pub`, `objective.md` scenario 3,
-  `AGENTS.md` `## writing` and `README.md` condition provenance to accuracy (never invent a figure,
-  state experimental scope honestly) while letting genre decide display (essays read as natural
-  prose with sources at the end and no inline audit stamps; zoomable maps keep crisp hero KPI
-  tiles, charts and evidence labels). `domain.md` drops the contrived `scale`/`receipt` terms.
-- `wiki/conjectures.md`: `c1` moved to `destroyed` with yesterday's evidence (parametric overshoot
-  and infog regression); `c4` opened to test the non-parametric genre + accuracy rule.
-  `wiki/learnings.md` folds the lesson into section 2.
-- `AGENTS.md` `## roles and models`: active on `gemini/gemini-4-neon`, `gemini/gemini-helium`
-  replaces hydrogen, `deepseek/deepseek-flash` (`max`) is main critic when not author.
-- Regressed infographics restored and rebuilt: `infog/ini/` restored to its crisp `23 Nov 2026`
-  v0.3.0 snapshot (plus one shortened bar label so SVG text fits its box with 0 overflow);
-  `infog/triad/` restored from `f051879^` as `sah` (KPI tiles back,
-  `16 Dec 2026` snapshot dated cleanly on the sah tile, `"scale here / receipts in the repo"` gone).
-- Essays cleaned: removed 80 inline `FACT`/`THESIS`/`REPORTED` audit badges across `phi`,
-  `ambiguity-to-production`, `sovereign-ai` and `the-next-last-bottleneck`, stripped inline commit
-  SHAs from `phi` prose while stating exact run/sample scope (`587` completed runs / `595` with
-  rolled-back ablations; `n = 8` on TB Slice 3), and removed the leaked `scale`/`receipt` phrasing
-  from `essays/sah/`. `index.html` and `README.md` keep natural card copy.
-- `wit` deprecated everywhere as `sah` (no redirect stub kept). Published to `origin/master`. Outside `pub`: `adrianmatias.github.io/index.html` (the CV) was untouched by yesterday's
-  rewrites, while `adrianmatias.github.io/principles/index.html` still serves the old total rule
-  live (with yesterday's uncommitted `scale`/`receipt` edit locally).
+- 2026-12-22 (published live at `6d1d1c0`): `verify before writing; write by genre` anchors,
+  cleaned essays (80 inline `FACT`/`THESIS`/`REPORTED` badges and inline SHAs removed), updated
+  model roles (`gemini/gemini-4-neon`, `gemini/gemini-helium`, `deepseek/deepseek-flash:max` main
+  critic when not author), and `wit` deprecated everywhere as `sah` (zero stray `wit` outside
+  append-only `log/` and `archive/`, no redirect stub). Verified live HTTP 200 on
+  `https://taoaieng.io/pub/`.
+- 2026-12-22 (published live): redesigned the architecture maps
+  (`infog/ini/`, `infog/triad/`) from number/quote-first to **idea-first**:
+  - Shared map engine (`infog/closing-doors/research/src/{engine.js,style.css}`): added opt-in
+    `DATA.ideaFirst` mode putting the verdict (idea) first on `.l0` and phone feed `.fc`, replacing
+    150 px KPI boxes with an optional grounded `.sig` evidence bar beneath the idea, moving `take`
+    quotes below the mechanism (never quote-first), and suppressing `FACT`/`REP` compliance pills
+    while keeping `FORECAST`/`UNVERIFIED`. All four map bundles rebuilt (`ini`, `triad`,
+    `closing-doors`, `tsunami-and-printing-press`); `closing-doors` and `tsunami` remain data-first
+    (`ideaFirst` unset).
+  - `infog/triad/` (12 tiles): idea-first across all tiles; synced live `sah` scale (`129` claims,
+    `378` edges, `65` tensions, `2.68e14` walk sets, `9.00e20` walks); removed LOC/test-count
+    receipts and commit SHAs; only 3 empirical/scale tiles (`sah-orion`, `phi-proof`, `sah-hash`)
+    carry a grounded `.sig` bar beneath the idea.
+  - `infog/ini/` (18 tiles): idea-first across all tiles; dropped repo-receipt charts (`ci/` LOC,
+    skill line-count budgets, learnings count) while keeping all conceptual SVG diagrams and the 3
+    empirical studies (`agentic-ledger-bench`, `ratchet 846->231`, `testing 13.5k->7.0k`); only
+    those 3 empirical tiles carry a `.sig` bar.
+  - `foundation.md` (`## pub`), `AGENTS.md` (`## writing`, 118/120 lines), and `README.md` refined
+    to distinguish idea-first architecture maps from data/label-first market and field maps.
+  - Audited by `deepseek:deepseek-flash` (`max`, cross-family): 7 findings (3 should-fix, 4 notes),
+    all 7 accepted and fixed.
 
 ## next
 
-1. mat reviews the local `pub` diff (anchors, restored `infog/ini` + `infog/triad`, cleaned essays);
-   if validated, commit and push `pub`, then harvest the cleaner anchor (`foundation.md` Rule 9 +
-   verification-vs-genre boundary + `gemini-helium`/`gemini-4-neon` roles) up to `ini` and align
-   `taoaieng.io/principles/` and sibling repos (`phi`, `sah`, `job`, `mat`).
+1. Validate `phi` after harvesting down from `ini`, then align remaining sibling repos (`sah`,
+   `job`, `mat`).
 2. Pay down the debt in `ci/ceilings.json` by `mode`, and make `tools/render.py` resolve the
    `archive/github/ragblog.html` repo-relative links against the source map.
 3. Watch `wiki/conjectures.md` `c4` on the next freshly drafted piece.

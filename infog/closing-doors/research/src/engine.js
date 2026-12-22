@@ -110,7 +110,12 @@ function chartBlock(c, node, nw) {
 
 // ---------- render ----------
 function factsTable(rows, node) {
-  return `<table class="facts">${rows.map(r => `<tr><td class="v">${esc(r[0])}</td><td class="c">${rich(r[1], node)}${r[2] && r[2] !== "REPORTED" ? `<span class="lab ${r[2]}">${r[2]}</span>` : r[2] ? `<span class="lab">REP</span>` : ""}</td></tr>`).join("")}</table>`;
+  const lab = l => {
+    if (!l) return "";
+    if (DATA.ideaFirst && (l === "FACT" || l === "REPORTED")) return "";
+    return l !== "REPORTED" ? `<span class="lab ${l}">${l}</span>` : `<span class="lab">REP</span>`;
+  };
+  return `<table class="facts">${rows.map(r => `<tr><td class="v">${esc(r[0])}</td><td class="c">${rich(r[1], node)}${lab(r[2])}</td></tr>`).join("")}</table>`;
 }
 function takeBlock(t, node) {
   if (!t) return "";
@@ -118,7 +123,11 @@ function takeBlock(t, node) {
 }
 function srcList(n, nw) {
   if (!n.src) return "";
-  const li = n.src.map((s, i) => `<li${nw ? "" : ` id="${n.id}-s${i + 1}"`}><b>${i + 1}</b> ${s[3] ? `<span class="lab ${s[3] === "REPORTED" ? "" : s[3]}">${s[3] === "REPORTED" ? "REP" : s[3]}</span> ` : ""}${s[1] ? `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>` : `<span class="priv">${esc(s[0])}</span>`}${s[2] ? " · " + esc(s[2]) : ""}</li>`).join("");
+  const badge = l => {
+    if (!l || (DATA.ideaFirst && (l === "FACT" || l === "REPORTED"))) return "";
+    return `<span class="lab ${l === "REPORTED" ? "" : l}">${l === "REPORTED" ? "REP" : l}</span> `;
+  };
+  const li = n.src.map((s, i) => `<li${nw ? "" : ` id="${n.id}-s${i + 1}"`}><b>${i + 1}</b> ${badge(s[3])}${s[1] ? `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>` : `<span class="priv">${esc(s[0])}</span>`}${s[2] ? " · " + esc(s[2]) : ""}</li>`).join("");
   return nw ? `<details class="fs"><summary>sources · ${n.src.length}</summary><ol class="src">${li}</ol></details>` : `<ol class="src" data-zoom>${li}</ol>`;
 }
 function bodyHTML(n, nw) {   // the reading face; nw = narrow (phone feed)
@@ -129,10 +138,11 @@ function bodyHTML(n, nw) {   // the reading face; nw = narrow (phone feed)
   if (n.left) h += n.left(n.id, nw);
   if (n.tell && n.tellLeft) h += `<div class="tell"><h4>the tell</h4>${rich(n.tell, n.id)}</div>`;
   h += `</div><div class="col">`;
-  for (const t of [].concat(n.take || [])) h += takeBlock(t, n.id);
+  if (!DATA.ideaFirst) for (const t of [].concat(n.take || [])) h += takeBlock(t, n.id);
   if (n.rightFacts) h += factsTable(n.rightFacts, n.id);
   if (n.right) h += n.right(n.id, nw);
   if (n.bull || n.bear) h += `<div class="bb"><div class="bull"><h4>${esc(n.bullT || "bull")}</h4>${rich(n.bull, n.id)}</div><div class="bear"><h4>${esc(n.bearT || "bear")}</h4>${rich(n.bear, n.id)}</div></div>`;
+  if (DATA.ideaFirst) for (const t of [].concat(n.take || [])) h += takeBlock(t, n.id);
   if (n.tell && !n.tellLeft) h += `<div class="tell"><h4>the tell</h4>${rich(n.tell, n.id)}</div>`;
   return h + `</div></div>` + srcList(n, nw);
 }
@@ -141,14 +151,24 @@ function renderNode(n) {
   el.className = "node"; el.id = n.id; el.tabIndex = 0; el.dataset.hue = n.hue;
   el.style.left = n.gx * GX - W / 2 + "px"; el.style.top = n.gy * GY - (n.h || H) / 2 + "px"; if (n.h) el.style.height = n.h + "px";
   const b = n.big || {}, short = esc(n.short || n.title);
-  let h = `<div class="lm"><h4>${short}</h4>${b.v ? `<div class="mv">${esc(b.v)}${b.u ? " " + esc(b.u) : ""}</div>` : ""}</div>`;
-  h += `<div class="l0"><div class="k">${esc(n.kicker)}</div><h2>${esc(n.title)}</h2>${n.spark ? spark(n.spark, n.sparkLog) : ""}`;
-  if (b.v) h += `<div class="big">${esc(b.v)}<small>${esc(b.u || "")}</small></div><div class="bl">${esc(b.l || "")}</div>`;
-  h += `<div class="v">${esc(n.verdict)}</div></div>`;
+  let h;
+  if (DATA.ideaFirst) {
+    const sub = n.tag || (b.v ? b.v + (b.u ? " " + b.u : "") : "");
+    h = `<div class="lm"><h4>${short}</h4>${sub ? `<div class="mv">${esc(sub)}</div>` : ""}</div>`;
+    h += `<div class="l0"><div class="k">${esc(n.kicker)}</div><h2>${esc(n.title)}</h2><div class="v">${esc(n.verdict)}</div>`;
+    if (b.v) h += `<div class="sig"><b>${esc(b.v)}</b>${b.u ? `<small>${esc(b.u)}</small>` : ""}${b.l ? `<span>${esc(b.l)}</span>` : ""}</div>`;
+    h += `</div>`;
+  } else {
+    h = `<div class="lm"><h4>${short}</h4>${b.v ? `<div class="mv">${esc(b.v)}${b.u ? " " + esc(b.u) : ""}</div>` : ""}</div>`;
+    h += `<div class="l0"><div class="k">${esc(n.kicker)}</div><h2>${esc(n.title)}</h2>${n.spark ? spark(n.spark, n.sparkLog) : ""}`;
+    if (b.v) h += `<div class="big">${esc(b.v)}<small>${esc(b.u || "")}</small></div><div class="bl">${esc(b.l || "")}</div>`;
+    h += `<div class="v">${esc(n.verdict)}</div></div>`;
+  }
   h += `<div class="l1"><header><span class="k">${esc(n.kicker)}</span><h3>${esc(n.title)}</h3>${n.pill ? `<span class="pill">${esc(n.pill)}</span>` : ""}</header>`;
   el.innerHTML = h + bodyHTML(n, false) + "</div>";
   return el;
 }
+if (DATA.ideaFirst) document.body.classList.add("idea-first");
 const world = $("#world"), vp = $("#vp");
 const nodes = DATA.nodes, byId = Object.fromEntries(nodes.map(n => [n.id, n]));
 const gxs = nodes.map(n => n.gx), gys = nodes.map(n => n.gy);
@@ -394,10 +414,11 @@ $$(".node").forEach(el => el.addEventListener("focus", () => { if (!document.bod
 let feedBuilt = false;
 function cardHTML(n, open) {
   const b = n.big || {}, lane = n.lane || "";
-  return `<details class="fc" data-hue="${n.hue}" id="c-${n.id}"${open ? " open" : ""}><summary>` +
-    `<div class="fk"><span>${esc(n.feedKicker ?? n.kicker.replace(/^(the field|his practice|the evidence) · /, ""))}</span>${lane ? `<i class="lane ${lane}">${lane}</i>` : ""}</div><h3>${esc(n.feedTitle || n.title)}</h3>` +
-    (b.v ? `<div class="fbig">${esc(b.v)}<small>${esc(b.u || "")}</small></div><div class="fbl">${esc(b.l || "")}</div>` : "") +
-    `<p class="fv">${esc(n.feedVerdict ?? n.verdict)}</p><span class="fm"></span></summary><div class="l1 fl1">${n.pill ? `<span class="pill">${esc(n.pill)}</span>` : ""}${bodyHTML(n, true)}</div></details>`;
+  const head = `<div class="fk"><span>${esc(n.feedKicker ?? n.kicker.replace(/^(the field|his practice|the evidence) · /, ""))}</span>${lane ? `<i class="lane ${lane}">${lane}</i>` : ""}</div><h3>${esc(n.feedTitle || n.title)}</h3>`;
+  const mid = DATA.ideaFirst
+    ? `<p class="fv">${esc(n.feedVerdict ?? n.verdict)}</p>` + (b.v ? `<div class="fsig"><b>${esc(b.v)}</b>${b.u ? `<small>${esc(b.u)}</small>` : ""}${b.l ? `<span>${esc(b.l)}</span>` : ""}</div>` : "")
+    : (b.v ? `<div class="fbig">${esc(b.v)}<small>${esc(b.u || "")}</small></div><div class="fbl">${esc(b.l || "")}</div>` : "") + `<p class="fv">${esc(n.feedVerdict ?? n.verdict)}</p>`;
+  return `<details class="fc" data-hue="${n.hue}" id="c-${n.id}"${open ? " open" : ""}><summary>${head}${mid}<span class="fm"></span></summary><div class="l1 fl1">${n.pill ? `<span class="pill">${esc(n.pill)}</span>` : ""}${bodyHTML(n, true)}</div></details>`;
 }
 function buildFeed() {   // DATA.sections (an argument order) or DATA.eras (one group per grid column)
   if (feedBuilt) return; feedBuilt = true;

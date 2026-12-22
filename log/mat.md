@@ -113,3 +113,8 @@ take your freedom
 - review the infogs: they remain as number/quote-first
 - deprecate wit everywhere as sah
 - once we validate the infogs i will promote the anchors to ini
+## prompt
+
+ok to me, commit-push-pub
+harvest up to ini+principles and push
+harvest down and propagate to phi for me to validate. i expect only the human surface to be affected.
