@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skipping RAG: Contracts and Quote Provenance in Enterprise AI · pub</title>
+<meta name="description" content="Case note on why we declined RAG for a Big Four vendor-evaluation platform (via Cavendish) and built Pydantic contracts, quote provenance, and deterministic CI gates instead.">
+<meta name="theme-color" content="#f6f4ee">
+<link rel="canonical" href="https://taoaieng.io/pub/essays/llm-contracts-provenance-case/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="tao · ai · eng">
+<meta property="og:title" content="Skipping RAG: Contracts and Quote Provenance in Enterprise AI">
+<meta property="og:description" content="Case note on why we declined RAG for a Big Four vendor-evaluation platform (via Cavendish) and built Pydantic contracts, quote provenance, and deterministic CI gates instead.">
+<meta property="og:url" content="https://taoaieng.io/pub/essays/llm-contracts-provenance-case/">
+<meta property="og:image" content="https://taoaieng.io/pub/essays/llm-contracts-provenance-case/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+:root{--bg:#f6f4ee;--paper:#fffdf9;--line:#ddd7ca;--ink:#1e1d1a;--ink2:#3f3c35;--ink3:#6b665c;--accent:#7c5a10;--sea:#1f6f68}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink2);font:17px/1.68 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+main{max-width:740px;margin:0 auto;padding:44px 22px 80px}
+nav{font:12px ui-monospace,Menlo,monospace;letter-spacing:.05em;color:var(--ink3);margin-bottom:28px}
+nav a{color:var(--ink3);text-decoration:none;margin-right:16px}
+nav a:hover{color:var(--accent);text-decoration:underline}
+.k{font:12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h1{color:var(--ink);font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin-bottom:14px}
+h2{color:var(--ink);font-size:22px;line-height:1.3;font-weight:600;margin:34px 0 10px}
+p{margin-bottom:14px}
+ul{margin:0 0 16px 20px}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+.meta{font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--ink3);margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.panel{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:18px 0 22px;border-radius:3px}
+.panel h3{font:600 16px/1.35 system-ui,sans-serif;color:var(--ink);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font:14px/1.5 system-ui,sans-serif;background:var(--paper)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:#efece4}
+.src{font-size:14px;line-height:1.6}
+.cta{margin-top:32px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:4px;font:15px/1.6 system-ui,sans-serif}
+.cta a{font-weight:600}
+@media(max-width:600px){h1{font-size:27px}main{padding:28px 16px 56px}}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="../../">&larr; pub</a>
+    <a href="https://taoaieng.io/">taoaieng.io</a>
+    <a href="https://taoaieng.io/#consulting">Consulting</a>
+  </nav>
+  <div class="k">Case note · Enterprise LLM Systems</div>
+  <h1>Skipping RAG: Contracts and Quote Provenance in Enterprise AI</h1>
+  <div class="meta">30 Dec 2026 · Big Four via Cavendish (May-Sep 2026) · 4 min read</div>
+  
+<p>Between May and September 2026 I worked as one of three senior AI engineers on an internal vendor-evaluation platform for a Big Four firm, engaged via Cavendish Professionals. The platform ingested vendor documents and combined LLM-assisted extraction with structured scoring workshops run by domain experts. This case note covers why we declined a RAG layer, what verification we built instead, and where retrieval would belong instead.</p>
+
+<h2>Auditability first</h2>
+<p>Enterprise vendor evaluation asks concrete questions: what does this vendor claim to support, where in the vendor's own document does that claim appear, and how does an expert's score compare with the extracted evidence? When a model produces a fluent capability matrix without traceable quotes, evaluators cannot check it, and procurement cannot sign off on it.</p>
+
+<h2>Decision: full context with provenance over RAG</h2>
+<p>The vendor documents in scope fit inside the model's prompt budget. Adding a retrieval-augmented generation (RAG) layer on top would have introduced chunk boundaries, embedding recall gaps, and another serving component to maintain, while making it harder to prove we had read the whole specification. We declined RAG for this scope and grounded extraction in the full document instead.</p>
+<ul>
+  <li><strong>Frozen Pydantic output contracts.</strong> I contributed to declarative Pydantic output contracts and post-call quote provenance verification over full vendor document context, checking that extracted claims were supported by source quotes rather than paraphrased guesses.</li>
+  <li><strong>Deterministic human workshop scoring.</strong> On the Mode 1 workshop lane, I built the workbook parser, vendor matching, band placement, deterministic human-score rollup replacing model scores, and evaluator-divergence summaries. Entries without supporting data were excluded from deterministic weighted averages rather than silently treated as zero.</li>
+  <li><strong>CI gates around agent-written code.</strong> We anchored business requirements as verifiable repository contracts and added PR-enforced CI gates (contract alias checks, complexity and coverage checks, and a mutation-testing pilot) so AI-assisted changes could not drift away from the agreed schema or rules. Working against a TypeScript frontend, typed Python contracts and per-component surface checks kept the two sides aligned.</li>
+</ul>
+
+<div class="panel">
+  <h3>Honest boundaries: what this case does and does not prove</h3>
+  <p>This engagement did <strong>not</strong> ship a production vector-database RAG pipeline; it deliberately skipped one. I also do not claim the whole platform was my work alone: I was one of three senior AI engineers and contributed specific lanes and contract infrastructure. My role split was building the Mode 1 workshop-scoring lane, while I contributed to the Pydantic contracts, quote provenance checks, and CI gates alongside the other engineers.</p>
+</div>
+
+<h2>When RAG is the right answer instead</h2>
+<p>Skipping RAG works when full relevant documents fit cleanly inside context with room for reasoning and quotes. Retrieval earns its place when the corpus is orders of magnitude larger than the context window, when per-query latency or token cost requires narrowing candidates, or when documents must be filtered by user access permissions before any model call. In earlier and parallel work I have built retrieval and retrieval evaluation where the scale justified it: owning and validating RavenPack's few-shot personalized search and proposing a decoupled simplification using sentence-transformers and cosine similarity, co-owning golden-set document-similarity evaluation (mAP@k, NDCG, Spearman) plus a LightGBM LambdaRank active-learning PoC with GroupKFold leakage guards, and running a local 52-post RAG pipeline on one 16 GB GPU with Ollama, Qwen, and Ragas.</p>
+
+<h2>Sources</h2>
+<ul class="src">
+  <li>Public CV record (Cavendish / Big Four role and earlier retrieval work): <a href="https://taoaieng.io/cv/">taoaieng.io/cv/</a></li>
+  <li>Public local-RAG sample repository: <a href="https://github.com/adrianmatias/ml-sandbox/tree/master/ragblog">github.com/adrianmatias/ml-sandbox/tree/master/ragblog</a></li>
+  <li>Agent harness with typed schemas and deterministic gates: <a href="https://github.com/adrianmatias/phi">github.com/adrianmatias/phi</a></li>
+</ul>
+
+  <div class="cta">
+    Working on a similar system? I am available immediately for fixed-scope audits and builds.
+    <a href="https://taoaieng.io/#consulting">See consulting terms and fees</a> or write to <a href="mailto:mat@taoaieng.io">mat@taoaieng.io</a>.
+  </div>
+</main>
+</body>
+</html>

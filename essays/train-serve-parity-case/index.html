@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train-Serve Parity and Bayesian Model Evaluation at Appodeal · pub</title>
+<meta name="description" content="Case note on diagnosing Python-to-Rust/ONNX train-serve skew and building Bayesian evaluation for mobile install models at Appodeal.">
+<meta name="theme-color" content="#f6f4ee">
+<link rel="canonical" href="https://taoaieng.io/pub/essays/train-serve-parity-case/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="tao · ai · eng">
+<meta property="og:title" content="Train-Serve Parity and Bayesian Model Evaluation at Appodeal">
+<meta property="og:description" content="Case note on diagnosing Python-to-Rust/ONNX train-serve skew and building Bayesian evaluation for mobile install models at Appodeal.">
+<meta property="og:url" content="https://taoaieng.io/pub/essays/train-serve-parity-case/">
+<meta property="og:image" content="https://taoaieng.io/pub/essays/train-serve-parity-case/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+:root{--bg:#f6f4ee;--paper:#fffdf9;--line:#ddd7ca;--ink:#1e1d1a;--ink2:#3f3c35;--ink3:#6b665c;--accent:#7c5a10;--sea:#1f6f68}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink2);font:17px/1.68 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+main{max-width:740px;margin:0 auto;padding:44px 22px 80px}
+nav{font:12px ui-monospace,Menlo,monospace;letter-spacing:.05em;color:var(--ink3);margin-bottom:28px}
+nav a{color:var(--ink3);text-decoration:none;margin-right:16px}
+nav a:hover{color:var(--accent);text-decoration:underline}
+.k{font:12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h1{color:var(--ink);font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin-bottom:14px}
+h2{color:var(--ink);font-size:22px;line-height:1.3;font-weight:600;margin:34px 0 10px}
+p{margin-bottom:14px}
+ul{margin:0 0 16px 20px}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+.meta{font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--ink3);margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.panel{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:18px 0 22px;border-radius:3px}
+.panel h3{font:600 16px/1.35 system-ui,sans-serif;color:var(--ink);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font:14px/1.5 system-ui,sans-serif;background:var(--paper)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);background:#efece4}
+.src{font-size:14px;line-height:1.6}
+.cta{margin-top:32px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:4px;font:15px/1.6 system-ui,sans-serif}
+.cta a{font-weight:600}
+@media(max-width:600px){h1{font-size:27px}main{padding:28px 16px 56px}}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="../../">&larr; pub</a>
+    <a href="https://taoaieng.io/">taoaieng.io</a>
+    <a href="https://taoaieng.io/#consulting">Consulting</a>
+  </nav>
+  <div class="k">Case note · AdTech &amp; MLOps</div>
+  <h1>Train-Serve Parity and Bayesian Model Evaluation at Appodeal</h1>
+  <div class="meta">30 Dec 2026 · Appodeal engagement (Dec 2024 to Jan 2026) · 4 min read</div>
+  
+<p>At Appodeal (December 2024 to January 2026), I worked on mobile install prediction as a Data Scientist and then DS Technical Lead. The production goal was simple to state and hard to measure: predict which ad impressions would lead to app installs at a competitive cost per install across Android CPI and iOS. This note describes the evaluation and parity work that made model comparisons trustworthy, and what remained open.</p>
+
+<h2>The problem behind the model zoo</h2>
+<p>When I joined, different teams and slices ran separate per-advertiser and per-platform install models with separate feature pipelines and separate ways of declaring success. Three measurement problems compounded each other:</p>
+<ul>
+  <li><strong>Sparse, delayed rewards judged on point estimates.</strong> Per-advertiser experiments were often read from small install counts, where a lucky two-day window could look like a real gain.</li>
+  <li><strong>Offline gains that did not survive online serving.</strong> Feature transforms computed in Databricks Python training could diverge from the Rust/ONNX serving path, so offline lift and online lift did not refer to the same model behavior.</li>
+  <li><strong>Feature computation that took too long to iterate on.</strong> The Spark feature pipeline on Databricks took roughly ten hours per run, slowing down every ablation and parity check.</li>
+</ul>
+
+<h2>What I built and changed</h2>
+<p><strong>1. One shared model and feature structure.</strong> I unified fragmented per-advertiser and per-platform install models into one custom PyTorch transformer over grouped feature projections, spanning Android CPI and iOS. In a training-window ablation in 2025 Q2, this delivered about 30% better eCPI (a controlled offline ablation figure for 2025 Q2, kept distinct from all-period live traffic). Separately, reducing the Databricks Spark feature pipeline runtime from about 10 hours to 2.5 hours made weekly retraining and replay far cheaper to run.</p>
+<p><strong>2. Bayesian evaluation instead of tiny-sample point comparisons.</strong> I built a Gamma-posterior eCPI evaluation layer with Monte Carlo probability of beating control and expected loss per install, wrapped in a staged Challenger/Champion promotion protocol: offline replay, shadow scoring on live bid requests, A/A sanity checks, online A/B evaluation with Bayesian credible intervals, and a human promotion gate. Calibration was tested rather than assumed: I evaluated Platt scaling and isotonic regression and rejected both after they degraded PR-AUC on held-out data.</p>
+<p><strong>3. Chasing train/serve parity down to the operator.</strong> In late 2025 I was assigned the train/serve parity skew between Python training and Rust/ONNX serving as a top-priority problem. Rather than eyeballing aggregate feature means, I built impression-level replay validation comparing offline Python features and ONNX serving outputs on the same inputs. Tracing the mismatch isolated a legacy custom <code>log1p</code> layer that exported inconsistently under the runtime, which I replaced with native PyTorch <code>log1p</code>, and turned manual skew notebooks into repeatable pipeline code with automated parity tests.</p>
+
+<div class="panel">
+  <h3>Honest boundaries</h3>
+  <p>A December 2025 code snapshot still showed a residual asymmetry on part of the training-versus-predictor <code>log1p</code> path after the main fix. I record that because parity is a moving property of a live pipeline, so replay fixtures and CI parity gates must keep it closed after every transform change. The 30% eCPI figure above belongs to the 2025 Q2 model unification ablation, and I do not attribute a separate lift number to the parity fix alone.</p>
+</div>
+
+<h2>What transfers to other teams</h2>
+<p>The durable pattern is diagnostic order: verify that offline and online compute the same numbers before debating model architectures. Teams under real-time serving budgets (Rust, JVM, ONNX, or C++) rarely lose to model capacity first; they lose to silent type, bucket, or transform differences that aggregate AUC hides until traffic is already live.</p>
+
+<h2>Sources</h2>
+<ul class="src">
+  <li>Public CV record (Appodeal contributions and qualifiers): <a href="https://taoaieng.io/cv/">taoaieng.io/cv/</a></li>
+  <li>Related deployment and parity playbook: <a href="https://taoaieng.io/pub/essays/ambiguity-to-production/">From Ambiguity to a Trusted AI System</a></li>
+  <li>Deterministic CI gate harness used for contract and parity discipline: <a href="https://github.com/adrianmatias/ini">github.com/adrianmatias/ini</a></li>
+</ul>
+
+  <div class="cta">
+    Working on a similar system? I am available immediately for fixed-scope audits and builds.
+    <a href="https://taoaieng.io/#consulting">See consulting terms and fees</a> or write to <a href="mailto:mat@taoaieng.io">mat@taoaieng.io</a>.
+  </div>
+</main>
+</body>
+</html>

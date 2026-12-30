@@ -843,3 +843,10 @@ structural domain cutover).
 - `ini`: 13/13 gates green, `--prove` 13/13 rejected, pre-push 13/13 green (`ecc0b43`).
 - `phi`: `13/13` gates green (`tests/test_runtime.py` passed 18/18 standalone after an initial
   concurrent run flake; full `ci gates` re-run passed 13/13). Held uncommitted for validation.
+
+
+# 2026-12-30
+
+## publish two sourced case notes supporting taoaieng.io umbrella
+
+Added `essays/train-serve-parity-case/` and `essays/llm-contracts-provenance-case/` (each self-contained with `og.png`, canonical/og tags, honest scope boundaries and sources) and linked them from `index.html`, `README.md`, `llms.txt`, and `sitemap.xml` under the director's 2026-12-30 push-publish instruction from `mat`. Cross-family critic `deepseek:deepseek-flash` (author `openrouter:moonshotai/kimi-k3.2-flash`) returned 13 findings on the full site bundle (12 accepted and applied, 1 rejected as already verified HTTP 200); case-note ownership wording aligned to CV (`contributed to` contracts/provenance, RavenPack `owned and validated ... proposing`). `pub.cli.check` 0 defects, `pytest` green, `ci gates` 13/13 green.

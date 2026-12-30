@@ -56,4 +56,12 @@
     <loc>https://taoaieng.io/pub/archive/github/</loc>
     <lastmod>2026-10-14</lastmod>
   </url>
+  <url>
+    <loc>https://taoaieng.io/pub/essays/train-serve-parity-case/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://taoaieng.io/pub/essays/llm-contracts-provenance-case/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>

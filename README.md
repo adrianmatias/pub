@@ -44,6 +44,8 @@ AGENTS.md                   agent contract
 
 | date | piece | what |
 |---|---|---|
+| 2026-12-30 | [Train-Serve Parity and Bayesian Model Evaluation at Appodeal](essays/train-serve-parity-case/) | case note on Python-to-Rust/ONNX train-serve parity skew (custom log1p export bug, replay validation), Databricks Spark runtime cut from ~10h to 2.5h, and Gamma-posterior eCPI evaluation with honest residual boundaries |
+| 2026-12-30 | [Skipping RAG: Contracts and Quote Provenance in Enterprise AI](essays/llm-contracts-provenance-case/) | case note on declining RAG where full vendor documents fit context, Pydantic output contracts with quote provenance, deterministic workshop scoring, and PR CI gates on a Big Four platform via Cavendish |
 | 2026-12-17 | [sah: A Traversable Constellation of Judgement](essays/sah/) | judgement as a pure-stdlib graph of 129 dated claims, 378 typed edges and 65 held tensions, walked lexically: a budgeted brief or an explicit miss, no embeddings, no model call per hop, and a hash-test privacy boundary |
 | 2026-12-17 | [The Sovereign Triad: ini · phi · sah](infog/triad/) | one engineering method in three sovereign repositories: structure (`ini` crystal), recursive runtime (`phi` golden spiral), and bounded judgement (`sah` Orion constellation) working outward on one zoomable map |
 | 2026-12-17 | [phi: One Recursive Primitive Over a Framework](essays/phi/) | harness decay (c8), the three-vertex triangle and one recursive Python REPL primitive, the Spark checkpoint lesson and live AST execution graph (c13), the cost paradox and wire-level CoT amnesia fix (c11), the blind repo audit (third of nine, every hard gate) and its refuted rollback (c16), the 5/8 Terminal-Bench tie at 16% lower cost, and the open conjectures |

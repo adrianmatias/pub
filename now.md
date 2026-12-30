@@ -4,6 +4,7 @@ What is true today; rewritten every round.
 
 ## state
 
+- 2026-12-30 (published): two short sourced consulting case notes added under `essays/` (`train-serve-parity-case/` and `llm-contracts-provenance-case/`, each with `og.png`, canonical/og tags, explicit honest boundaries and zero NDA tokens), wired into `index.html`, `README.md`, `llms.txt`, and `sitemap.xml` per mat's `mat` 2026-12-30 push-publish prompt; `pub.cli.check` 0 defects, 13/13 gates green.
 - 2026-12-22 (published live at `6207f64`): `verify before writing; write by genre` anchors,
   cleaned essays, idea-first architecture maps (`infog/ini/`, `infog/triad/` with opt-in
   `DATA.ideaFirst` in the shared engine), updated model roles (`gemini/gemini-4-neon`,

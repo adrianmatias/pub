@@ -14,6 +14,8 @@ Zoomable maps render interactively in JS/SVG; append `#read` to any map URL for 
 
 ## Essays
 
+- [Train-Serve Parity and Bayesian Model Evaluation at Appodeal](https://taoaieng.io/pub/essays/train-serve-parity-case/) (2026-12-30): case note on diagnosing Python training vs Rust/ONNX serving skew (custom log1p export fix and replay parity checks), Spark feature pipeline cut from ~10h to 2.5h, and Bayesian Gamma-posterior eCPI evaluation.
+- [Skipping RAG: Contracts and Quote Provenance in Enterprise AI](https://taoaieng.io/pub/essays/llm-contracts-provenance-case/) (2026-12-30): case note on a Big Four vendor-evaluation platform (via Cavendish) declining RAG in favor of frozen Pydantic contracts, quote provenance verification, deterministic human workshop scoring, and PR CI gates, with explicit boundaries and when RAG is appropriate.
 - [sah: A Traversable Constellation of Judgement](https://taoaieng.io/pub/essays/sah/) (2026-12-17): how sah compiles judgement into a graph of 129 dated claims and 378 typed edges, 65 of them held tensions, kept as plain Markdown and walked lexically with no model call per hop.
 - [phi: One Recursive Primitive Over a Framework](https://taoaieng.io/pub/essays/phi/) (2026-12-17): why agent harnesses decay as models improve, how phi collapses orchestration into one recursive Python REPL primitive with a live AST execution graph and typed error guard, and what blind audits and a public Terminal-Bench slice showed.
 - [The Next Last Bottleneck](https://taoaieng.io/pub/essays/the-next-last-bottleneck/) (2026-12-03): intermediate layers and Goodhart drift (MisalignmentBench), wide variance in human-augmented output, and bottlenecks as artifacts of perception.
