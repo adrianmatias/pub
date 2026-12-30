@@ -70,19 +70,9 @@ AGENTS.md                   agent contract
 
 ## publish
 
-GitHub Pages serves the repo root (`master`, `/`, `.nojekyll`, no build). Push to `master` and it is
-live at `adrianmatias.github.io/pub/`.
+GitHub Pages serves static files from the repo root with `build_type: workflow` via `.github/workflows/pages.yml` (GitHub Actions: checkout -> upload static artifact -> `actions/deploy-pages`, zero Jekyll build). Push to `master` and GitHub Actions builds and deploys it; manual redeploy via `gh workflow run pages.yml`.
 
-`taoaieng.io/pub/` comes from the **user site**, not from this repo: a project site is served under
-its owner's custom domain, so setting `taoaieng.io` on `adrianmatias.github.io` maps this repo to
-`taoaieng.io/pub/` (and the CV site to `taoaieng.io/`). This repo must keep **no** custom domain of
-its own; a `cname` here would claim the apex and drop the `/pub` path. Order matters:
-
-1. DNS first (Cloudflare, zone `taoaieng.io`): replace the apex records that point to Squarespace with
-   `CNAME @ -> adrianmatias.github.io`, **DNS only** (grey cloud); same for `www`. `opo` is untouched.
-2. Then `gh api -X PUT repos/adrianmatias/adrianmatias.github.io/pages -f cname=taoaieng.io`, and
-   *Enforce HTTPS* once the certificate is issued. Doing step 2 before step 1 redirects the CV site
-   to the Squarespace page.
+`taoaieng.io/pub/` comes from project-site routing under the user's custom domain: `adrianmatias.github.io` holds `CNAME` -> `taoaieng.io`, which maps `adrianmatias/pub` to `taoaieng.io/pub/` (and the CV/umbrella site to `taoaieng.io/`). This repo must keep **no** `CNAME` file of its own; a `cname` here would claim the apex and drop the `/pub` path. Keep HTTPS enforced on `adrianmatias.github.io`.
 
 ## license
 

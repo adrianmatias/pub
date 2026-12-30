@@ -850,3 +850,9 @@ structural domain cutover).
 ## publish two sourced case notes supporting taoaieng.io umbrella
 
 Added `essays/train-serve-parity-case/` and `essays/llm-contracts-provenance-case/` (each self-contained with `og.png`, canonical/og tags, honest scope boundaries and sources) and linked them from `index.html`, `README.md`, `llms.txt`, and `sitemap.xml` under the director's 2026-12-30 push-publish instruction from `mat`. Cross-family critic `deepseek:deepseek-flash` (author `openrouter:moonshotai/kimi-k3.2-flash`) returned 13 findings on the full site bundle (12 accepted and applied, 1 rejected as already verified HTTP 200); case-note ownership wording aligned to CV (`contributed to` contracts/provenance, RavenPack `owned and validated ... proposing`). `pub.cli.check` 0 defects, `pytest` green, `ci gates` 13/13 green.
+
+# 2026-12-30
+
+## switch Pages from wedged legacy build_type to workflow build_type
+
+`log/mat.md` 2026-12-30 reported legacy Pages run `52818055394` still `queued` after 30 min (same failure family as `45650908794` from 2026-11-25, still `queued` 35 days later, with the first push build `1522398640` erroring `Page build failed.` after 9m26s). Cancelled the stuck legacy runs and added `.github/workflows/pages.yml` (official static `actions/upload-pages-artifact` + `actions/deploy-pages`) so deployment runs on standard `ubuntu-latest` GitHub Actions runners instead of GitHub's legacy `dynamic` Pages Jekyll scheduler. README publish section updated.
