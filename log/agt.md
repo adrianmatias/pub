@@ -856,3 +856,7 @@ Added `essays/train-serve-parity-case/` and `essays/llm-contracts-provenance-cas
 ## switch Pages from wedged legacy build_type to workflow build_type
 
 `log/mat.md` 2026-12-30 reported legacy Pages run `52818055394` still `queued` after 30 min (same failure family as `45650908794` from 2026-11-25, still `queued` 35 days later, with the first push build `1522398640` erroring `Page build failed.` after 9m26s). Cancelled the stuck legacy runs and added `.github/workflows/pages.yml` (official static `actions/upload-pages-artifact` + `actions/deploy-pages`) so deployment runs on standard `ubuntu-latest` GitHub Actions runners instead of GitHub's legacy `dynamic` Pages Jekyll scheduler. README publish section updated.
+
+## temporary local self-hosted runner path for Pages publish
+
+Added optional `workflow_dispatch` input `runner` (default `ubuntu-latest`, unchanged on `push`) to `.github/workflows/pages.yml` so a one-off ephemeral local self-hosted runner can deploy Pages while GitHub refuses to assign GitHub-hosted `ubuntu-latest` runners to `adrianmatias` (verified on all OS labels incl. `ubuntu-slim`, `windows-latest`, `macos-latest` on a fresh repo).
