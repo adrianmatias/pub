@@ -860,3 +860,35 @@ Added `essays/train-serve-parity-case/` and `essays/llm-contracts-provenance-cas
 ## temporary local self-hosted runner path for Pages publish
 
 Added optional `workflow_dispatch` input `runner` (default `ubuntu-latest`, unchanged on `push`) to `.github/workflows/pages.yml` so a one-off ephemeral local self-hosted runner can deploy Pages while GitHub refuses to assign GitHub-hosted `ubuntu-latest` runners to `adrianmatias` (verified on all OS labels incl. `ubuntu-slim`, `windows-latest`, `macos-latest` on a fresh repo).
+
+
+# 2026-12-31
+
+## deploy pending Pages changes and verify live
+
+Scope restated: finish yesterday's (`2026-12-30`, `mat/log/agt.md` tail) unpublished `taoaieng.io` and `pub` deploys; investigate GitHub spending and keep checks local and free; harvest down from `~/pro/ini`. Out of scope: merging `adrianmatias.github.io` into `pub` or changing URL topology.
+
+- Yesterday's 20:36Z `workflow_dispatch` runs finished once GitHub's Actions incident cleared: `pub` run `52835037165` (`success`, Pages build `built` at content commit `cdba240` at `23:13:52Z`) and `adrianmatias.github.io` run `52835032865` (`success`, Pages build `built` at content commit `5ba186b` at `23:13:43Z`).
+- Live HTTP 200 verified on `https://taoaieng.io/` (umbrella title + `€3,500` fees present), `/cv/`, `/vendor/`, `/llms.txt`, `/pub/`, `/pub/llms.txt`, `/pub/essays/train-serve-parity-case/`, and `/pub/essays/llm-contracts-provenance-case/`. Both local repos already matched `origin/master`; no unpushed product commits remained.
+- Added `paths-ignore` (`log/**`, `now.md`, `wiki/**`) to `pub/.github/workflows/pages.yml` so log/anchor-only commits never trigger a Pages build.
+
+## GitHub spending audit (what is proven vs what needs browser scope)
+
+- Actions minutes this month are **$0 billable**: `pub` run `52835037165` reports `timing.billable.UBUNTU.total_ms = 0` (public repo; actual job ran 17s from `23:13:39Z` to `23:13:56Z`, the 2h37m was queue time, not runner time).
+- Swept every December Actions run across all 100 repos: runs existed only on `pub` (public), `adrianmatias.github.io` (public), `ml-sandbox` (public Dependabot, free), and private `probe-runner-tmp-2026` (6 probe runs, all cancelled while queued before any runner; checked run `52825190100` `billable.total_ms = 0`).
+- Storage is clean on all 10 private repos checked (`mat`, `notpro`, `sys`, `opo`, `job`, `inc`, `house-eval`, `dsp`, `any`, `probe-runner-tmp-2026`): 0 Actions artifacts and 0 Actions caches on every one. Public `pub` holds 11 MB and `adrianmatias.github.io` 0.4 MB of `github-pages` deploy artifacts (free on public repos). No self-hosted runners remain, no PRs in December (no Copilot PR reviews), CodeQL default setup `not-configured`, and no workflows exist on any private repo's default branch except the archived probe repo.
+- Preventive cleanup: disabled GitHub Actions on the archived private repo `probe-runner-tmp-2026` (`actions/permissions.enabled = false`) so its leftover `probe.yml` can never run or bill.
+- What could not be read via CLI: billing REST endpoints return 404 without the `user` scope (`gh` token scopes are `gist, read:org, repo, workflow`); Packages listing needs `read:packages`; Codespaces listing needs `codespace` scope. Remaining candidates to read in the browser at `https://github.com/settings/billing/summary` are GitHub Packages storage, Codespaces storage/prebuilds, Copilot/GitHub Models premium usage, or a subscription (Pro/domain). Setting a $0 Actions budget with "prevent usage from exceeding budget" at `https://github.com/settings/billing/budgets` caps any future private-repo Actions overage at $0. All local checks (`uv run python -m ci gates`, `uv run python -m pub.cli.check`, `pytest`) run locally at zero external cost.
+
+## harvest down from pro/ini
+
+`ini` HEAD is `ecc0b43` (clean, in sync with `origin/main` after `git fetch`), the 2026-12-22 commit originally promoted from `pub`. Compared by meaning per `skills/harvest`:
+
+- **Came in:** nothing new to merge. `ci/` harness code is byte-identical to `ini/ci/` (excluding `ceilings.json` and tests), and `ci gates` is 13/13 green locally. Roles table routes, efforts and purses match ini's (`deepseek-flash:max` base/critic, `gemini-helium`/`gemini-4-neon` capable, `gemini-4-neon` wisdom, plan vs per-token purses).
+- **Declined with reasons:**
+  - `foundation.md` `## writing` as a separate section: `pub` already states the same rule in `AGENTS.md ## writing` and a fuller shelf-specific form in `foundation.md ## pub` (with genre evidence labels); duplicating it in `foundation.md` would violate one-fact-one-home.
+  - `code-standard.md`, `wiki/learnings.md` and 8 of 9 `skills/*/SKILL.md` diffs: purely em-dashes vs `pub`'s deliberate plain-ASCII voice (`foundation.md ## pub`).
+  - `.githooks/pre-push`: identical logic, `pub`'s `master` branch adaptation kept.
+  - `skills/kickoff/templates/` (15 template files): `pub` is a published shelf, not a cookiecutter; templates intentionally not carried.
+  - `skills/review/SKILL.md` is **ahead of ini** in `pub` (in-session critic when session model differs from author family; measure a pattern complaint; rebuild from validated baseline). Left unpromoted here since prompt asked harvest down only.
+- Verification: `uv run python -m pub.cli.check` 11 pieces ok, 0 defects; `uv run python -m ci gates` 13/13 green.

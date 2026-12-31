@@ -120,3 +120,11 @@ harvest up to ini+principles and push
 harvest down and propagate to phi for me to validate. i expect only the human surface to be affected.
 i guess it makes sense to bring https://github.com/adrianmatias/adrianmatias.github.io into ~/pro/pub
 add to pub a agent-friendly entry to expose this to llm crawls, or a plan to migrate it to such approach while keeping the human surface shape
+
+# 2026-12-31
+## prompt
+continuing yesterday sessions at the bottom of
+/home/mat/pro/mat/log/agt.md
+there is some spending at github. i do not expect to have it, i understand any check or workflow can be run locally at no external cost.
+try to and deploy the pending changes.
+harvest down from pro/ini

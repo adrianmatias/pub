@@ -3,6 +3,7 @@ name: Deploy static site to Pages
 on:
   push:
     branches: ["master"]
+    paths-ignore: ["log/**", "now.md", "wiki/**"]
   workflow_dispatch:
     inputs:
       runner:
