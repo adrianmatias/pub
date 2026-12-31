@@ -128,3 +128,6 @@ continuing yesterday sessions at the bottom of
 there is some spending at github. i do not expect to have it, i understand any check or workflow can be run locally at no external cost.
 try to and deploy the pending changes.
 harvest down from pro/ini
+
+## prompt
+perfect, but i liked the html version of the cv, and the pdf static version as download button named default as adrian_matias_cv.pdf 
